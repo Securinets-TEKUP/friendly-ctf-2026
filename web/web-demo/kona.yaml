@@ -1,0 +1,80 @@
+challenges:
+  - category: web
+    # EDIT: Display name shown to players.
+    name: Web Starter
+    # EDIT: Author/team name.
+    author: challenge-team
+    # EDIT: Player-facing description. Do not reveal the solution or flag.
+    description: |
+      Investigate the web service and find a way to make it reveal the flag.
+
+      Start the instance and connect using the endpoint shown by rCTF.
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{web_starter}
+          mode: tail
+    # KEEP: This section connects rCTF to the Docker instancer.
+    instancerConfig:
+      instancer: docker
+      # KEEP: Must be unique across all dynamic challenges.
+      challengeIntegrationId: web-starter
+      # EDIT: Instance lifetime in milliseconds if the event needs another value.
+      timeoutMilliseconds: 600000
+      # EDIT: Set false if teams must not extend instances.
+      extendable: true
+      config:
+        services:
+          app:
+            # KEEP: Must match deployment.images.name below.
+            image: "{{ images['web-starter'] }}"
+            # EDIT: Change only if the service listens on another internal port.
+            expose:
+              - "8080"
+            # KEEP: Required for per-team flag delivery.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            # KEEP: Recommended challenge hardening.
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        # KEEP: Prevents the challenge network from reaching external networks.
+        networks:
+          internal:
+            internal: true
+      expose:
+        # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
+        - kind: https
+          # KEEP aligned with the hostname players receive.
+          hostPrefix: web-starter
+          containerName: app
+          # KEEP aligned with the service expose port above.
+          containerPort: 8080
+          # EDIT: Set false to hide this endpoint from the challenge page.
+          shouldDisplay: true
+          # EDIT: Endpoint label shown to players.
+          title: web-starter service
+
+deployment:
+  images:
+    # KEEP: Must point to the folder containing the Dockerfile.
+    - path: challenge
+      # KEEP: Must match the image reference above.
+      name: web-starter
+      # EDIT: Use a new tag when publishing a deliberately changed image.
+      tag: latest
+      # KEEP: Registry key declared in the repository root kona.yaml.
+      registryName: instancer-challenges
