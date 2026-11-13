@@ -98,10 +98,6 @@ expose:
     title: TCP challenge
 ```
 
-Use `ncat --ssl <hostname> 8998` for TCP/TLS instances. Do not add a
-`docker-compose.yml` for server deployment; the runtime definition belongs in
-`instancerConfig`.
-
 ## Validate and sync
 
 From the repository root:
