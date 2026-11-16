@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  sshhole-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sshhole-target
+    ports:
+      - "2222:22"
+    restart: unless-stopped
