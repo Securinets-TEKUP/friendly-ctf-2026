@@ -6,19 +6,22 @@ challenges:
     author: cybereagle2001
     # EDIT: Player-facing description. Do not include the solution or flag.
     description: |
-Once upon the time thanks to AI
-Ethical hackers started to find
-new kind of vulnerabilities,
-where exploit is easy and the
-impact is critical !!
+  Once upon the time thanks to AI
+  Ethical hackers started to find
+  new kind of vulnerabilities,
+  where exploit is easy and the
+  impact is critical !!
 
-The following server is vulnerable
-to one of these findings can you
-Find the vulnerability exploit it
-get your flag?
+  The following server is vulnerable
+  to one of these findings can you
+  Find the vulnerability exploit it
+  get your flag?
+
+  identify your user login get your flag misc.friendly.securinets.com
+  port is 2222
     # EDIT: Optional player-facing tags.
     tags:
-      - __REPLACE_ME__
+      - Easy
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
