@@ -104,8 +104,6 @@ From the repository root:
 
 ```bash
 python3 scripts/validate.py
-export RCTF_TEAM_TOKEN='your-team-token'
-kona sync --challenge-path web/web-starter
 ```
 
 Before syncing, replace all `__REPLACE_ME__` values, add handout files, and
@@ -127,12 +125,3 @@ The check tests binding to `0.0.0.0`, so it detects ports already claimed by
 host processes or Docker-published containers. Change the host mapping only;
 keep the challenge's internal `containerPort` unchanged unless the service
 itself listens on a different port.
-
-## Safety rules
-
-- Keep the repository private when it contains flags or solutions.
-- Never commit tokens, registry passwords, or live secrets.
-- Never mount `/var/run/docker.sock` in a challenge.
-- Do not use `privileged`, host networking, host mounts, or fixed public ports.
-- Keep dynamic services non-root, read-only, resource-limited, and with dropped
-  capabilities unless the challenge genuinely requires a documented exception.
