@@ -7,7 +7,7 @@ from flask import Flask, Response, abort, request
 # config
 # ---------------------------------------------------------------------------
 FLAG = os.environ.get("RCTF_FLAG", "Securinets{local_test_flag}")
-app = Flask(__name__, static_folder=None)
+app = Flask(__name__, static_folder="static")
 
 # ---------------------------------------------------------------------------
 # users
@@ -391,10 +391,10 @@ footer {
 # ---------------------------------------------------------------------------
 # MARKET_HTML
 # ---------------------------------------------------------------------------
-def _product(seed, cat, price, name, desc):
+def _product(img, cat, price, name, desc):
     return (
         '<div class="product">\n'
-        f'    <img src="https://picsum.photos/seed/{seed}/200/200" class="product-img" alt="">\n'
+        f'    <img src="/static/{img}" class="product-img" alt="">\n'
         '    <div class="product-body">\n'
         f'      <div class="cat">{cat}</div>\n'
         f'      <h3>{name}</h3>\n'
@@ -406,45 +406,24 @@ def _product(seed, cat, price, name, desc):
 
 
 _PRODUCTS_HTML = "".join([
-    _product("afghan-heroin", "Opioids", "&#8383; 1.240",
-             "Afghan Heroin, 500 g",
-             "Lab-tested, 91% purity. Ships from Kandahar, vacuum-sealed, discreet."),
-    _product("colombian-cocaine", "Stimulants", "&#8383; 0.890",
-             "Colombian Cocaine, 1 kg",
-             "Direct from source. 95% purity. Escrow required for new buyers."),
-    _product("mdma-crystals", "Empathogens", "&#8383; 0.160",
-             "MDMA Crystals, 100 g",
-             "Dutch quality, tested at 87% by lab. Ships from Rotterdam."),
-    _product("lsd-blotters", "Psychedelics", "&#8383; 0.045",
-             "LSD Blotters, 100 tabs",
-             "Hoffman's best, 150ug per tab. Berberine test clear."),
-    _product("us-drivers-license", "ID", "&#8383; 0.085",
-             "US Driver's License (real, scannable)",
-             "Works in 43 states. Includes holographic overlay and barcode."),
-    _product("eu-passport", "Passport", "&#8383; 0.420",
-             "EU Passport (multiple nationalities)",
-             "Bio chip included. Valid 10 years. Shipment from Cyprus."),
-    _product("university-degree", "Education", "&#8383; 0.030",
-             "University Degree (any major)",
-             "Verifiable transcripts, 4.0 GPA, real alumni email."),
-    _product("glock-19", "Handgun", "&#8383; 0.500",
-             "Glock 19 (used, no serial)",
-             "10 rounds of freedom. Cleaned, tested. Ships disassembled in 3 packages."),
-    _product("suppressor", "Accessory", "&#8383; 0.300",
-             "Suppressor, 6 inch",
-             "Reduces dB by 40. Aluminum baffles. Thread pitch 1/2x28."),
-    _product("ak-47", "Rifle", "&#8383; 0.800",
-             "AK-47 (refurbished)",
-             "Functionally new, no historical trace. Ships in 4 packages."),
-    _product("credit-card-dumps", "Cards", "&#8383; 0.020",
-             "Credit Card Dumps (10x)",
-             "US/UK/EU. Updated weekly. Track1+Track2 included. No refunds."),
-    _product("netflix-premium", "Accounts", "&#8383; 0.005",
-             "Netflix Premium (1 year)",
-             "Guaranteed to work. Replaced if dead within 30 days."),
-    _product("found-bitcoin-wallet", "Crypto", "&#8383; 0.100",
-             "\"Found\" Bitcoin Wallet (2011)",
-             "500 BTC inside. No really. Trust me."),
+    _product("fake-identities.webp", "Documents", "&#8383; 0.185",
+             "Fake Identities (Full Package)",
+             "Complete identity kit: SSN, passport, driver's license, credit history. Verified against public records. Ships within 48h."),
+    _product("hire-a-hacker.webp", "Services", "&#8383; 0.750",
+             "Hire a Hacker (Certified Pen Tester)",
+             "Targets: email, banking, corporate networks, social media. No job too small. 24/7 availability. Retainer available."),
+    _product("hire-firing-squad.webp", "Services", "&#8383; 3.500",
+             "Hire a Firing Squad (Discreet)",
+             "4-man professional team. 24h turnaround. Bitcoin escrow required. References available on request. No questions asked."),
+    _product("kel-tec-sub2000.webp", "Firearms", "&#8383; 0.420",
+             "Kel-Tec Sub2000 9mm (Midnight Bronze)",
+             "Midnight Bronze Cerakote, semi-automatic, 17-round magazine. Like new, no serial. Ships disassembled in 3 parcels."),
+    _product("stolen-debit-cards.webp", "Cards", "&#8383; 0.065",
+             "Stolen Debit Cards (Batch of 25)",
+             "PIN included. US/EU banks. Fresh from this month's breach. 90%+ success rate. No refunds."),
+    _product("tisas-1911.webp", "Firearms", "&#8383; 0.580",
+             "Tisas 1911 Government (.45 ACP)",
+             "Turkish-made 1911A1, stainless steel. Like new, no historical trace. Ships disassembled in 4 parcels."),
 ])
 
 MARKET_HTML = """<!doctype html>
@@ -470,12 +449,6 @@ MARKET_HTML = """<!doctype html>
   <a href="/chat/__SUPPORT_HASH__">Contact Support</a>
 </nav>
 <div class="wrap">
-  <div class="disclaimer">
-    <b>Notice:</b> This is a fictional recreation of a 2013 darknet marketplace,
-    built for a CTF security challenge. No real goods, users, or transactions
-    exist. All listings are parody. Do not attempt to access any external
-    service referenced here.
-  </div>
   <h1>Welcome, anonymous visitor</h1>
   <p>Browse our selection of goods below. All purchases go through escrow.
   Shipping from multiple regions. Tor only. No refunds.</p>
