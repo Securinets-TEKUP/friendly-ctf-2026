@@ -1,0 +1,175 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #0d0b14;
+  --panel: #171325;
+  --line: #3a3156;
+  --accent: #ff3b6e;
+  --accent2: #36e6a8;
+  --gold: #ffcf4d;
+  --text: #e9e4f5;
+  --dim: #8a80ab;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  image-rendering: pixelated;
+  overflow-x: hidden;
+}
+
+#crt {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.12) 3px, rgba(0,0,0,0) 4px
+  );
+  z-index: 50;
+}
+
+.screen { display: none; flex-direction: column; align-items: center; padding: 24px; width: 100%; max-width: 760px; }
+.screen.active { display: flex; }
+
+.title {
+  font-size: 2.1rem;
+  letter-spacing: 3px;
+  margin: 8px 0 0;
+  text-shadow: 3px 3px 0 var(--line);
+}
+.title .accent { color: var(--accent); }
+.subtitle { color: var(--dim); margin-top: 4px; letter-spacing: 2px; }
+
+form#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 28px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  color: var(--dim);
+  letter-spacing: 1px;
+  gap: 6px;
+}
+input {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  color: var(--text);
+  padding: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+input:focus { outline: none; border-color: var(--accent2); }
+
+button {
+  background: var(--accent);
+  border: none;
+  color: #1a0810;
+  padding: 12px;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--line);
+  transition: transform 0.05s;
+}
+button:hover { filter: brightness(1.1); }
+button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--line); }
+
+.error { color: var(--accent); min-height: 1.2em; margin-top: 10px; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 18px;
+  width: 100%;
+  margin-top: 24px;
+}
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.panel h2 { font-size: 0.85rem; letter-spacing: 2px; color: var(--accent2); margin: 0; }
+
+canvas#menu-sprite { image-rendering: pixelated; background: #000; border: 2px solid var(--line); }
+
+.char-name { font-weight: bold; letter-spacing: 1px; margin: 0; }
+.power-tag { color: var(--gold); font-size: 0.85rem; margin: 0 0 6px; }
+
+#leaderboard { list-style: none; padding: 0; margin: 0; width: 100%; }
+#leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+#leaderboard li.top {
+  background: linear-gradient(90deg, rgba(255,207,77,0.15), transparent);
+  border-left: 3px solid var(--gold);
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.hud { display: flex; align-items: center; justify-content: space-between; width: 640px; gap: 12px; margin-top: 10px; }
+.hud-side { flex: 1; }
+.hud-vs { color: var(--dim); font-weight: bold; padding: 0 6px; }
+.hpbar { width: 100%; height: 14px; background: #2a2440; border: 2px solid var(--line); }
+.hp-fill { height: 100%; background: var(--accent2); width: 100%; transition: width 0.25s; }
+.hud-side:last-child .hp-fill { background: var(--accent); margin-left: auto; }
+
+canvas#game-canvas {
+  image-rendering: pixelated;
+  background: #140f22;
+  border: 3px solid var(--line);
+  margin-top: 10px;
+}
+
+.controls { color: var(--dim); font-size: 0.8rem; margin-top: 10px; }
+kbd {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: inherit;
+}
+.arena-msg { min-height: 1.4em; color: var(--accent); font-weight: bold; letter-spacing: 1px; }
+
+.flag {
+  background: #000;
+  border: 2px solid var(--accent2);
+  color: var(--accent2);
+  padding: 14px 20px;
+  font-size: 1rem;
+  margin-top: 14px;
+}
+
+/* ===== flash overlay + hp bar variants ===== */
+#flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: #ff3050;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 45;
+}
+.hp-fill.enemy { background: var(--accent); }
+#hud-enemy-power { color: var(--accent); text-shadow: 0 0 10px var(--accent); font-weight: bold; }

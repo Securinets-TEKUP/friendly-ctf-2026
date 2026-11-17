@@ -1,12 +1,10 @@
 import os
 import secrets
 import threading
-import time
 from collections import OrderedDict
 
 import chess
 import chess.engine
-import jwt
 from flask import Flask, jsonify, make_response, request, send_from_directory
 
 # ---------------------------------------------------------------------------
@@ -16,15 +14,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STOCKFISH = os.environ.get("STOCKFISH_PATH", "/usr/bin/stockfish")
 FLAG = os.environ.get("RCTF_FLAG", "flag-not-injected")
 
-# Weak secret — a decoy.  Forging it does not help: the real vuln is /api/report.
-JWT_SECRET = "kasparov"
 COOKIE = "session"
 MAX_GAMES = 500
 
 app = Flask(__name__, static_folder=None)
 
 # ---------------------------------------------------------------------------
-# engine: always full strength.  You are meant to lose.
+# engine
 # ---------------------------------------------------------------------------
 _engine_lock = threading.Lock()
 _engine = None
@@ -51,7 +47,7 @@ def engine_reply(board: chess.Board) -> chess.Move:
 
 
 # ---------------------------------------------------------------------------
-# sessions
+# sessions: plain unsigned sid cookie
 # ---------------------------------------------------------------------------
 games: "OrderedDict[str, dict]" = OrderedDict()
 games_lock = threading.Lock()
@@ -79,37 +75,20 @@ def get_game(sid: str) -> dict:
         return g
 
 
-def issue_claims():
-    return {"sid": secrets.token_hex(8), "role": "guest", "iat": int(time.time())}
+def session():
+    """returns (sid, fresh). Missing cookie gets a new sid."""
+    sid = request.cookies.get(COOKIE)
+    if not sid:
+        return secrets.token_hex(8), True
+    return sid, False
 
 
-def read_claims():
-    raw = request.cookies.get(COOKIE)
-    if not raw:
-        return None
-    try:
-        claims = jwt.decode(raw, JWT_SECRET, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        return None
-    if not isinstance(claims.get("sid"), str):
-        return None
-    return claims
-
-
-def respond(payload, claims=None, status=200):
+def respond(payload, sid=None, status=200):
     resp = make_response(jsonify(payload), status)
-    if claims is not None:
-        tok = jwt.encode(claims, JWT_SECRET, algorithm="HS256")
-        resp.set_cookie(COOKIE, tok, httponly=True, samesite="Lax", path="/")
+    if sid is not None:
+        resp.set_cookie(COOKIE, sid, httponly=True, samesite="Lax", path="/")
     resp.headers["Cache-Control"] = "no-store"
     return resp
-
-
-def session():
-    claims = read_claims()
-    if claims is None:
-        return issue_claims(), True
-    return claims, False
 
 
 # ---------------------------------------------------------------------------
@@ -120,9 +99,7 @@ def board_is_over(board: chess.Board) -> bool:
 
 
 def winner_of(board: chess.Board):
-    """Truthful outcome — what the server believes.  Never given out as a flag."""
     if board.is_checkmate():
-        # side to move is the one that got mated
         return "player" if board.turn == chess.BLACK else "engine"
     if board.is_game_over(claim_draw=True):
         return "draw"
@@ -178,43 +155,43 @@ def index():
 
 @app.get("/api/state")
 def api_state():
-    claims, fresh = session()
-    g = get_game(claims["sid"])
+    sid, fresh = session()
+    g = get_game(sid)
     notice = "session reset" if (fresh and request.cookies.get(COOKIE)) else None
-    return respond(describe(g, notice), claims if fresh else None)
+    return respond(describe(g, notice), sid if fresh else None)
 
 
 @app.post("/api/start")
 def api_start():
-    claims, fresh = session()
-    g = get_game(claims["sid"])
+    sid, fresh = session()
+    g = get_game(sid)
     g["board"] = chess.Board()
     g["started"] = True
     g["last"] = None
     g["awaiting_result"] = False
     g["reported"] = False
-    return respond(describe(g), claims if fresh else None)
+    return respond(describe(g), sid if fresh else None)
 
 
 @app.post("/api/move")
 def api_move():
-    claims, fresh = session()
-    g = get_game(claims["sid"])
+    sid, fresh = session()
+    g = get_game(sid)
     board = g["board"]
     data = request.get_json(silent=True) or {}
 
     if not g["started"] or g["reported"] or board.turn != chess.WHITE:
         return respond({"error": "no game in progress"},
-                       claims if fresh else None, 409)
+                       sid if fresh else None, 409)
 
     try:
         move = chess.Move.from_uci(
             f"{data.get('from', '')}{data.get('to', '')}"
             f"{data.get('promotion', '') or ''}")
     except ValueError:
-        return respond({"error": "bad move"}, claims if fresh else None, 400)
+        return respond({"error": "bad move"}, sid if fresh else None, 400)
     if move not in board.legal_moves:
-        return respond({"error": "illegal move"}, claims if fresh else None, 400)
+        return respond({"error": "illegal move"}, sid if fresh else None, 400)
 
     board.push(move)
     g["last"] = [chess.square_name(move.from_square),
@@ -227,37 +204,29 @@ def api_move():
             board.pop()
             g["last"] = None
             return respond({"error": "engine unavailable, try again"},
-                           claims if fresh else None, 503)
+                           sid if fresh else None, 503)
         board.push(reply)
         g["last"] = [chess.square_name(reply.from_square),
                      chess.square_name(reply.to_square)]
 
-    return respond(describe(g), claims if fresh else None)
+    return respond(describe(g), sid if fresh else None)
 
 
 @app.post("/api/report")
 def api_report():
-    """Client-declared outcome of a completed game.
-
-    VULN: whatever the client sends is trusted.  Reach a terminal position,
-    then POST {"result": "win"} — the server hands back the flag without
-    checking the board.  Replayable: sending "loss" first does not lock the
-    game out, so players who miss the auto-report can still solve it.
-    """
-    claims, fresh = session()
-    g = get_game(claims["sid"])
+    sid, fresh = session()
+    g = get_game(sid)
     data = request.get_json(silent=True) or {}
 
     if not g["started"] or not g["awaiting_result"]:
         return respond({"error": "no completed game to report"},
-                       claims if fresh else None, 409)
+                       sid if fresh else None, 409)
 
     result = data.get("result")
     if result not in ("win", "loss", "draw"):
         return respond({"error": "invalid result"},
-                       claims if fresh else None, 400)
+                       sid if fresh else None, 400)
 
-    # Record only counts once per game — cosmetic, not a security gate.
     if not g["reported"]:
         key = {"win": "won", "loss": "lost", "draw": "drawn"}[result]
         g["record"][key] += 1
@@ -267,7 +236,7 @@ def api_report():
     out["reported_result"] = result
     if result == "win":
         out["flag"] = FLAG
-    return respond(out, claims if fresh else None)
+    return respond(out, sid if fresh else None)
 
 
 @app.get("/healthz")
@@ -277,5 +246,4 @@ def healthz():
 
 if __name__ == "__main__":
     from waitress import serve
-
     serve(app, host="0.0.0.0", port=8080, threads=4)

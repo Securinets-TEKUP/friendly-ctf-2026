@@ -1,0 +1,56 @@
+challenges:
+  - category: web
+    name: arena-of-ash
+    author: w0nd3r
+    tags:
+      - easy
+    description: |
+      u aint beating the boss by urself  
+    scoring:
+      initialValue: 400
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{ul7r4_jw7_unl0ck3d_}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: arena-of-ash
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['arena-of-ash'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: arena-of-ash
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: arena of ash
+
+deployment:
+  images:
+    - path: challenge
+      name: arena-of-ash
+      tag: latest
+      registryName: instancer-challenges

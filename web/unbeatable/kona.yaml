@@ -3,7 +3,7 @@ challenges:
     name: unbeatable
     author: w0nd3r
     description: |
-      sometimes lying is ur only option.
+      sometimes lying is ur only option
     scoring:
       initialValue: 500
       minimumValue: 100

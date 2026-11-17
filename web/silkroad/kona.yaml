@@ -7,7 +7,7 @@ challenges:
       - web
       - hashing
     description: |
-      silkroad is live again, but something seems suspicious about the admin.
+      silkroad is live again, but something seems suspicious about the new admin.
     scoring:
       initialValue: 500
       minimumValue: 100
