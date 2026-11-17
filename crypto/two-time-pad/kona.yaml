@@ -12,8 +12,8 @@ challenges:
       -crypto
     # EDIT: Adjust points if needed.
     scoring:
-      initialValue: 180
-      minimumValue: 150
+      initialValue: 500
+      minimumValue: 100
     # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
     flags:
       rctf: Securinets{n3v3r_r3us3_y0ur_t1m3_p4d_k3y5tr34m!}
