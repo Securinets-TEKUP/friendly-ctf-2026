@@ -1,0 +1,89 @@
+challenges:
+  - category: __CATEGORY__
+    # EDIT: Display name shown to players.
+    name: __SLUG__
+    # EDIT: Author/team name.
+    author: __REPLACE_ME__
+    # EDIT: Player-facing description. Do not reveal the solution or flag.
+    # HINT FOR PLAYERS: webhook receivers often fail on plain CORS fetch().
+    # Tell players to exfiltrate with an <img> tag, navigator.sendBeacon,
+    # or fetch(..., {mode: 'no-cors'}).
+    description: |
+      __REPLACE_ME__
+
+      Start the instance, then submit a URL on your instance to the admin bot.
+      Exfiltration tip: use an <img> tag, navigator.sendBeacon, or
+      fetch(..., {mode: 'no-cors'}) to reach your webhook.
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{__SLUG___REPLACE_ME}
+          mode: tail
+    # KEEP: Connects rCTF's Admin Bot to this challenge. The bot receives the
+    # player-submitted URL and the per-team flag; see admin-bot.ts.
+    adminBot:
+      file: ./admin-bot.ts
+    # KEEP: This section connects rCTF to the Docker instancer.
+    instancerConfig:
+      instancer: docker
+      # KEEP: Must be unique across all dynamic challenges.
+      challengeIntegrationId: __SLUG__
+      # EDIT: Instance lifetime in milliseconds if the event needs another value.
+      timeoutMilliseconds: 600000
+      # EDIT: Set false if teams must not extend instances.
+      extendable: true
+      config:
+        services:
+          app:
+            # KEEP: Must match deployment.images.name below.
+            image: "{{ images['__SLUG__'] }}"
+            # EDIT: Change only if the service listens on another internal port.
+            expose:
+              - "8080"
+            # KEEP: Required for per-team flag delivery.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            # KEEP: Recommended challenge hardening.
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        # KEEP: Prevents the challenge network from reaching external networks.
+        networks:
+          internal:
+            internal: true
+      expose:
+        # KEEP https: the bot sets a `secure` cookie, which is only sent over HTTPS.
+        - kind: https
+          # KEEP aligned with the hostname players receive.
+          hostPrefix: __SLUG__
+          containerName: app
+          # KEEP aligned with the service expose port above.
+          containerPort: 8080
+          # EDIT: Set false to hide this endpoint from the challenge page.
+          shouldDisplay: true
+          # EDIT: Endpoint label shown to players.
+          title: __SLUG__ service
+
+deployment:
+  images:
+    # KEEP: Must point to the folder containing the Dockerfile.
+    - path: challenge
+      # KEEP: Must match the image reference above.
+      name: __SLUG__
+      # EDIT: Use a new tag when publishing a deliberately changed image.
+      tag: latest
+      # KEEP: Registry key declared in the repository root kona.yaml.
+      registryName: instancer-challenges
