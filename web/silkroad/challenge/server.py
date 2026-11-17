@@ -514,14 +514,14 @@ Chat URLs are now deterministic SHA-256 hashes of the participants:
 
 Admin-initiated chats always start with "admin_":
     admin talking to alice        ->  /chat/sha256("admin_alice")
-    admin talking to ledger_lord  ->  /chat/sha256("admin_ledger_lord")
+    admin talking to support  ->  /chat/sha256("admin_support")
 
 All usernames are lowercase. Hash input is the two usernames joined
 by a SINGLE underscore. Admin always goes first because admin
 initiates all admin conversations.
 
 Verify with python:
-    python3 -c "import hashlib; print(hashlib.sha256(b'admin_ledger_lord').hexdigest())"
+    python3 -c "import hashlib; print(hashlib.sha256(b'admin_support').hexdigest())"
 
 NOTE: Every admin_&lt;user&gt; chat exists in the database, including
 short placeholder chats. Only real conversations are long.
