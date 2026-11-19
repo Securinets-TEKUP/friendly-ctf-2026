@@ -13,6 +13,7 @@ challenges:
       Connect with `ncat --ssl <hostname> 1337`. The target is a 64-bit ELF
       with no stack canary or PIE, making this a beginner return-to-win task.
     # EDIT: Adjust points if needed.
+    hidden: true
     scoring:
       initialValue: 500
       minimumValue: 100

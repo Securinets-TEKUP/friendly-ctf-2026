@@ -23,6 +23,7 @@ challenges:
           base: Securinets{ncat_forensics_quiz}
           mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
+    hidden: true
     instancerConfig:
       instancer: docker
       # KEEP: Must be unique across all dynamic challenges.
