@@ -10,5 +10,5 @@ RUN addgroup -S ctf && adduser -S -G ctf ctf
 WORKDIR /srv
 COPY --from=build /quiz /srv/quiz
 USER ctf
-EXPOSE 8998
+EXPOSE 58142
 CMD ["/srv/quiz"]
