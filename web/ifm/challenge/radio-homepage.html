@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f4ef">
+  <meta name="description" content="IFM Radio — musique, émissions et voix de Tunisie.">
+  <title>IFM Radio — La bande-son de vos journées</title>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("/fonts/IBMPlexSans-Variable.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DM Serif Display";
+      src: url("/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --paper: #f1f4ef;
+      --ink: #1b201d;
+      --muted: #565d57;
+      --line: #d4dbd3;
+      --red: #bd3525;
+      --red-dark: #8f2b20;
+      --yellow: #f2c75c;
+      --green: #566b59;
+      font-family: "IBM Plex Sans", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topline {
+      background: var(--ink);
+      color: #f8f4eb;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .topline .wrap { min-height: 35px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; }
+    .topline p { margin: 0; }
+    .topline strong { color: var(--yellow); font-weight: 700; }
+
+    header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 45px; height: 45px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 17px; letter-spacing: -.02em;
+    }
+    .brand-name { font-size: 22px; line-height: 1; }
+    .brand-name small { display: block; margin-top: 5px; font-size: 11px; letter-spacing: .12em; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    nav { display: flex; gap: clamp(18px, 3vw, 38px); align-items: center; font-size: 13px; font-weight: 700; }
+    nav a { transition: color .18s ease; }
+    nav a:hover { color: var(--red); }
+    .nav-cta { padding: 12px 17px; border: 1px solid var(--ink); border-radius: 3px; }
+
+    .hero { padding: 72px 0 78px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 66px; }
+    h1 { max-width: 590px; margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(48px, 7vw, 82px); line-height: .94; letter-spacing: -.025em; font-weight: 400; }
+    h1 span { color: var(--red); }
+    .intro { max-width: 475px; margin: 25px 0 28px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; padding: 0 19px; border: 1px solid var(--ink); border-radius: 3px; font-size: 12px; font-weight: 800; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { border-color: var(--red); background: var(--red); color: white; }
+    .button.primary:hover { background: var(--red-dark); }
+
+    .cover {
+      position: relative; min-height: 410px; overflow: hidden; isolation: isolate;
+      display: grid; align-content: end; padding: 30px;
+      background: var(--green); color: #fbf5e7;
+    }
+    .cover::before {
+      position: absolute; z-index: -1; inset: 0; content: "";
+      background: radial-gradient(ellipse at 70% 30%, #859078 0 8%, transparent 8.5%),
+                  radial-gradient(ellipse at 70% 30%, transparent 0 22%, #c0b981 22.5% 23%, transparent 23.5%),
+                  radial-gradient(ellipse at 70% 30%, transparent 0 39%, #91a08b 39.5% 40%, transparent 40.5%),
+                  linear-gradient(135deg, #334b3d, #657562 60%, #8e9272);
+      opacity: .95;
+    }
+    .cover::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(0deg, rgb(18 27 21 / .75), transparent 72%); }
+    .cover-stamp { position: absolute; top: 23px; left: 24px; display: grid; place-items: center; width: 59px; height: 59px; border: 1px solid rgb(255 255 255 / .75); border-radius: 50%; font-size: 12px; font-weight: 900; letter-spacing: -.06em; }
+    .cover h2 { max-width: 350px; margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(30px, 4vw, 46px); line-height: .98; letter-spacing: -.02em; font-weight: 400; }
+    .cover-meta { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .35); font-size: 11px; }
+    .cover-meta strong { font-size: 13px; }
+    .cover-index { color: #fff2c2; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+
+    .ticker { border-block: 1px solid var(--line); background: #e7ece6; }
+    .ticker .wrap { min-height: 55px; padding: 12px 14px; display: flex; align-items: center; gap: 23px; }
+    .live { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--red-dark); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .live::before { width: 8px; height: 8px; border-radius: 50%; background: var(--red); content: ""; box-shadow: 0 0 0 4px rgb(214 66 45 / .12); }
+    .ticker-copy { color: var(--muted); font-size: 12px; }
+    .ticker-copy strong { color: var(--ink); }
+
+    section { padding: 77px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-head h2 { max-width: 600px; margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(34px, 5vw, 52px); line-height: .98; letter-spacing: -.02em; font-weight: 400; }
+    .section-head p { max-width: 300px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .schedule { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .show { min-height: 232px; padding: 23px 24px 24px 0; }
+    .show + .show { padding-left: 24px; border-left: 1px solid var(--line); }
+    .show-time { color: var(--red-dark); font-size: 11px; font-weight: 900; letter-spacing: .12em; }
+    .show h3 { margin: 39px 0 8px; font-family: "DM Serif Display", Georgia, serif; font-size: 24px; line-height: 1.05; letter-spacing: -.02em; font-weight: 400; }
+    .show p { max-width: 245px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .show-arrow { display: inline-block; margin-top: 18px; color: var(--red); font-size: 18px; }
+
+    .bottom-band { padding: 0 0 76px; }
+    .band-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 34px 38px; background: var(--yellow); }
+    .band-inner p { margin: 0 0 7px; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .band-inner h2 { max-width: 610px; margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(25px, 4vw, 38px); line-height: 1; letter-spacing: -.02em; font-weight: 400; }
+    .band-inner .button { white-space: nowrap; }
+
+    footer { padding: 23px 0; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 11px; }
+    footer p { margin: 0; }
+    .footer-brand { color: var(--ink); font-weight: 900; letter-spacing: -.04em; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .topline .wrap { min-height: 35px; font-size: 11px; }
+      .nav { min-height: 70px; }
+      nav { gap: 15px; }
+      nav a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 10px 12px; font-size: 11px; }
+      .hero { padding: 48px 0 53px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .cover { min-height: 340px; }
+      section { padding: 56px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .schedule { grid-template-columns: 1fr; }
+      .show { min-height: 0; padding: 22px 0; }
+      .show + .show { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .show h3 { margin-top: 18px; }
+      .band-inner { grid-template-columns: 1fr; padding: 27px 24px; }
+      .band-inner .button { justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap"><p><strong>IFM</strong> · La radio de Tunisie</p><p>Musique · Culture · Émissions</p></div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="IFM Radio, accueil">
+        <span class="brand-mark">IFM</span>
+        <span class="brand-name">IFM<small>Radio tunisienne</small></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#programmes">Programmes</a>
+        <a href="#selection">À la une</a>
+        <a href="#replays">Podcasts</a>
+        <a class="nav-cta" href="#programmes">La grille</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Les voix de chez<br><span>nous, en musique.</span></h1>
+          <p class="intro">Des idées, des découvertes et les chansons qu’on aime. Retrouvez les rendez-vous qui font le rythme de la journée, partout en Tunisie.</p>
+          <div class="actions">
+            <a class="button primary" href="#programmes">Découvrir les programmes <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button" href="#replays">Voir les podcasts</a>
+          </div>
+        </div>
+        <article class="cover" id="selection" aria-label="Sélection de la rédaction">
+          <span class="cover-stamp">IFM<br>RADIO</span>
+          <h2>Les histoires qui nous rapprochent.</h2>
+          <div class="cover-meta"><span><strong>Regards croisés</strong><br>Culture & société</span><span class="cover-index">01 / 03</span></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="ticker" id="direct">
+      <div class="wrap"><span class="live">En direct</span><span class="ticker-copy"><strong>Le meilleur de la musique tunisienne</strong> · Toute la journée sur IFM</span></div>
+    </div>
+
+    <section id="programmes">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2>À votre rythme,<br>toute la journée.</h2></div>
+          <p>Des voix familières, des sujets qui comptent et une playlist pour chaque moment.</p>
+        </div>
+        <div class="schedule">
+          <article class="show"><span class="show-time">LE MATIN</span><h3>Le premier café</h3><p>On commence la journée ensemble, avec les infos et les histoires qui font parler.</p><span class="show-arrow" aria-hidden="true">↗</span></article>
+          <article class="show"><span class="show-time">À MIDI</span><h3>La pause IFM</h3><p>Une parenthèse musicale et les nouvelles idées à glisser dans votre journée.</p><span class="show-arrow" aria-hidden="true">↗</span></article>
+          <article class="show"><span class="show-time">EN SOIRÉE</span><h3>Après le générique</h3><p>Rencontres, culture et découvertes pour prolonger la journée autrement.</p><span class="show-arrow" aria-hidden="true">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-band" id="replays">
+      <div class="wrap band-inner">
+        <div><p>À écouter quand vous voulez</p><h2>Les voix d’IFM, en podcast.</h2></div>
+        <a class="button" href="#programmes">Explorer les podcasts <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><p class="footer-brand">IFM Radio</p><p>La bande-son de vos journées · Tunisie</p><p>© IFM</p></div>
+  </footer>
+</body>
+</html>
