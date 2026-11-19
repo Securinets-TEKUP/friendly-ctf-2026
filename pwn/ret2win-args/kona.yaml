@@ -1,19 +1,15 @@
 challenges:
   - category: pwn
     # EDIT: Display name shown to players.
-    name: Pwn Starter
+    name: ret2win-args
     # EDIT: Author/team name.
-    author: challenge-team
+    author: DEXO
     # EDIT: Player-facing description. Do not reveal the solution or flag.
     description: |
-      A small note-taking service stores your message in a fixed-size stack
-      buffer. Find the overflow and redirect execution to the hidden win
-      function.
+      demo for args
 
-      Connect with `ncat --ssl <hostname> 1337`. The target is a 64-bit ELF
-      with no stack canary or PIE, making this a beginner return-to-win task.
+      Start the instance and connect using the endpoint shown by rCTF.
     # EDIT: Adjust points if needed.
-    hidden: true
     scoring:
       initialValue: 500
       minimumValue: 100
@@ -23,13 +19,13 @@ challenges:
       rctf:
         provider: flags/dynamic
         config:
-          base: Securinets{pwn_starter}
+          base: Securinets{p0p_rd1_r3t_g0t_u_th3r3}
           mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
       # KEEP: Must be unique across all dynamic challenges.
-      challengeIntegrationId: pwn-starter
+      challengeIntegrationId: ret2win-args
       # EDIT: Instance lifetime in milliseconds if the event needs another value.
       timeoutMilliseconds: 600000
       # EDIT: Set false if teams must not extend instances.
@@ -38,7 +34,7 @@ challenges:
         services:
           app:
             # KEEP: Must match deployment.images.name below.
-            image: "{{ images['pwn-starter'] }}"
+            image: "{{ images['ret2win-args'] }}"
             # EDIT: Change only if the service listens on another internal port.
             expose:
               - "8080"
@@ -61,24 +57,26 @@ challenges:
             internal: true
       expose:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
-        - kind: tcp-ssl
+        - kind: https
           # KEEP aligned with the hostname players receive.
-          hostPrefix: pwn-starter
+          hostPrefix: ret2win-args
           containerName: app
           # KEEP aligned with the service expose port above.
           containerPort: 8080
           # EDIT: Set false to hide this endpoint from the challenge page.
           shouldDisplay: true
           # EDIT: Endpoint label shown to players.
-          title: Beginner buffer overflow
+          title: ret2win-args service
 
 deployment:
   images:
     # KEEP: Must point to the folder containing the Dockerfile.
     - path: challenge
       # KEEP: Must match the image reference above.
-      name: pwn-starter
+      name: ret2win-args
       # EDIT: Use a new tag when publishing a deliberately changed image.
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
       registryName: instancer-challenges
+      attachments:
+      - handout/args
