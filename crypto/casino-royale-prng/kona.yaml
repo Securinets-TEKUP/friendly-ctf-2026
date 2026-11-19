@@ -9,7 +9,7 @@ challenges:
        An 8-bit Linear Congruential Generator stream cipher solved by recovering initial keystream bytes and calculating the linear recurrence parameters a and c.
     # EDIT: Optional player-facing tags.
     tags:
-      -crypto
+      - Hard
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
