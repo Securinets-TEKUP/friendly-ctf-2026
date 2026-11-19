@@ -9,6 +9,7 @@ challenges:
       PIE is enabled. Use the leaked main() address to compute the binary base and jump to win().
 
       Start the instance and connect using the endpoint shown by rCTF.
+    releaseTime: 2026-11-20T23:00:00
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500

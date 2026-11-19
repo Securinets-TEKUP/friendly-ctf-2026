@@ -9,6 +9,7 @@ challenges:
     
 
       Start the instance and connect .
+    releaseTime: 2026-11-20T23:00:00
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
