@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StaffHub | Access denied</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="auth-body">
+    <main class="auth-card">
+      <div class="brand"><span class="brand-mark">S</span><span>StaffHub</span></div>
+      <div class="auth-heading">
+        <p class="eyebrow">403</p>
+        <h1>Access denied</h1>
+        <p class="muted">Your account does not have permission to view this page.</p>
+      </div>
+      <div class="auth-links"><a href="{{ url_for('dashboard') }}">Return to dashboard</a></div>
+    </main>
+  </body>
+</html>

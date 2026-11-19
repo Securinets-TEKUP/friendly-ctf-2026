@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StaffHub | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand sidebar-brand"><span class="brand-mark">S</span><span>StaffHub</span></div>
+        <nav class="side-nav">
+          <a class="nav-item active" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="nav-item" href="#">People</a>
+          <a class="nav-item" href="#">Teams</a>
+          <a class="nav-item" href="#">Resources</a>
+        </nav>
+      </aside>
+      <main class="workspace">
+        <header class="workspace-header">
+          <div><p class="eyebrow">EMPLOYEE WORKSPACE</p><h1>Good morning, {{ username }}</h1></div>
+          <div class="account"><span class="avatar">{{ username[0]|upper }}</span><span>{{ username }}</span><a href="{{ url_for('logout') }}">Sign out</a></div>
+        </header>
+        <section class="stats">
+          <article class="stat-card"><span>Leave balance</span><strong>18 days</strong></article>
+          <article class="stat-card"><span>Upcoming meetings</span><strong>3</strong></article>
+          <article class="stat-card"><span>Open tasks</span><strong>7</strong></article>
+        </section>
+        <section class="panel">
+          <h2>Team updates</h2>
+          <p class="muted">The quarterly planning session will take place on Friday at 10:00.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
