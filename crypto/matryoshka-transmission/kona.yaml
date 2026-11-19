@@ -9,7 +9,9 @@ challenges:
       A multi-layered encoding challenge requiring players to reverse sequential layers of text transformation.
     # EDIT: Optional player-facing tags.
     tags:
-      -crypto_
+      - Easy
+    # EDIT: Release timestamp in ISO 8601 format (UTC recommended).
+    release: "2026-11-20T23:00:00Z"
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
