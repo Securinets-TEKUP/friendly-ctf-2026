@@ -19,7 +19,7 @@ challenges:
       rctf:
         provider: flags/dynamic
         config:
-          base: Securinets{trust_issues_are_the_real_vulnerability}
+          base: Securinets{password_is_not_the_problem}
           mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:

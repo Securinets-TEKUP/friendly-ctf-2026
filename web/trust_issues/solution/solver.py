@@ -49,7 +49,7 @@ def main():
     )
     parser.add_argument(
         "url",
-        help="Challenge base URL, for example https://password-is-not-the-problem.example/",
+        help="Challenge base URL, for example https://trust-issues.example/",
     )
     parser.add_argument(
         "--new-admin-password",
