@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paperlane - Documents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand"><span class="brand-mark">P</span> Paperlane</div>
+          <button class="collapse-button" type="button" aria-label="Collapse navigation">‹</button>
+        </div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a href="#" class="nav-item"><span>⊙</span> Welcome</a>
+          <a href="#" class="nav-item active"><span>▣</span> Dashboard</a>
+          <a href="#" class="nav-item"><span>☷</span> Tasks</a>
+          <a href="#" class="nav-item"><span>♙</span> People</a>
+          <a href="#" class="nav-item"><span>▥</span> Reports</a>
+          <a href="#" class="nav-item"><span>◉</span> Billing</a>
+          <a href="#" class="nav-item"><span>⊞</span> Integrations</a>
+        </nav>
+        <nav class="side-nav side-nav-bottom" aria-label="Utility navigation">
+          <a href="#" class="nav-item"><span>◌</span> Activity</a>
+          <a href="#" class="nav-item"><span>⌕</span> Search</a>
+          <a href="#" class="nav-item"><span>⊙</span> Help Centre</a>
+          <a href="#" class="nav-item"><span>⚙</span> Settings</a>
+        </nav>
+      </aside>
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">PAPERLANE WORKSPACE</p>
+            <h1>Documents</h1>
+          </div>
+          <div class="account">
+            <span class="avatar">{{ username[0]|upper }}</span>
+            <span>{{ username }}</span>
+            <a class="sign-out" href="{{ url_for('logout') }}">Sign out</a>
+          </div>
+        </header>
+        <div class="toolbar">
+          <button class="primary-button" id="new-document" type="button"><span>＋</span> New</button>
+          <button class="tool-button" type="button">▽ Filters</button>
+          <button class="tool-button" type="button">☷ Sort By: Latest</button>
+        </div>
+        <section class="document-section">
+          <div class="section-title"><h2>Folders</h2></div>
+          <div class="folder-grid">
+            <article class="folder-card"><span class="folder-icon"></span><strong>Results 2023</strong><small>23 Files · 137 MB</small></article>
+            <article class="folder-card"><span class="folder-icon"></span><strong>Market Analysis</strong><small>8 Files · 56 MB</small></article>
+            <article class="folder-card"><span class="folder-icon"></span><strong>All contract</strong><small>37 Files · 92 MB</small></article>
+            <article class="folder-card"><span class="folder-icon"></span><strong>Archived</strong><small>99 Files · 267 MB</small></article>
+          </div>
+        </section>
+        <section class="document-section">
+          <div class="section-title"><h2>Recent</h2><a href="#">View all</a></div>
+          <div class="recent-grid">
+            <article class="recent-card"><span class="file-icon">▧</span><div><strong>Analysis Data July</strong><small>Aug 5, 2023 · 1.0 MB</small></div></article>
+            <article class="recent-card"><span class="file-icon">▧</span><div><strong>Q2 Results</strong><small>Jul 31, 2023 · 2.5 MB</small></div></article>
+            <article class="recent-card"><span class="file-icon">▧</span><div><strong>Electrometer Data</strong><small>Jul 25, 2023 · 1.9 MB</small></div></article>
+          </div>
+        </section>
+        <section class="document-section all-files">
+          <div class="section-title"><h2>All Files</h2><a href="#">View all</a></div>
+          <div class="file-table">
+            <div class="file-row file-header"><span>Name ↓</span><span>Uploaded By ↓</span></div>
+            {% for document in documents %}
+            <div class="file-row"><span><i class="file-icon">▧</i> <a href="{{ url_for('document', document_id=document.id) }}">{{ document.name }}</a></span><span><i class="mini-avatar">A</i> analyst</span></div>
+            {% endfor %}
+            <div class="file-row"><span><i class="file-icon">▧</i> Sequence Data</span><span><i class="mini-avatar">C</i> Cameron Williamson</span></div>
+            <div class="file-row"><span><i class="file-icon">▧</i> Q4 Results</span><span><i class="mini-avatar orange">J</i> Jenny Wilson</span></div>
+            <div class="file-row"><span><i class="file-icon">▧</i> Analysis Data April</span><span><i class="mini-avatar red">F</i> Floyd Miles</span></div>
+            <div class="file-row"><span><i class="file-icon">▧</i> Q2 Results</span><span><i class="mini-avatar teal">K</i> Kristin Watson</span></div>
+          </div>
+        </section>
+        <section class="card notice">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <div><strong>Document importer</strong><span>Use the New button to fetch a document from a reachable link.</span></div>
+        </section>
+      </main>
+    </div>
+    <div class="modal-backdrop" id="import-modal" hidden>
+      <section class="card import-card" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <button class="modal-close" id="close-import" type="button" aria-label="Close">×</button>
+        <div class="section-heading">
+          <div class="section-icon" aria-hidden="true">↗</div>
+          <div><h2 id="import-title">Add a document</h2><p class="muted">Import a file from a reachable link.</p></div>
+        </div>
+        <form id="import-form">
+          <label for="document-url">Document link</label>
+          <div class="url-row">
+            <input id="document-url" type="url" placeholder="https://example.com/document.pdf" required>
+            <button type="submit">Add document</button>
+          </div>
+        </form>
+        <div id="result" class="result" hidden></div>
+      </section>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
