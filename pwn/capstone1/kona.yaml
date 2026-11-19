@@ -1,0 +1,61 @@
+challenges:
+- category: pwn
+  name: capstone1
+  author: DEXO
+  description: |
+    No 'pop rdi ; ret' gadget exists according to objdump. Or does it?
+    A gadget is just bytes -- and you can jump into the middle of an
+    instruction to find one that the listing never shows you.
+
+    Start the instance and connect using the endpoint shown by rCTF.
+  scoring:
+    initialValue: 800
+    minimumValue: 200
+  flags:
+    rctf:
+      provider: flags/dynamic
+      config:
+        base: Securinets{h1dd3n_g4dg3t_1n_pl41n_s1ght}
+        mode: tail
+  instancerConfig:
+    instancer: docker
+    challengeIntegrationId: capstone1
+    timeoutMilliseconds: 600000
+    extendable: true
+    config:
+      services:
+        app:
+          image: "{{ images['capstone1'] }}"
+          expose:
+          - "8080"
+          environment:
+            RCTF_FLAG: "$RCTF_FLAG"
+            RCTF_FLAGS: "$RCTF_FLAGS"
+          read_only: true
+          mem_limit: 128m
+          cpus: 0.25
+          pids_limit: 64
+          security_opt:
+          - no-new-privileges:true
+          cap_drop:
+          - ALL
+          networks:
+            internal:
+              internal: true
+  expose:
+  - kind: https
+    hostPrefix: capstone1
+    containerName: app
+    containerPort: 8080
+    shouldDisplay: true
+    title: capstone1 service
+
+deployment:
+  images:
+  - path: challenge
+    name: capstone1
+    tag: latest
+    registryName: instancer-challenges
+
+attachments:
+- handout/capstone1
