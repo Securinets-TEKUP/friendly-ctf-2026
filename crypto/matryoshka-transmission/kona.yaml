@@ -5,13 +5,12 @@ challenges:
     # EDIT: Author/team name.
     author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: |
-      A multi-layered encoding challenge requiring players to reverse sequential layers of text transformation.
+    description: A multi-layered encoding challenge requiring players to reverse sequential layers of text transformation.
     # EDIT: Optional player-facing tags.
     tags:
       - Easy
     # EDIT: Release timestamp in ISO 8601 format (UTC recommended).
-    release: "2026-11-20T23:00:00Z"
+    releaseTime: "2026-11-20T23:00:00Z"
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
