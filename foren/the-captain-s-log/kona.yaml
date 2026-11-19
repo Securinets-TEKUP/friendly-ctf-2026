@@ -1,0 +1,24 @@
+challenges:
+  - category: forensics
+    # EDIT: Display name shown to players.
+    name: The Captain’s Log
+    # EDIT: Author/team name.
+    author: sicksociety
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      Captain Blackbeard’s flagship was seized before the crew could wipe their tracks. While the hard drives were tossed overboard, our boarding party managed to capture a live memory image from the quartermaster’s terminal right before the power was cut.
+      Plunder the memory and find where the crew left their final secret.
+
+    tags:
+      - easy
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{h1st0ry_n3v3r_d13s}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      preCompressed:
+        - handout/handout.zst
