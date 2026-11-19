@@ -9,7 +9,7 @@ challenges:
       The Grand Alchemist left behind a secret formula and a coded message in the ledger. Analyze the attached file to break the cipher and retrieve the flag.
     # EDIT: Optional player-facing tags.
     tags:
-      - crypto
+      - Easy
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
