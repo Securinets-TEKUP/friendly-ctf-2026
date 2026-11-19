@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+mkdir -p /tmp/ifm/public/admin /tmp/ifm/public/fonts /tmp/ifm/jail
+cp /opt/ifm/home.html /tmp/ifm/public/index.html
+cp /opt/ifm/index.php /tmp/ifm/public/admin/index.php
+cp /opt/ifm/fonts/IBMPlexSans-Variable.ttf /tmp/ifm/public/fonts/
+cp /opt/ifm/fonts/DMSerifDisplay-Regular.ttf /tmp/ifm/public/fonts/
+cd /tmp/ifm/jail
+exec php -c /opt/ifm/php.ini -S 0.0.0.0:8080 -t /tmp/ifm/public
