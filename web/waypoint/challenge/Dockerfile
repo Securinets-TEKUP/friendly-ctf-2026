@@ -26,6 +26,13 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npx prisma generate && npm run build
 
+# Compile the seed script once here, so the container does not need tsx
+# (TypeScript compiled at runtime) on every boot.
+RUN node_modules/.bin/tsc prisma/seed.ts --outDir prisma/dist --module commonjs --target es2020 --esModuleInterop --skipLibCheck
+
+# Small MariaDB footprint (see mariadb-low-mem.cnf)
+COPY mariadb-low-mem.cnf /etc/mysql/mariadb.conf.d/99-low-mem.cnf
+
 # entrypoint.sh does the actual startup sequence (still runs as root, since it
 # needs to start mysqld; it drops to `appuser` for the app/prisma commands)
 COPY entrypoint.sh /entrypoint.sh

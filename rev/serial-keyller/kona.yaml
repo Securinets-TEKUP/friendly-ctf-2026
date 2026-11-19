@@ -1,14 +1,20 @@
 challenges:
-  - category: web
+  - category: rev
     # EDIT: Display name shown to players.
-    name: Web Starter
+    name: serial-keyller
     # EDIT: Author/team name.
-    author: challenge-team
+    author: Black_Shadow
     # EDIT: Player-facing description. Do not reveal the solution or flag.
     description: |
-      Investigate the web service and find a way to make it reveal the flag.
+      Every killer leaves a signature. This one leaves a serial.
+      Reverse the binary, then grab a serial from the live service and
+      recover what it hides.
 
-      Start the instance and connect using the endpoint shown by rCTF.
+      Start the instance and connect using the endpoint shown by rCTF
+      (for example `ncat --ssl <hostname> <port>`).
+    # EDIT: Optional player-facing tags.
+    tags:
+      - rev
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
@@ -19,13 +25,17 @@ challenges:
       rctf:
         provider: flags/dynamic
         config:
-          base: Securinets{web_starter}
+          base: Securinets{3V3RY_K1LL3R_H45_4_UN1QU3_51GN47UR3}
           mode: tail
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
       # KEEP: Must be unique across all dynamic challenges.
-      challengeIntegrationId: web-starter
+      challengeIntegrationId: serial-keyller
       # EDIT: Instance lifetime in milliseconds if the event needs another value.
       timeoutMilliseconds: 600000
       # EDIT: Set false if teams must not extend instances.
@@ -34,10 +44,10 @@ challenges:
         services:
           app:
             # KEEP: Must match deployment.images.name below.
-            image: "{{ images['web-starter'] }}"
+            image: "{{ images['serial-keyller'] }}"
             # EDIT: Change only if the service listens on another internal port.
             expose:
-              - "8080"
+              - "20025"
             # KEEP: Required for per-team flag delivery.
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
@@ -57,23 +67,23 @@ challenges:
             internal: true
       expose:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
-        - kind: https
+        - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
-          hostPrefix: web-starter
+          hostPrefix: serial-keyller
           containerName: app
           # KEEP aligned with the service expose port above.
-          containerPort: 8080
+          containerPort: 20025
           # EDIT: Set false to hide this endpoint from the challenge page.
           shouldDisplay: true
           # EDIT: Endpoint label shown to players.
-          title: web-starter service
+          title: serial-keyller service
 
 deployment:
   images:
     # KEEP: Must point to the folder containing the Dockerfile.
     - path: challenge
       # KEEP: Must match the image reference above.
-      name: web-starter
+      name: serial-keyller
       # EDIT: Use a new tag when publishing a deliberately changed image.
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.

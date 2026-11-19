@@ -32,12 +32,13 @@ EOSQL
 cd /app
 
 echo "==> [4/5] npx prisma migrate deploy (as appuser)"
-su appuser -c "cd /app && npx prisma migrate deploy"
+su appuser -c "cd /app && node_modules/.bin/prisma migrate deploy"
 
 # prisma generate + next build already ran at image build time (Dockerfile)
 
-echo "==> [5/5] npm run seed (as appuser)"
-su appuser -c "cd /app && npm run seed"
+echo "==> [5/5] seed (precompiled at build time, as appuser)"
+su appuser -c "cd /app && node prisma/dist/seed.js"
 
 echo "==> Starting app in production mode on port 20020 (as appuser)"
-exec su appuser -c "cd /app && NODE_ENV=production npm run start -- -H 0.0.0.0 -p 20020"
+# Run next directly (no npm wrapper process kept in memory)
+exec su appuser -c "cd /app && NODE_ENV=production exec node_modules/.bin/next start -H 0.0.0.0 -p 20020"

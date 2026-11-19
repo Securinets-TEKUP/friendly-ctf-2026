@@ -12,5 +12,5 @@ export async function GET() {
     return NextResponse.json({ error: "Admins only" }, { status: 403 });
   }
 
-  return NextResponse.json({ message: "Securinets{WH3N_TRU5T_F4D35_ID3NT1TY_D1S4PP34R5}" });
+  return NextResponse.json({ message: process.env.RCTF_FLAG || "Securinets{WH3N_TRU5T_F4D35_ID3NT1TY_D1S4PP34R5}" });
 }

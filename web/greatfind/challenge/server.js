@@ -136,12 +136,27 @@ async function start() {
     process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/greatfind';
 
   try {
-    await mongoose.connect(mongoUri);
+    // On the instancer, depends_on only waits for the mongo container to be
+    // created, not for mongod to be ready, and a crashed app is not restarted.
+    // Keep retrying for a while instead of exiting on the first failure.
+    const maxAttempts = 20;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 5000 });
+        break;
+      } catch (err) {
+        if (attempt >= maxAttempts) throw err;
+        console.log(
+          `MongoDB not ready (${err.message}), retry ${attempt}/${maxAttempts}...`
+        );
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+      }
+    }
     console.log('Connected to MongoDB.');
 
     await seedDatabase();
 
-    const port = process.env.PORT || 3000;
+    const port = process.env.PORT || 20022;
 
     app.listen(port, () => {
       console.log(`GreatFind running at http://localhost:${port}`);
