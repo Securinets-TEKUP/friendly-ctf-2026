@@ -1,0 +1,61 @@
+challenges:
+- category: pwn
+  name: capstone2
+  author: DEXO
+  description: |
+    More than one 'pop rdi' exists in this binary. Only one of them
+    reaches a clean ret -- the other diverts control flow and kills
+    your process. Pick carefully.
+
+    Start the instance and connect using the endpoint shown by rCTF.
+  scoring:
+    initialValue: 500
+    minimumValue: 200
+  flags:
+    rctf:
+      provider: flags/dynamic
+      config:
+        base: Securinets{n0t_3v3ry_g4dg3t_1s_s4f3}
+        mode: tail
+  instancerConfig:
+    instancer: docker
+    challengeIntegrationId: capstone2
+    timeoutMilliseconds: 600000
+    extendable: true
+    config:
+      services:
+        app:
+          image: "{{ images['capstone2'] }}"
+          expose:
+          - "8080"
+          environment:
+            RCTF_FLAG: "$RCTF_FLAG"
+            RCTF_FLAGS: "$RCTF_FLAGS"
+          read_only: true
+          mem_limit: 128m
+          cpus: 0.25
+          pids_limit: 64
+          security_opt:
+          - no-new-privileges:true
+          cap_drop:
+          - ALL
+          networks:
+            internal:
+              internal: true
+  expose:
+  - kind: https
+    hostPrefix: capstone2
+    containerName: app
+    containerPort: 8080
+    shouldDisplay: true
+    title: capstone2 service
+
+deployment:
+  images:
+  - path: challenge
+    name: capstone2
+    tag: latest
+    registryName: instancer-challenges
+
+attachments:
+- handout/capstone2
