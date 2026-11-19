@@ -6,6 +6,7 @@ challenges:
     author: DEXO
     # EDIT: Player-facing description. Do not reveal the solution or flag.
     description: "can you chain everything together and pop the flag?"
+    releaseTime: 2026-11-21T02:00:00
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500

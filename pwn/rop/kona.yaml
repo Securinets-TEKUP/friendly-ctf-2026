@@ -9,6 +9,7 @@ challenges:
       No win() this time. Build your own ROP chain to pop a shell and read the flag.
 
       Start the instance and connect using the endpoint shown by rCTF.
+    releaseTime: 2026-11-20T23:00:00
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500

@@ -10,6 +10,7 @@ challenges:
 
       Start the instance and connect using the endpoint shown by rCTF.
     # EDIT: Adjust points if needed.
+    releaseTime: 2026-11-20T23:00:00
     scoring:
       initialValue: 500
       minimumValue: 100
