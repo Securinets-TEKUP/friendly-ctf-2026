@@ -1,0 +1,66 @@
+challenges:
+  - category: foren
+    name: GTA 6
+    author: xDU0
+    description: |
+      Salma, a university student, went looking for a free download of GTA VI.
+      Not long after, her security tools stopped working and her browser data
+      was stolen.
+
+      You are the incident responder. Download the evidence archive
+      (handout.zip), investigate it, then connect to the instance and answer
+      all 10 questions to get the flag.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    tags:
+      - hard
+    attachments:
+      preCompressed:
+        - handout/handout.zip
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{g4m3_0v3r_y0u_g0t_h4ck3d_n00b}
+          mode: tail
+    hidden: true
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: game-over
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['game-over'] }}"
+            expose:
+              - "29492"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: game-over
+          containerName: app
+          containerPort: 29492
+          shouldDisplay: true
+          title: Game Over forensics challenge
+
+deployment:
+  images:
+    - path: challenge
+      name: game-over
+      tag: latest
+      registryName: instancer-challenges
