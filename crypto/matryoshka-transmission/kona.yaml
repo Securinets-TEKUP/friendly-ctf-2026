@@ -5,8 +5,7 @@ challenges:
     # EDIT: Author/team name.
     author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: |
-      A multi-layered encoding challenge requiring players to reverse sequential layers of text transformation.
+    description: A multi-layered encoding challenge requiring players to reverse sequential layers of text transformation.
     # EDIT: Optional player-facing tags.
     tags:
       - Easy
