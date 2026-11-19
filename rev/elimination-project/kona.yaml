@@ -1,0 +1,23 @@
+challenges:
+  - category: rev
+    # EDIT: Display name shown to players.
+    name: elimination-project
+    # EDIT: Author/team name.
+    author: Black_shadow
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      One mistake changes everything
+    # EDIT: Optional player-facing tags.
+    tags:
+      - rev
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{IUXJIKSAGLUBXKQVSGLMIQNEEQXSVBYQ}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout

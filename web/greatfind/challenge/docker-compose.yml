@@ -1,0 +1,67 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: greatfind-ctf:latest
+    container_name: greatfind_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=20022
+      - MONGODB_URI=mongodb://mongo:27017/greatfind
+    ports:
+      - "127.0.0.1:20022:20022"
+    depends_on:
+      - mongo
+    networks:
+      - internal
+      - web
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+          pids: 128
+
+  mongo:
+    image: mongo:7
+    container_name: greatfind_mongo
+    restart: unless-stopped
+    networks:
+      - internal
+    volumes:
+      - mongo_data:/data/db
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+          pids: 256
+
+networks:
+  internal:
+    internal: true
+  web:
+    driver: bridge
+
+volumes:
+  mongo_data:

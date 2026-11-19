@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5F6F4;
+  color: #10202F;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: #E3A857;
+  color: #10202F;
+}
+
+/* Waypoint tick — the small corner marks used on cards and panels,
+   echoing coordinate marks on a chart. */
+.waypoint-card {
+  position: relative;
+  border: 1px solid #D8DCD6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.waypoint-card::before,
+.waypoint-card::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: #E3A857;
+  border-style: solid;
+}
+
+.waypoint-card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 4px;
+}
+
+.waypoint-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+}
+
+.dark-panel {
+  background: #10202F;
+  color: #F5F6F4;
+}
+
+.dark-panel .waypoint-card {
+  background: #1B3346;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Route line animation for the hero signature element */
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  pathLength: 1;
+  animation: draw-route 2.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #E3A857;
+  outline-offset: 2px;
+}

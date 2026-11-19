@@ -1,0 +1,108 @@
+challenges:
+  - category: web
+    # EDIT: Display name shown to players.
+    name: greatfind
+    releaseTime: 2026-11-20T23:00:00Z
+    # EDIT: Author/team name.
+    author: Black_Shadow
+    # EDIT: Player-facing description. Do not reveal the solution or flag.
+    description: |
+      Every place has a story. Every discovery is a Great Find.
+
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: Securinets{th3_sm4ll3st_clu3_h1d3s_th3_b1gg3st_s3cr3t}
+    # KEEP: This section connects rCTF to the Docker instancer.
+    instancerConfig:
+      instancer: docker
+      # KEEP: Must be unique across all dynamic challenges.
+      challengeIntegrationId: greatfind
+      # EDIT: Instance lifetime in milliseconds if the event needs another value.
+      timeoutMilliseconds: 1800000
+      # EDIT: Set false if teams must not extend instances.
+      extendable: true
+      config:
+        services:
+          app:
+            # KEEP: Must match deployment.images.name below.
+            image: "{{ images['greatfind'] }}"
+            # The Node app listens on PORT (20022, as in the original Dockerfile).
+            expose:
+              - "20022"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+              PORT: "20022"
+              MONGODB_URI: "mongodb://mongo:27017/greatfind"
+              JWT_SECRET: "change_this_super_secret_random_string"
+              ADMIN_USERNAME: "admin"
+              ADMIN_PASSWORD: "9ELnHWk5ofHes080CxKf8nw1EZ4d4nwtvA6TXMIY"
+            depends_on:
+              - mongo
+            # KEEP: Recommended challenge hardening.
+            read_only: true
+            tmpfs:
+              - /tmp
+            mem_limit: 256m
+            cpus: 0.5
+            pids_limit: 128
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+          # MongoDB backend, reachable only from the app on the internal network.
+          mongo:
+            image: "mongo:7"
+            expose:
+              - "27017"
+            # Data lives in tmpfs: every instance starts with a fresh database
+            # that server.js seeds on startup.
+            read_only: true
+            tmpfs:
+              - /data/db
+              - /data/configdb
+              - /tmp
+            mem_limit: 512m
+            cpus: 0.5
+            pids_limit: 256
+            security_opt:
+              - no-new-privileges:true
+            # The mongo entrypoint chowns /data/db and drops to the mongodb user.
+            cap_drop:
+              - ALL
+            cap_add:
+              - CHOWN
+              - SETUID
+              - SETGID
+              - DAC_OVERRIDE
+              - FOWNER
+        # KEEP: Prevents the challenge network from reaching external networks.
+        networks:
+          internal:
+            internal: true
+      expose:
+        # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
+        - kind: https
+          # KEEP aligned with the hostname players receive.
+          hostPrefix: greatfind
+          containerName: app
+          # KEEP aligned with the service expose port above.
+          containerPort: 20022
+          # EDIT: Set false to hide this endpoint from the challenge page.
+          shouldDisplay: true
+          # EDIT: Endpoint label shown to players.
+          title: GreatFind
+
+deployment:
+  images:
+    # KEEP: Must point to the folder containing the Dockerfile.
+    - path: challenge
+      # KEEP: Must match the image reference above.
+      name: greatfind
+      # EDIT: Use a new tag when publishing a deliberately changed image.
+      tag: latest
+      # KEEP: Registry key declared in the repository root kona.yaml.
+      registryName: instancer-challenges

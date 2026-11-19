@@ -1,0 +1,85 @@
+challenges:
+  - category: web
+    # EDIT: Display name shown to players.
+    name: waypoint
+    releaseTime: 2026-11-20T23:00:00Z
+    # EDIT: Author/team name.
+    author: Black_Shadow
+    # EDIT: Player-facing description. Do not reveal the solution or flag.
+    description: |
+      What appears to be a feature may be the beginning of a flaw.
+      
+      The instance needs about a minute to boot .
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: Securinets{WH3N_TRU5T_F4D35_ID3NT1TY_D1S4PP34R5}
+    # KEEP: This section connects rCTF to the Docker instancer.
+    instancerConfig:
+      instancer: docker
+      # KEEP: Must be unique across all dynamic challenges.
+      challengeIntegrationId: waypoint
+      # EDIT: Instance lifetime in milliseconds if the event needs another value.
+      timeoutMilliseconds: 1800000
+      # EDIT: Set false if teams must not extend instances.
+      extendable: true
+      config:
+        services:
+          app:
+            # KEEP: Must match deployment.images.name below.
+            image: "{{ images['waypoint'] }}"
+            # entrypoint.sh starts Next.js on 20020 (MariaDB stays on 127.0.0.1:3306
+            # inside the same container and is not exposed).
+            expose:
+              - "20020"
+            # DATABASE_URL / JWT_SECRET / CAPTCHA_SECRET come from challenge/.env,
+            # which is copied into the image by the original Dockerfile.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            tmpfs:
+              - /tmp
+            mem_limit: 1g
+            cpus: 1
+            pids_limit: 512
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+            cap_add:
+              - CHOWN
+              - DAC_OVERRIDE
+              - FOWNER
+              - SETUID
+              - SETGID
+              - KILL
+              - AUDIT_WRITE
+        # KEEP: Prevents the challenge network from reaching external networks.
+        networks:
+          internal:
+            internal: true
+      expose:
+        # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
+        - kind: https
+          # KEEP aligned with the hostname players receive.
+          hostPrefix: waypoint
+          containerName: app
+          # KEEP aligned with the service expose port above.
+          containerPort: 20020
+          # EDIT: Set false to hide this endpoint from the challenge page.
+          shouldDisplay: true
+          # EDIT: Endpoint label shown to players.
+          title: Waypoint
+
+deployment:
+  images:
+    # KEEP: Must point to the folder containing the Dockerfile.
+    - path: challenge
+      # KEEP: Must match the image reference above.
+      name: waypoint
+      # EDIT: Use a new tag when publishing a deliberately changed image.
+      tag: latest
+      # KEEP: Registry key declared in the repository root kona.yaml.
+      registryName: instancer-challenges

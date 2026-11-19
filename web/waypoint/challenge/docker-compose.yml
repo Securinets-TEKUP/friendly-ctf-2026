@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: waypoint-ctf:latest
+    container_name: waypoint_app
+    restart: unless-stopped
+    environment:
+      - RCTF_FLAG=${RCTF_FLAG:-}
+      - RCTF_FLAGS=${RCTF_FLAGS:-}
+    ports:
+      - "127.0.0.1:20020:20020"
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+      - KILL
+      - AUDIT_WRITE
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+          pids: 512
