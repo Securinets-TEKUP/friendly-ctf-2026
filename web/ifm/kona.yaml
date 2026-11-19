@@ -1,17 +1,15 @@
 challenges:
   - category: web
-    name: IFM 1
-    override_id: ifm-1
+    name: IFM Radio
     author: KonaN
     description: |
-      You found a public solver for the previous station. Let's see if you can
-      figure this broadcast out on your own.
+      Welcome to IFM Radio. Tune in for the latest music, programs, and station
+      updates. Take a look around and enjoy the broadcast.
 
       Start the instance and connect using the endpoint shown by rCTF.
     scoring:
       initialValue: 500
       minimumValue: 100
-    sortWeight: 301
     flags:
       rctf:
         provider: flags/dynamic
@@ -20,69 +18,13 @@ challenges:
           mode: tail
     instancerConfig:
       instancer: docker
-      challengeIntegrationId: ifm-1
+      challengeIntegrationId: ifm
       timeoutMilliseconds: 600000
       extendable: true
       config:
         services:
           app:
-            image: "{{ images['ifm-1'] }}"
-            expose:
-              - "8080"
-            environment:
-              RCTF_FLAG: "$RCTF_FLAG"
-              RCTF_FLAGS: "$RCTF_FLAGS"
-              IFM_ROOT_DIR: "/tmp/ifm/public/jail"
-            read_only: true
-            tmpfs:
-              /tmp: "rw,size=64m,mode=1777"
-            mem_limit: 128m
-            cpus: 0.25
-            pids_limit: 64
-            security_opt:
-              - no-new-privileges:true
-            cap_drop:
-              - ALL
-        networks:
-          internal:
-            internal: true
-      expose:
-        - kind: https
-          hostPrefix: ifm-1
-          containerName: app
-          containerPort: 8080
-          shouldDisplay: true
-          title: IFM 1
-
-  - category: web
-    name: IFM 2
-    override_id: ifm-2
-    author: KonaN
-    hidden: true
-    description: |
-      Another desk at the station is still receiving transmissions. See what
-      you can recover from it.
-
-      Start the instance and connect using the endpoint shown by rCTF.
-    scoring:
-      initialValue: 500
-      minimumValue: 100
-    sortWeight: 302
-    flags:
-      rctf:
-        provider: flags/dynamic
-        config:
-          base: Securinets{1fm_1s_st1ll_0n_th3_41r}
-          mode: tail
-    instancerConfig:
-      instancer: docker
-      challengeIntegrationId: ifm-2
-      timeoutMilliseconds: 600000
-      extendable: true
-      config:
-        services:
-          app:
-            image: "{{ images['ifm-2'] }}"
+            image: "{{ images['ifm'] }}"
             expose:
               - "8080"
             environment:
@@ -92,7 +34,7 @@ challenges:
             read_only: true
             tmpfs:
               /tmp: "rw,size=64m,mode=1777"
-            mem_limit: 192m
+            mem_limit: 256m
             cpus: 0.5
             pids_limit: 64
             security_opt:
@@ -104,82 +46,15 @@ challenges:
             internal: true
       expose:
         - kind: https
-          hostPrefix: ifm-2
+          hostPrefix: ifm
           containerName: app
           containerPort: 8080
           shouldDisplay: true
-          title: IFM 2
-
-  - category: web
-    name: IFM 3
-    override_id: ifm-3
-    author: KonaN
-    hidden: true
-    description: |
-      One last IFM broadcast is waiting in the archive. Bring it back to the
-      studio.
-
-      Start the instance and connect using the endpoint shown by rCTF.
-    scoring:
-      initialValue: 500
-      minimumValue: 100
-    sortWeight: 303
-    flags:
-      rctf:
-        provider: flags/dynamic
-        config:
-          base: Securinets{1fm_f1n4l_tr4nsm1ss10n}
-          mode: tail
-    instancerConfig:
-      instancer: docker
-      challengeIntegrationId: ifm-3
-      timeoutMilliseconds: 600000
-      extendable: true
-      config:
-        services:
-          app:
-            image: "{{ images['ifm-3'] }}"
-            expose:
-              - "8080"
-            environment:
-              RCTF_FLAG: "$RCTF_FLAG"
-              RCTF_FLAGS: "$RCTF_FLAGS"
-              IFM_ROOT_DIR: "/tmp/ifm/public/admin"
-            read_only: true
-            tmpfs:
-              /tmp: "rw,size=64m,mode=1777"
-            mem_limit: 192m
-            cpus: 0.5
-            pids_limit: 64
-            security_opt:
-              - no-new-privileges:true
-            cap_drop:
-              - ALL
-        networks:
-          internal:
-            internal: true
-      expose:
-        - kind: https
-          hostPrefix: ifm-3
-          containerName: app
-          containerPort: 8080
-          shouldDisplay: true
-          title: IFM 3
+          title: IFM Radio
 
 deployment:
   images:
     - path: challenge
-      target: ifm1
-      name: ifm-1
-      tag: latest
-      registryName: instancer-challenges
-    - path: challenge
-      target: ifm2
-      name: ifm-2
-      tag: latest
-      registryName: instancer-challenges
-    - path: challenge
-      target: ifm3
-      name: ifm-3
+      name: ifm
       tag: latest
       registryName: instancer-challenges
