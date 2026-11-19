@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - Stickies</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Log in</h1>
+    <p class="error">{{ERROR}}</p>
+    <form method="post" action="/login">
+      <label>Username <input name="username" autocomplete="username"></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password"></label>
+      <button type="submit">Log in</button>
+    </form>
+    <a href="/">Back home</a>
+  </main>
+  <script>
+    function parseFieldValue(value) {
+      const trimmed = value.trim();
+      if (!trimmed) return value;
+
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          return JSON.parse(trimmed);
+        } catch {
+          return value;
+        }
+      }
+
+      return value;
+    }
+
+    document.querySelector('form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const response = await fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          username: parseFieldValue(form.get('username')),
+          password: parseFieldValue(form.get('password'))
+        })
+      });
+      if (response.redirected) {
+        window.location.assign(new URL(response.url).pathname);
+        return;
+      }
+
+      document.open();
+      document.write(await response.text());
+      document.close();
+    });
+  </script>
+</body>
+</html>
