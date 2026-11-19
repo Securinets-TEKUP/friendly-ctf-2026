@@ -1,0 +1,10 @@
+Cipher: AES-128-CTR
+Important: both messages were encrypted with the same AES key and the same 128-bit counter/nonce.
+
+known_message_ciphertext (hex):
+a077fa8d664b0a906880c853b194bbf85882148739736334dfeb262e31a4e3156555e9a9ac67
+
+target_message_ciphertext (hex):
+8066f88c615159946c83c152f79fbcf07283428077274933deac29372d97e55c6141
+
+Recover the target plaintext. It contains the flag.
