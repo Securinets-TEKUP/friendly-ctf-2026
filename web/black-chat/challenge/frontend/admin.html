@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card" style="max-width: 960px;">
+    <div class="chat-header">
+      <strong>Admin panel</strong>
+      <div>
+        <a href="chat.html">Back to chat</a>
+        &nbsp;|&nbsp;
+        <a href="#" id="logoutLink">Logout</a>
+      </div>
+    </div>
+    <div class="admin-hello" id="adminContent">Loading...</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+
+    apiFetch('/api/admin/check')
+      .then((data) => {
+        document.getElementById('adminContent').textContent = data.message;
+      })
+      .catch(() => {
+        window.location.href = 'chat.html';
+      });
+
+    document.getElementById('logoutLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      logout();
+    });
+  </script>
+</body>
+</html>

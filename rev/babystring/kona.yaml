@@ -1,0 +1,17 @@
+challenges:
+  - category: rev
+    name: babystring
+    author: Black_Shadow
+    description: |
+      Strings can tell you more than you think.
+      Can you find the hidden secret?
+    tags:
+      - reverse
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: "Securinets{strings_is_your_friend}"
+    attachments:
+      files:
+        - handout

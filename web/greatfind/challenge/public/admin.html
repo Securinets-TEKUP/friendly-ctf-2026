@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Noted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="brand">Great <span>Find</span></a>
+  <nav class="header-nav" id="nav"></nav>
+</header>
+
+<main class="page">
+  <h1 class="admin-greeting" id="greeting">Hello</h1>
+  <p class="lede">
+Notes submitted by users appear below for review.
+</p>
+
+  <p class="section-label">Pending notes</p>
+  <ul class="note-list" id="pending-list">
+    <li class="loading-state">Loading…</li>
+  </ul>
+</main>
+
+<script src="/js/auth-common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
