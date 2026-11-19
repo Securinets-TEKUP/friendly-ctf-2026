@@ -2,7 +2,8 @@ FROM php:8.2-fpm-alpine
 
 RUN apk add --no-cache nginx bash libzip-dev \
     && docker-php-ext-install zip \
-    && rm -f /usr/local/etc/php-fpm.d/*.conf
+    && rm -f /usr/local/etc/php-fpm.d/*.conf \
+    && ln -s /tmp/flag /flag
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY php-fpm.conf /usr/local/etc/php-fpm.conf

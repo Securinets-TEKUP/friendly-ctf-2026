@@ -20,7 +20,8 @@ RUN apk add --no-cache bzip2-dev libzip-dev openldap-dev zip \
     && addgroup -S -g 10001 ifm \
     && adduser -S -D -H -u 10001 -G ifm ifm \
     && mkdir -p /opt/ifm \
-    && chown root:root /opt/ifm
+    && chown root:root /opt/ifm \
+    && ln -s /tmp/flag /flag
 
 COPY --from=builder /usr/src/ifm/dist/ifm.php /opt/ifm/index.php
 COPY --from=builder /usr/src/ifm/docker/php.ini /opt/ifm/php.ini

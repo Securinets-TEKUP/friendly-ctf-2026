@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 
+umask 022
+printf '%s' "${RCTF_FLAG:-}" > /flag
+chmod 0444 /flag
+
 mkdir -p /tmp/ifm/public/admin /tmp/ifm/public/fonts /tmp/ifm/jail
 cp /opt/ifm/home.html /tmp/ifm/public/index.html
 cp /opt/ifm/index.php /tmp/ifm/public/admin/index.php

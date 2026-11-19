@@ -1,6 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
+umask 022
+printf '%s' "${RCTF_FLAG:-}" > /flag
+chmod 0444 /flag
+
 mkdir -p /tmp/nginx/client_temp /tmp/nginx/fastcgi_temp /tmp/nginx/proxy_temp \
     /tmp/nginx/uwsgi_temp /tmp/nginx/scgi_temp \
     /var/www/html/admin /var/www/html/assets
