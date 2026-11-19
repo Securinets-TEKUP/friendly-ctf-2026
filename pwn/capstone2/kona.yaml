@@ -9,7 +9,7 @@ challenges:
 
     Start the instance and connect using the endpoint shown by rCTF.
   scoring:
-    initialValue: 500
+    initialValue: 800
     minimumValue: 200
   flags:
     rctf:
