@@ -5,8 +5,7 @@ challenges:
     # EDIT: Author/team name.
     author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: |
-      An intern implemented an RSA encryption service for a corporate vault. To save CPU cycles on their vintage server, they decided to use a very small public exponent (e=3) and completely skipped padding (no OAEP or PKCS1 v1.5 padding).
+    description: An intern implemented an RSA encryption service for a corporate vault. To save CPU cycles on their vintage server, they decided to use a very small public exponent (e=3) and completely skipped padding (no OAEP or PKCS1 v1.5 padding).
     # EDIT: Optional player-facing tags.
     tags:
       - Hard
