@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      context: ./challenge
+      dockerfile: Dockerfile
+    ports:
+      - "0.0.0.0:8080:8080"
+    environment:
+      DB_HOST: db
+      DB_NAME: pathe_tekup
+      DB_USER: pathe
+      DB_PASSWORD: pathepass
+      RCTF_FLAG: Securinets{p4th3_t3kup_v1p_4cc3ss_gr4nt3d_2026}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    build:
+      context: ./challenge/db
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_DATABASE: pathe_tekup
+      MYSQL_USER: pathe
+      MYSQL_PASSWORD: pathepass
+      MYSQL_ROOT_PASSWORD: rootpass
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
