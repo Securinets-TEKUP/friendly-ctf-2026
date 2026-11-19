@@ -1,0 +1,32 @@
+challenges:
+  - category: crypto
+    name: The Parrot's Secret
+    author: MBFH4ck3r
+
+    description: |
+      Captain Blackbeard left behind a strange message
+      before disappearing.
+
+      ```
+      }shzygz_hpz3kh_g0iizk{hgvmrifxvH
+      ```
+
+      A small note was found next to it:
+
+      "Every letter has its opposite. Even the alphabet
+      has two sides."
+
+      Can you uncover the captain's secret?
+
+      **Flag format:** `Securinets{...}`
+
+    tags:
+      - crypto
+      - classical-cipher
+
+    flags:
+      rctf: 'Securinets{parr0t_sp3aks_atbash}'
+
+    scoring:
+      initialValue: 300
+      minimumValue: 50
