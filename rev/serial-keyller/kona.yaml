@@ -6,9 +6,7 @@ challenges:
     author: Black_Shadow
     # EDIT: Player-facing description. Do not reveal the solution or flag.
     description: |
-      Every killer leaves a signature. This one leaves a serial.
-      Reverse the binary, then grab a serial from the live service and
-      recover what it hides.
+      Every killer has a signature.
 
       Start the instance and connect using the endpoint shown by rCTF
       (for example `ncat --ssl <hostname> <port>`).
