@@ -30,11 +30,12 @@ challenges:
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
+              IFM_ROOT_DIR: "/tmp/ifm/public/admin"
             read_only: true
             tmpfs:
               /tmp: "rw,size=64m,mode=1777"
-            mem_limit: 128m
-            cpus: 0.25
+            mem_limit: 256m
+            cpus: 0.5
             pids_limit: 64
             security_opt:
               - no-new-privileges:true
