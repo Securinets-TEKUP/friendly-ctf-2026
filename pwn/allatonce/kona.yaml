@@ -17,10 +17,10 @@ challenges:
     # rCTF generates a different concrete flag for each team.
     flags:
       rctf:
-        provider: flags/dynamic
-        config:
-         base: Securinets{pi3_c4n4ry_4nd_r0p_4ll_4t_0nce}
-         mode: tail
+          provider: flags/dynamic
+          config:
+            base: Securinets{pi3_c4n4ry_4nd_r0p_4ll_4t_0nce}
+            mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
@@ -48,9 +48,6 @@ challenges:
             cpus: 0.25
             pids_limit: 64
             privileged: true
-
-            networks:
-              - internal
         # KEEP: Prevents the challenge network from reaching external networks.
         networks:
           internal:
