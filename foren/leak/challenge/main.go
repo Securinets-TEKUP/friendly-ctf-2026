@@ -320,7 +320,7 @@ func env(key, fallback string) string {
 }
 
 func main() {
-	addr := net.JoinHostPort(env("HOST", "0.0.0.0"), env("PORT", "8998"))
+	addr := net.JoinHostPort(env("HOST", "0.0.0.0"), env("PORT", "58142"))
 	flag := env("RCTF_FLAG", "flag-not-injected")
 	st := newStyles()
 
