@@ -9,6 +9,8 @@ challenges:
       No win() this time. Build your own ROP chain to pop a shell and read the flag.
 
       Start the instance and connect using the endpoint shown by rCTF.
+    tags:
+      - medium
     releaseTime: 2026-11-20T23:00:00
     # EDIT: Adjust points if needed.
     scoring:
@@ -48,17 +50,17 @@ challenges:
             mem_limit: 128m
             cpus: 0.25
             pids_limit: 64
-            security_opt:
-              - no-new-privileges:true
-            cap_drop:
-              - ALL
+            privileged: true
+
+            networks:
+              - internal
         # KEEP: Prevents the challenge network from reaching external networks.
         networks:
           internal:
             internal: true
       expose:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
-        - kind: https
+        - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
           hostPrefix: rop
           containerName: app
