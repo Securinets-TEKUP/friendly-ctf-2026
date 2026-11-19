@@ -14,7 +14,7 @@ challenges:
       initialValue: 500
       minimumValue: 100
     tags:
-      - hard
+      - medium
     attachments:
       preCompressed:
         - handout/handout.zip
