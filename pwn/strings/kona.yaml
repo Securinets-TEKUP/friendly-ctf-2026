@@ -9,10 +9,12 @@ challenges:
       welcome to your first PWN challenge
     # EDIT: Optional player-facing tags.
     tags:
+    - easy
+    
     # EDIT: Adjust points if needed.
     scoring:
-      initialValue: 150
-      minimumValue: 50
+      initialValue: 500
+      minimumValue: 100
     # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
     flags:
       rctf: Securinets{s8r1ngs_1s_y0ur_b4st_fr1en8}

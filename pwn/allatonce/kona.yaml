@@ -8,6 +8,8 @@ challenges:
     description: "can you chain everything together and pop the flag?"
     releaseTime: 2026-11-21T02:00:00
     # EDIT: Adjust points if needed.
+    tags:
+    - hard
     scoring:
       initialValue: 500
       minimumValue: 100
@@ -45,17 +47,17 @@ challenges:
             mem_limit: 128m
             cpus: 0.25
             pids_limit: 64
-            security_opt:
-              - no-new-privileges:true
-            cap_drop:
-              - ALL
+            privileged: true
+
+            networks:
+              - internal
         # KEEP: Prevents the challenge network from reaching external networks.
         networks:
           internal:
             internal: true
       expose:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
-        - kind: https
+        - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
           hostPrefix: allatonce
           containerName: app
