@@ -23,13 +23,17 @@ RUN apk add --no-cache bzip2-dev libzip-dev openldap-dev zip \
     && chown root:root /opt/ifm \
     && ln -s /tmp/flag /flag
 
+RUN mkdir -p /opt/ifm/assets
+
 COPY --from=builder /usr/src/ifm/dist/ifm.php /opt/ifm/index.php
 COPY --from=builder /usr/src/ifm/docker/php.ini /opt/ifm/php.ini
 COPY radio-homepage.html /opt/ifm/home.html
 COPY assets/fonts/ /opt/ifm/fonts/
+COPY assets/ifm-logo.jpg assets/ifm-studio.jpg /opt/ifm/assets/
 COPY entrypoint.sh /entrypoint.sh
 
-RUN chmod 0555 /entrypoint.sh /opt/ifm/index.php /opt/ifm/php.ini /opt/ifm/home.html
+RUN chmod 0555 /entrypoint.sh /opt/ifm/index.php /opt/ifm/php.ini /opt/ifm/home.html \
+    && chmod 0444 /opt/ifm/assets/ifm-logo.jpg /opt/ifm/assets/ifm-studio.jpg
 
 ENV IFM_AUTH=0 \
     IFM_ROOT_DIR=/tmp/ifm/jail \
