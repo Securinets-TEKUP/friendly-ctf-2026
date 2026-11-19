@@ -5,11 +5,10 @@ challenges:
     # EDIT: Author/team name.
     author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: |
-       An 8-bit Linear Congruential Generator stream cipher solved by recovering initial keystream bytes and calculating the linear recurrence parameters a and c.
+    description: An 8-bit Linear Congruential Generator stream cipher solved by recovering initial keystream bytes and calculating the linear recurrence parameters a and c.
     # EDIT: Optional player-facing tags.
     tags:
-      -crypto
+      - Hard
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500

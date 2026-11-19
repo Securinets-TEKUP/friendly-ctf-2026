@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paperlane - Sign in</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="centered">
+    <main class="card login-card">
+      <div class="brand"><span class="brand-mark">P</span> Paperlane</div>
+      <div class="login-heading">
+        <p class="eyebrow">YOUR DOCUMENTS</p>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to access your document workspace.</p>
+      </div>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      <form method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Continue</button>
+      </form>
+      <p class="form-help">Use your Paperlane account to continue.</p>
+    </main>
+  </body>
+</html>

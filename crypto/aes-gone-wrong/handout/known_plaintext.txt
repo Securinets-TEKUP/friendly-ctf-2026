@@ -1,0 +1,2 @@
+Known plaintext:
+status=approved;user=guest;role=viewer

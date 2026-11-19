@@ -1,0 +1,25 @@
+challenges:
+  - category: foren
+    # EDIT: Display name shown to players.
+    name: hw-leak
+    # EDIT: Author/team name.
+    author: sicksociety
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      A pirate captain was trying to type the secret coordinates to his treasure while dodging cannonballs, Kraken tentacles, and his own terrible typing skills—and someone intercepted the raw keyboard log before he could even hit Enter.
+    # EDIT: Optional player-facing tags.
+    tags:
+      - easy
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{1_am_7he_greatest_p1rat}
+      # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout/usb.pcapng
+      stripComponents: 1
+      archiveName: hw-leak

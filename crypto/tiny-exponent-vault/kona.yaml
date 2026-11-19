@@ -5,11 +5,12 @@ challenges:
     # EDIT: Author/team name.
     author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: |
-      An unpadded classic RSA challenge with a tiny public exponent ($e = 3$) where the cube of the message does not wrap around the large modulus n .
+    description: An unpadded classic RSA challenge with a tiny public exponent (e = 3) where the cube of the message does not wrap around the large modulus n.
     # EDIT: Optional player-facing tags.
     tags:
-      -crypto
+      - Hard
+    # EDIT: Release timestamp in ISO 8601 format (UTC recommended).
+    releaseTime: "2026-11-20T23:00:00Z"
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500

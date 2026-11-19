@@ -3,13 +3,14 @@ challenges:
     # EDIT: Display name shown to players.
     name: The Royal Archivist
     # EDIT: Author/team name.
-    author: Cyb3rNrd_
+    author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: |
-      A classic polyalphabetic Vigenère cipher decrypted by aligning a known-plaintext prefix against the text.
+    description: A classic polyalphabetic Vigenère cipher decrypted by aligning a known-plaintext prefix against the text.
     # EDIT: Optional player-facing tags.
     tags:
-      -crypto
+      - Medium
+    # EDIT: Release timestamp in ISO 8601 format (UTC recommended).
+    releaseTime: "2026-11-21T02:00:00Z"
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500

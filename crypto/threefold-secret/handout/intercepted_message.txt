@@ -1,0 +1,24 @@
+========================================
+       INTERCEPTED MESSAGE
+========================================
+
+Encryption layers: 3
+
+Ciphertext:
+
+Fybonznfsb{jfz33_b3ry_gi3_u3yn3w}
+
+----------------------------------------
+
+Recovered note:
+
+"The first carries magnificent rings.
+ The second is known as the Red Planet.
+ The third is the giant of our solar system."
+
+----------------------------------------
+
+Three layers. Three keys. One secret.
+
+Recover the original message.
+========================================

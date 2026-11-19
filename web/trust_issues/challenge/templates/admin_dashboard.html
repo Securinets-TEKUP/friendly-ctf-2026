@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StaffHub | Administration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand sidebar-brand"><span class="brand-mark">S</span><span>StaffHub</span></div>
+        <nav class="side-nav">
+          <a class="nav-item active" href="{{ url_for('admin_dashboard') }}">Administration</a>
+          <a class="nav-item" href="#">Employees</a>
+          <a class="nav-item" href="#">Audit log</a>
+          <a class="nav-item" href="#">Settings</a>
+        </nav>
+      </aside>
+      <main class="workspace">
+        <header class="workspace-header">
+          <div><p class="eyebrow">ADMINISTRATION</p><h1>Admin dashboard</h1></div>
+          <div class="account"><span class="avatar">A</span><span>{{ username }}</span><a href="{{ url_for('logout') }}">Sign out</a></div>
+        </header>
+        <section class="panel flag-panel">
+          <span class="status-label">SYSTEM FLAG</span>
+          <code>{{ flag }}</code>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
