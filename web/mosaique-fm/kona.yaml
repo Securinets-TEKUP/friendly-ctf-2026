@@ -32,9 +32,9 @@ challenges:
               RCTF_FLAGS: "$RCTF_FLAGS"
             read_only: true
             tmpfs:
-              - /tmp
-              - /var/www/html
-            mem_limit: 192m
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            mem_limit: 256m
             cpus: 0.5
             pids_limit: 64
             security_opt:
@@ -49,7 +49,7 @@ challenges:
           hostPrefix: mosaique-fm
           containerName: app
           containerPort: 8080
-          shouldDisplay: false
+          shouldDisplay: true
           title: Mosaïque FM
 
 deployment:
