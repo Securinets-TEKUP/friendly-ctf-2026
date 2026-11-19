@@ -1,0 +1,37 @@
+
+challenges:
+  - category: crypto
+    name: "The Threefold Secret"
+    author: "MBFH4ck3r"
+
+    description: |
+      An intercepted message was recovered from an abandoned
+      intelligence workstation.
+
+      The analyst didn't trust a single layer of encryption.
+      Instead, the message was encrypted three times using
+      different secret keys.
+
+      A note was found beside the ciphertext:
+
+      "The first carries magnificent rings.
+       The second is known as the Red Planet.
+       The third is the giant of our solar system."
+
+      Three layers. Three keys. One secret.
+
+      Can you recover the original message?
+
+    tags:
+      - Easy
+
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+
+    flags:
+      rctf: "Securinets{thr33_k3ys_on3_s3cr3t}"
+
+    attachments:
+      files:
+        - handout
