@@ -7,6 +7,7 @@ challenges:
     # EDIT: Player-facing description. Do not include the solution or flag.
     description: |
       Captain Blackbeard swore his crew would never share the whole treasure, so he chopped the loot into thirds and hid it aboard three mutinous deckhands running amok in the ship's hold. Check the crew manifest before the ship sinks—if ye can even tell a cabin boy from a phantom.
+      handout : https://drive.google.com/file/d/1bDRpJrSjfucxKcYnFe17vOYWzVkpAqAz/view?usp=sharing
     # EDIT: Optional player-facing tags.
     tags:
       - easy
@@ -18,6 +19,3 @@ challenges:
     flags:
       rctf: Securinets{pr0c_n4m3_b64}
     # KEEP: Only list files intended for players. Never add solution/.
-    attachments:
-      preCompressed:
-        - handout/handout.zst
