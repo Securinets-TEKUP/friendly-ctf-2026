@@ -15,13 +15,13 @@ challenges:
           mode: tail
     instancerConfig:
       instancer: docker
-      challengeIntegrationId: cadrage
+      challengeIntegrationId: crop
       timeoutMilliseconds: 600000
       extendable: true
       config:
         services:
           app:
-            image: "{{ images['cadrage'] }}"
+            image: "{{ images['crop'] }}"
             expose:
               - "8080"
             environment:
@@ -42,15 +42,15 @@ challenges:
             internal: true
       expose:
         - kind: https
-          hostPrefix: cadrage
+          hostPrefix: crop
           containerName: app
           containerPort: 8080
           shouldDisplay: true
-          title: Cadrage
+          title: Crop
 
 deployment:
   images:
     - path: challenge
-      name: cadrage
+      name: crop
       tag: latest
       registryName: instancer-challenges
