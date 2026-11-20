@@ -1,0 +1,59 @@
+challenges:
+  - category: web
+    name: duplicity
+    author: w0nd3r
+    description: |
+      dont even bother.
+    adminBot:
+      file: ./admin-bot.ts
+
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{f0rw4rd3d_1nt0_th3_v01d}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: duplicity
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['duplicity'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              - /tmp
+            mem_limit: 256m
+            cpus: 0.5
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: duplicity
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: duplicity service
+
+deployment:
+  images:
+    - path: challenge
+      name: duplicity
+      tag: latest
+      registryName: instancer-challenges
