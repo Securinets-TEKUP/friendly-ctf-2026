@@ -27,7 +27,7 @@ challenges:
       # KEEP: Must be unique across all dynamic challenges.
       challengeIntegrationId: greatfind
       # EDIT: Instance lifetime in milliseconds if the event needs another value.
-      timeoutMilliseconds: 1800000
+      timeoutMilliseconds: 600000
       # EDIT: Set false if teams must not extend instances.
       extendable: true
       config:
