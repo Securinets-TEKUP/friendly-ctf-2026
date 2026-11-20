@@ -1,12 +1,12 @@
 challenges:
   - category: pwn
     # EDIT: Display name shown to players.
-    name: format_string_1
+    name: format-string-2
     # EDIT: Author/team name.
-    author: segfault
+    author: s3gfault
     # EDIT: Player-facing description. Do not reveal the solution or flag.
     description: |
-      overflow the buffer and get your flag
+      The stack remembers everything you tell it. But now with a little twist.
 
       Start the instance and connect using the endpoint shown by rCTF.
     # EDIT: Adjust points if needed.
@@ -21,13 +21,13 @@ challenges:
       rctf:
         provider: flags/dynamic
         config:
-         base: Securinets{th3_st4ck_t0ld_m3_th3_s3cr3t}
-         mode: tail
+          base: Securinets{n0_null_n0_pr0blem}
+          mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
       # KEEP: Must be unique across all dynamic challenges.
-      challengeIntegrationId: format_string_1
+      challengeIntegrationId: format-string-2
       # EDIT: Instance lifetime in milliseconds if the event needs another value.
       timeoutMilliseconds: 600000
       # EDIT: Set false if teams must not extend instances.
@@ -36,7 +36,7 @@ challenges:
         services:
           app:
             # KEEP: Must match deployment.images.name below.
-            image: "{{ images['format_string_1'] }}"
+            image: "{{ images['format-string-2'] }}"
             # EDIT: Change only if the service listens on another internal port.
             expose:
               - "8080"
@@ -44,14 +44,14 @@ challenges:
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
-              JAIL_FLAG: "$RCTF_FLAG"
+              JAIL_ENV_RCTF_FLAG: "$RCTF_FLAG"
             # KEEP: Recommended challenge hardening.
             read_only: true
             mem_limit: 128m
             cpus: 0.25
             pids_limit: 64
             privileged: true
-
+            
             networks:
               - internal
         # KEEP: Prevents the challenge network from reaching external networks.
@@ -62,24 +62,24 @@ challenges:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
         - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
-          hostPrefix: format_string_1
+          hostPrefix: format-string-2
           containerName: app
           # KEEP aligned with the service expose port above.
           containerPort: 8080
           # EDIT: Set false to hide this endpoint from the challenge page.
           shouldDisplay: true
           # EDIT: Endpoint label shown to players.
-          title: format_string_1 service
+          title: format-string-2 service
 
 deployment:
   images:
     # KEEP: Must point to the folder containing the Dockerfile.
     - path: challenge
       # KEEP: Must match the image reference above.
-      name: format_string_1
+      name: format-string-2
       # EDIT: Use a new tag when publishing a deliberately changed image.
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
       registryName: instancer-challenges
       attachments:
-      - handout/format_string_1
+      - handout
