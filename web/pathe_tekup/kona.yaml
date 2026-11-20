@@ -63,6 +63,8 @@ challenges:
               MYSQL_USER: pathe
               MYSQL_PASSWORD: pathepass
               MYSQL_ROOT_PASSWORD: rootpass
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
             mem_limit: 256m
             cpus: 0.5
             pids_limit: 64
