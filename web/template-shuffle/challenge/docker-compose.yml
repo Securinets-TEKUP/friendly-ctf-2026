@@ -1,0 +1,15 @@
+services:
+  template-shuffle:
+    build: .
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 100
