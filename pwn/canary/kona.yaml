@@ -45,6 +45,7 @@ challenges:
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
+              JAIL_FLAG: "$RCTF_FLAG"
             # KEEP: Recommended challenge hardening.
             read_only: true
             mem_limit: 128m
@@ -60,7 +61,7 @@ challenges:
             internal: true
       expose:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
-        - kind: tcl-ssl
+        - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
           hostPrefix: canary
           containerName: app
