@@ -1,0 +1,11 @@
+secrets:
+  rctf_token:
+    env: RCTF_TOKEN
+
+rctf:
+  base_url: https://friendly.securinets.com
+  team_token:
+    secret: rctf_token
+
+registries:
+  instancer-challenges: ghcr.io/sicksociety/friendly-ctf-challenges

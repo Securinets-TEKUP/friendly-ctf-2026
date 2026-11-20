@@ -60,7 +60,7 @@ challenges:
             internal: true
       expose:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
-        - kind: tcl-ssl
+        - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
           hostPrefix: canary
           containerName: app
