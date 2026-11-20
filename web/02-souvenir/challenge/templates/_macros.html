@@ -1,0 +1,42 @@
+{% macro dest_card(d, href=None, cta="Use this photo") -%}
+<a class="dest-card reveal {{ 'featured' if d.featured }}" href="{{ href or '/destinations/' ~ d.id }}">
+  <div class="media">
+    <img src="{{ url_for('static', filename='img/' ~ d.img) }}" alt="{{ d.name }}, {{ d.country }}" loading="lazy">
+    {% if d.featured %}<span class="badge gold">★ Most loved</span>{% endif %}
+  </div>
+  <div class="body">
+    <span class="place">{{ d.country }}</span>
+    <h3>{{ d.name }}</h3>
+    <p>{{ d.blurb }}</p>
+    <div class="foot">
+      <span class="badge sea">{{ d.tagline }}</span>
+      <span class="btn btn-ghost btn-sm">{{ cta }} →</span>
+    </div>
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro postcard(img_src, title, message="", recipient="", country="Tunisia", flipped=False) -%}
+<div class="postcard-stage">
+  <div class="postcard {{ 'flipped' if flipped }}" id="postcard" onclick="this.classList.toggle('flipped')" title="Click to flip">
+    <div class="face front">
+      <img src="{{ img_src }}" alt="">
+      <div class="greeting"><small>Greetings from</small>{{ title }}</div>
+    </div>
+    <div class="face back">
+      <div class="message" id="pcMessage">{{ message or "Wish you were here!\n\nHere's a little souvenir from my trip. Can't wait to tell you everything ♥" }}</div>
+      <div class="divider"></div>
+      <div class="addr">
+        <div class="stamp"><img src="{{ img_src }}" alt=""></div>
+        <div class="postmark">Postcard<br>Studio<br>2026</div>
+        <div class="lines">
+          <div id="pcName">{{ recipient or "Sarra Ben Ali" }}</div>
+          <div>12 Rue de la Liberté</div>
+          <div>1002 Tunis</div>
+          <div>{{ country }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endmacro %}

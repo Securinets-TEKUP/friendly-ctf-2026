@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dest_card %}
+{% block title %}Turn your photos into postcards{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-bg"><img src="{{ url_for('static', filename='img/santorini.jpg') }}" alt="The blue domes of Oia, Santorini"></div>
+  <div class="wrap">
+    <span class="eyebrow">New · Souvenir uploader</span>
+    <h1 style="margin-top:18px">Your trip, <em>your photo</em>, a real postcard.</h1>
+    <p>Paste a link to any photo on the web and Postcard Studio fetches it, lays it out on a 350gsm card and mails it to someone you love.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent btn-lg" href="/studio">Open Postcard Studio →</a>
+      <a class="btn btn-light btn-lg" href="/destinations">Browse the photo library</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>3 MB</b>max photo size</div>
+      <div><b>2 sec</b>average fetch time</div>
+      <div><b>A6</b>museum-grade print</div>
+    </div>
+  </div>
+  <span class="hero-credit">Photo: {{ credits['santorini'].author }}</span>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">How the uploader works</span>
+      <h2 style="margin:12px 0 18px">No downloads, no uploads. Just a link.</h2>
+      <p class="lead">Found the perfect shot on your blog, your cloud drive or a photographer's site? Paste its URL. Our servers fetch the image directly and drop it onto your card, so it works the same on a slow phone connection.</p>
+      <div class="grid grid-2" style="gap:14px;margin-top:26px">
+        <div class="feature"><div class="step-n">01</div><h3>Paste a link</h3><p>Any public http(s) image URL.</p></div>
+        <div class="feature"><div class="step-n">02</div><h3>We fetch it</h3><p>Server-side, in a couple of seconds.</p></div>
+        <div class="feature"><div class="step-n">03</div><h3>Write & preview</h3><p>Flip the card, add your message.</p></div>
+        <div class="feature"><div class="step-n">04</div><h3>We mail it</h3><p>Printed in Tunis within 48h.</p></div>
+      </div>
+    </div>
+    <div class="photo-stack reveal">
+      <img src="{{ url_for('static', filename='img/kyoto.jpg') }}" alt="Fushimi Inari torii gates, Kyoto">
+      <img src="{{ url_for('static', filename='img/marrakech.jpg') }}" alt="Jemaa el-Fnaa, Marrakech">
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">No photo of your own?</span><h2>Start from our library</h2>
+        <p class="lead">Ten hand-picked destinations, shot by real photographers and openly licensed.</p></div>
+      <a class="btn btn-ghost" href="/destinations">See the full library →</a>
+    </div>
+    <div class="grid grid-3">
+      {% for d in destinations[:6] %}{{ dest_card(d, '/studio?photo=' ~ d.id) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+        <h3>Safe by design</h3><p>Our fetcher only speaks http(s) and refuses to talk to our internal network. Your card, and our servers, stay safe.</p></div>
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>
+        <h3>Print-perfect</h3><p>We auto-crop to A6, sharpen for paper and add a thin white border, just like the classics.</p></div>
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h3>Mailed worldwide</h3><p>Stamped and posted from Tunis. Most cards arrive in under 10 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <img src="{{ url_for('static', filename='img/sidi-bou-said.jpg') }}" alt="">
+      <h2>That sunset photo deserves more than a story.</h2>
+      <p>Turn it into something they can hold, pin on the fridge and keep for years.</p>
+      <a class="btn btn-accent btn-lg" href="/studio">Create my postcard →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

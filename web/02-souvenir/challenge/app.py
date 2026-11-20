@@ -1,17 +1,27 @@
+import base64
+import json
 import os
-import socket
+import sys
 import threading
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from flask import Flask, request, render_template_string
+from flask import Flask, abort, render_template, request
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, static_folder=os.path.join(BASE_DIR, "static"),
+            template_folder=os.path.join(BASE_DIR, "templates"))
 
 FLAG = os.environ.get("RCTF_FLAG") or os.environ.get("FLAG") or "Securinets{f4k3_fl4g_f0r_t3st1ng}"
 
 INTERNAL_PORT = 8081
+
+with open(os.path.join(BASE_DIR, "destinations.json"), encoding="utf-8") as fh:
+    DESTINATIONS = json.load(fh)
+with open(os.path.join(BASE_DIR, "credits.json"), encoding="utf-8") as fh:
+    CREDITS = json.load(fh)
+BY_ID = {d["id"]: d for d in DESTINATIONS}
 
 # --- Naive SSRF filter -------------------------------------------------------
 # The dev "blocked loopback" by denylisting the obvious spellings only.
@@ -72,114 +82,100 @@ def boot_internal_once():
 boot_internal_once()
 
 
-# --- Public image-fetch feature ----------------------------------------------
-PAGE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Postcard — Souvenir uploader</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Poppins', system-ui, sans-serif; color: #1d2b3a;
-           background: linear-gradient(160deg,#eaf3fb,#dfeefc); min-height: 100vh; }
-    header { background: linear-gradient(120deg,#0f4c75,#1b6ca8); color: #fff; padding: 30px 32px 54px;
-             box-shadow: 0 4px 20px rgba(15,76,117,.25); position: relative; overflow: hidden; }
-    header .scene { position: absolute; inset: 0; opacity: .25; width: 100%; height: 100%; }
-    header .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
-    header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; position: relative; }
-    header p { margin: 6px 0 0; opacity: .9; position: relative; }
-    main { max-width: 680px; margin: -32px auto 0; padding: 0 20px 48px; position: relative; }
-    .panel { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(20,50,80,.12); }
-    label { display: block; font-weight: 600; margin-bottom: 8px; }
-    input[type=url] { width: 100%; padding: 13px; border: 1px solid #c3d2de; border-radius: 10px;
-                      font-size: 1rem; font-family: inherit; }
-    input[type=url]:focus { outline: none; border-color: #1b6ca8; box-shadow: 0 0 0 3px rgba(27,108,168,.15); }
-    .btn { margin-top: 16px; padding: 12px 24px; border: 0; border-radius: 10px; font-family: inherit;
-           font-weight: 600; background: linear-gradient(120deg,#1b6ca8,#2e9bd6); color: #fff; font-size: 1rem;
-           cursor: pointer; box-shadow: 0 4px 12px rgba(27,108,168,.35); transition: transform .08s; }
-    .btn:active { transform: scale(.98); }
-    .out { margin-top: 22px; }
-    .out h3 { margin-top: 0; color: #0f4c75; }
-    pre { background: #0f1f2e; color: #7CFC98; padding: 16px; border-radius: 12px; overflow-x: auto;
-          white-space: pre-wrap; word-break: break-all; font-family: ui-monospace, monospace; }
-    .err { color: #b00020; }
-    .hint { font-size: .85rem; color: #6b8196; margin-top: 8px; }
-    footer { text-align: center; padding: 22px; font-size: .82rem; color: #6b8196; }
-  </style>
-</head>
-<body>
-  <header>
-    <svg class="scene" viewBox="0 0 800 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="680" cy="48" r="34" fill="#fff"/>
-      <rect x="60" y="96" width="80" height="64" fill="#fff"/>
-      <rect x="160" y="78" width="96" height="82" fill="#fff"/>
-      <path d="M160 78 Q208 40 256 78 Z" fill="#fff"/>
-      <rect x="300" y="104" width="70" height="56" fill="#fff"/>
-      <rect x="420" y="70" width="14" height="90" fill="#fff"/>
-    </svg>
-    <img class="photo" alt="" loading="lazy"
-         src="https://loremflickr.com/1200/300/travel,postcard/all?lock=3"
-         onerror="this.style.display='none'">
-    <h1>✉ Postcard — Souvenir uploader</h1>
-    <p>Grab a destination photo from the web for your postcard</p>
-  </header>
-  <main>
-    <div class="panel">
-      <form method="POST">
-        <label for="url">Image URL</label>
-        <input id="url" name="url" type="url" placeholder="https://example.com/beach.jpg"
-               value="{{ url_value }}" required>
-        <p class="hint">We fetch the image server-side and attach it to your card.</p>
-        <button class="btn" type="submit">Fetch photo</button>
-      </form>
-      {% if result is not none %}
-      <div class="out">
-        <h3>Fetched {{ fetched_bytes }} bytes from your URL</h3>
-        <pre>{{ result }}</pre>
-      </div>
-      {% endif %}
-      {% if error %}
-      <div class="out"><h3 class="err">Could not fetch</h3><p>{{ error }}</p></div>
-      {% endif %}
-    </div>
-  </main>
-  <footer>© 2026 Postcard · internal services are firewalled, don't even try 😉</footer>
-</body>
-</html>"""
+# --- Server-side photo fetcher -----------------------------------------------
+MAX_IMAGE_BYTES = 3 * 1024 * 1024   # images up to 3 MB are rendered on the card
+MAX_TEXT_PREVIEW = 4096             # non-image responses: show the first 4 KB
 
 
-@app.route("/", methods=["GET", "POST"])
-def index():
-    result = None
-    error = None
-    fetched_bytes = 0
-    url_value = ""
+def fetch_url(url):
+    """Fetch `url` server-side. Returns a dict describing what came back."""
+    req = urllib.request.Request(url, headers={"User-Agent": "PostcardFetcher/1.0"})
+    with urllib.request.urlopen(req, timeout=4) as resp:
+        data = resp.read(MAX_IMAGE_BYTES + 1)
+        ctype = (resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        status = getattr(resp, "status", 200)
+    out = {"status": status, "content_type": ctype or "unknown", "bytes": len(data), "image": None, "text": None}
+    if ctype.startswith("image/") and len(data) <= MAX_IMAGE_BYTES:
+        out["image"] = f"data:{ctype};base64,{base64.b64encode(data).decode()}"
+    else:
+        out["text"] = data[:MAX_TEXT_PREVIEW].decode("utf-8", "replace")
+    return out
+
+
+# --- Pages ---------------------------------------------------------------------
+@app.context_processor
+def inject_globals():
+    return {"destinations": DESTINATIONS, "credits": CREDITS}
+
+
+@app.route("/")
+def home():
+    return render_template("home.html", page="home")
+
+
+@app.route("/destinations")
+def destinations():
+    return render_template("destinations.html", page="destinations")
+
+
+@app.route("/destinations/<dest_id>")
+def destination(dest_id):
+    d = BY_ID.get(dest_id) or abort(404)
+    return render_template("destination.html", page="destinations", d=d)
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html", page="about")
+
+
+@app.route("/help")
+def help_page():
+    return render_template("help.html", page="help")
+
+
+@app.route("/credits")
+def credits_page():
+    return render_template("credits.html", page="credits")
+
+
+@app.route("/studio", methods=["GET", "POST"])
+@app.route("/", methods=["POST"])          # legacy endpoint, kept for old clients
+def studio():
+    ctx = {
+        "page": "studio", "url_value": "", "result": None, "error": None,
+        "message": "", "recipient": "", "preset": None, "source": None,
+    }
+    preset_id = request.values.get("photo")
+    if preset_id in BY_ID:
+        ctx["preset"] = BY_ID[preset_id]
 
     if request.method == "POST":
+        ctx["message"] = request.form.get("message", "")[:280]
+        ctx["recipient"] = request.form.get("recipient", "")[:80]
         url_value = request.form.get("url", "").strip()
-        blocked, reason = is_blocked(url_value)
-        if blocked:
-            error = reason
-        else:
-            try:
-                req = urllib.request.Request(url_value, headers={"User-Agent": "PostcardFetcher/1.0"})
-                with urllib.request.urlopen(req, timeout=4) as resp:
-                    data = resp.read(4096)
-                fetched_bytes = len(data)
+        ctx["url_value"] = url_value
+        if url_value:
+            blocked, reason = is_blocked(url_value)
+            if blocked:
+                ctx["error"] = reason
+            else:
                 try:
-                    result = data.decode("utf-8", "replace")
-                except Exception:
-                    result = repr(data[:200])
-            except Exception as e:
-                error = f"{type(e).__name__}: {e}"
+                    ctx["result"] = fetch_url(url_value)
+                    ctx["source"] = url_value
+                except Exception as e:
+                    ctx["error"] = f"{type(e).__name__}: {e}"
+        elif not ctx["preset"]:
+            ctx["error"] = "Paste an image URL or pick a photo from our library."
 
-    return render_template_string(
-        PAGE, result=result, error=error, fetched_bytes=fetched_bytes, url_value=url_value,
-    )
+    return render_template("studio.html", **ctx)
+
+
+@app.errorhandler(404)
+def not_found(_):
+    return render_template("404.html", page=None), 404
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080)
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+    app.run(host="0.0.0.0", port=port, threaded=True)
