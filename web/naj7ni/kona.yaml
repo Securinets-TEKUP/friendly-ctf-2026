@@ -1,0 +1,57 @@
+challenges:
+  - category: web
+    name: Naj7ni
+    author: banga
+    description: |
+      You just logged into the EduNova student portal and your grades are... not great.
+      A 6.9/20 average? That's an automatic fail. There has to be a way to fix this.
+
+      Credentials: rayan.mejri / banga132
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{1_h4v3_4_pL4n_b_If_i_failed}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: naj7ni
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['naj7ni'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: naj7ni
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: EduNova Portal
+
+deployment:
+  images:
+    - path: challenge
+      name: naj7ni
+      tag: latest
+      registryName: instancer-challenges
