@@ -12,6 +12,10 @@ challenges:
     scoring:
       initialValue: 300
       minimumValue: 50
+    attachments:
+      files:
+        - handout
+
     flags:
       rctf:
         provider: flags/static
@@ -20,9 +24,3 @@ challenges:
     # Downloadable-only challenge (no running instance). Attach the handout file.
     # NOTE: confirm the exact attachment field against one of your existing
     # static/downloadable challenges — rCTF/kona name it `files:` in most setups.
-    files:
-      - handout/output.txt
-
-deployment:
-  # No image to build — this challenge is just a static file download.
-  images: []
