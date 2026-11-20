@@ -1,0 +1,58 @@
+challenges:
+  - category: misc
+    name: Corner Cafe
+    author: REPLACE_ME_AUTHOR
+    description: |
+      Looks exactly like the place you visited yesterday.
+
+      Connect with nc/ncat to the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{full_w1dth_fr13nds_l00k_4l1ke}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: corner-cafe
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['corner-cafe'] }}"
+            expose:
+              - "8998"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              - /tmp
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: corner-cafe
+          containerName: app
+          containerPort: 8998
+          shouldDisplay: true
+          title: Corner Cafe service
+
+deployment:
+  images:
+    - path: challenge
+      name: corner-cafe
+      tag: latest
+      registryName: instancer-challenges
