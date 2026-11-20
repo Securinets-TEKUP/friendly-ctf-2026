@@ -40,32 +40,21 @@ challenges:
               - "8080"
             # KEEP: Required for per-team flag delivery.
             environment:
-              DB_HOST: db
+              DB_HOST: 127.0.0.1
               DB_NAME: pathe_tekup
               DB_USER: pathe
               DB_PASSWORD: pathepass
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
             # KEEP: Recommended challenge hardening.
-            read_only: true
-            mem_limit: 128m
-            cpus: 0.25
+            read_only: false
+            mem_limit: 512m
+            cpus: 0.75
             pids_limit: 64
             security_opt:
               - no-new-privileges:true
             cap_drop:
               - ALL
-          db:
-            # KEEP: Database service image for this challenge.
-            image: "{{ images['pathe-tekup-db'] }}"
-            environment:
-              MYSQL_DATABASE: pathe_tekup
-              MYSQL_USER: pathe
-              MYSQL_PASSWORD: pathepass
-              MYSQL_ROOT_PASSWORD: rootpass
-            mem_limit: 256m
-            cpus: 0.5
-            pids_limit: 64
         # KEEP: Prevents the challenge network from reaching external networks.
         networks:
           internal:
@@ -95,8 +84,4 @@ deployment:
       # EDIT: Use a new tag when publishing a deliberately changed image.
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
-      registryName: instancer-challenges
-    - path: challenge/db
-      name: pathe-tekup-db
-      tag: latest
       registryName: instancer-challenges
