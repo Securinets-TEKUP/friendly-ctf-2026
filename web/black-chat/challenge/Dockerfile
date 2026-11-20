@@ -31,7 +31,8 @@ COPY --chown=ctf:ctf frontend ./frontend
 COPY --chown=ctf:ctf --from=deps /app/backend/node_modules ./backend/node_modules
 
 # users.json is written at runtime by db.js -> give the app user a writable
-# spot for it. Everything else stays read-only (enforced in docker-compose.yml).
+# spot for it. On the instancer the container is read_only and USERS_DB_FILE
+# points to /tmp (tmpfs) instead (see kona.yaml).
 RUN mkdir -p /app/backend && chown -R ctf:ctf /app/backend
 
 ENV NODE_ENV=production \

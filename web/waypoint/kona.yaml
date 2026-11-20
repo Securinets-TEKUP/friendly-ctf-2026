@@ -14,8 +14,14 @@ challenges:
     scoring:
       initialValue: 500
       minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
     flags:
-      rctf: Securinets{WH3N_TRU5T_F4D35_ID3NT1TY_D1S4PP34R5}
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{WH3N_TRU5T_F4D35_ID3NT1TY_D1S4PP34R5}
+          mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
@@ -36,14 +42,18 @@ challenges:
               - "20020"
             # DATABASE_URL / JWT_SECRET / CAPTCHA_SECRET come from challenge/.env,
             # which is copied into the image by the original Dockerfile.
+            # KEEP: Required for per-team flag delivery.
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
             tmpfs:
-              - /tmp
-            mem_limit: 1g
-            cpus: 1
-            pids_limit: 512
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            # MariaDB (16M buffer pool, ~80-100 MB) + next start (~150 MB).
+            # cpus kept at 0.5: boot (migrate + seed + Next) is already ~1 min.
+            mem_limit: 384m
+            cpus: 0.5
+            pids_limit: 128
             security_opt:
               - no-new-privileges:true
             cap_drop:

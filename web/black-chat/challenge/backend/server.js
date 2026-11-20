@@ -98,7 +98,7 @@ app.post('/api/chat', authMiddleware, (req, res) => {
 
 
 app.get('/api/admin/check', authMiddleware, adminMiddleware, (req, res) => {
-  res.json({ ok: true, message: 'Securinets{7H3_5M4LL357_L13_C4N_H1D3_7H3_B1GG357_7RU7H}' });
+  res.json({ ok: true, message: process.env.RCTF_FLAG || 'Securinets{7H3_5M4LL357_L13_C4N_H1D3_7H3_B1GG357_7RU7H}' });
 });
 
 app.listen(PORT, () => {

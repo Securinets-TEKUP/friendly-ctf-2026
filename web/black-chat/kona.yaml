@@ -8,12 +8,20 @@ challenges:
     description: |
       At first glance, everything appears to be perfectly normal...
       But blind trust has a way of turning the strongest defenses into their weakest point.
+
+      Start the instance and connect using the endpoint shown by rCTF.
     # EDIT: Adjust points if needed.
     scoring:
       initialValue: 500
       minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
     flags:
-      rctf: Securinets{7H3_5M4LL357_L13_C4N_H1D3_7H3_B1GG357_7RU7H}
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{7H3_5M4LL357_L13_C4N_H1D3_7H3_B1GG357_7RU7H}
+          mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
@@ -31,17 +39,23 @@ challenges:
             # The Node app listens on PORT (20023, as in the original Dockerfile).
             expose:
               - "20023"
+            # KEEP: Required for per-team flag delivery.
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
               NODE_ENV: "production"
               PORT: "20023"
-
+              # users.json lives on the tmpfs because the root fs is read-only.
+              USERS_DB_FILE: "/tmp/users.json"
+            # KEEP: Recommended challenge hardening.
+            read_only: true
             tmpfs:
-              - /tmp
-            mem_limit: 256m
-            cpus: 0.5
-            pids_limit: 100
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            # Single Express process (~50-70 MB RSS) + small users.json on tmpfs.
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
             security_opt:
               - no-new-privileges:true
             cap_drop:

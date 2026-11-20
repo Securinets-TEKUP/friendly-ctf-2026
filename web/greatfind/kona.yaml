@@ -13,8 +13,14 @@ challenges:
     scoring:
       initialValue: 500
       minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
     flags:
-      rctf: Securinets{th3_sm4ll3st_clu3_h1d3s_th3_b1gg3st_s3cr3t}
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{th3_sm4ll3st_clu3_h1d3s_th3_b1gg3st_s3cr3t}
+          mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
@@ -32,6 +38,7 @@ challenges:
             # The Node app listens on PORT (20022, as in the original Dockerfile).
             expose:
               - "20022"
+            # KEEP: Required for per-team flag delivery.
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
@@ -45,10 +52,12 @@ challenges:
             # KEEP: Recommended challenge hardening.
             read_only: true
             tmpfs:
-              - /tmp
-            mem_limit: 256m
-            cpus: 0.5
-            pids_limit: 128
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            # Single Express + Mongoose process (~70-90 MB RSS).
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
             security_opt:
               - no-new-privileges:true
             cap_drop:
@@ -56,18 +65,27 @@ challenges:
           # MongoDB backend, reachable only from the app on the internal network.
           mongo:
             image: "mongo:7"
+            # Cap the WiredTiger cache (default would be 256 MB minimum) so
+            # mongod fits in a small memory limit; the database is tiny.
+            command: ["--wiredTigerCacheSizeGB", "0.1"]
             expose:
               - "27017"
+            # KEEP: The validator requires every service to map the flag vars.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
             # Data lives in tmpfs: every instance starts with a fresh database
             # that server.js seeds on startup.
             read_only: true
             tmpfs:
-              - /data/db
-              - /data/configdb
-              - /tmp
-            mem_limit: 512m
-            cpus: 0.5
-            pids_limit: 256
+              /data/db: "rw,size=128m,mode=1777"
+              /data/configdb: "rw,size=16m,mode=1777"
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            # mongod baseline (~100 MB) + 100 MB WiredTiger cache + tmpfs data.
+            mem_limit: 256m
+            cpus: 0.25
+            pids_limit: 128
             security_opt:
               - no-new-privileges:true
             # The mongo entrypoint chowns /data/db and drops to the mongodb user.

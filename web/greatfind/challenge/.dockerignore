@@ -6,6 +6,5 @@ npm-debug.log
 .gitignore
 .vscode
 *.md
-docker-compose.yml
 Dockerfile
 .dockerignore

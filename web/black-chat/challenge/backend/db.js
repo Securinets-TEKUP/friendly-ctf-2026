@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DB_FILE = path.join(__dirname, 'users.json');
+const DB_FILE = process.env.USERS_DB_FILE || path.join(__dirname, 'users.json');
 
 // Make sure the file exists. We seed it with one admin account
 // so you can test the /admin page immediately.
