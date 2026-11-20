@@ -1,7 +1,7 @@
 challenges:
-  - category: misc
+  - category: Jail
     name: Blue Umbrella
-    author: REPLACE_ME_AUTHOR
+    author: BALD
     description: |
       Left behind on a bench, waiting for someone to notice it.
 
@@ -30,6 +30,8 @@ challenges:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
             read_only: true
+            tmpfs:
+              - /tmp:rw,noexec,nosuid,size=64m,mode=1777
             mem_limit: 128m
             cpus: 0.25
             pids_limit: 64
