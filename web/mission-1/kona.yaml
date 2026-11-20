@@ -1,0 +1,56 @@
+challenges:
+  - category: web
+    name: Mission 1
+    author: banga
+    description: |
+      You just logged into the EduNova student portal. Something about how the app loads your data doesn't feel right...
+
+      Credentials: guest / guest
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{Sql1_v14_1d0r_1234}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: mission-1
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['mission-1'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: mission-1
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: EduNova Portal
+
+deployment:
+  images:
+    - path: challenge
+      name: mission-1
+      tag: latest
+      registryName: instancer-challenges
