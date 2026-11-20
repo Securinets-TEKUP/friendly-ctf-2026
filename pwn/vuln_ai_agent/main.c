@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <string.h>
+#include <stdlib.h>
+#include <errno.h>
+
 
 #define SIZE 64
 #define SIZE_OUT 128
@@ -13,8 +16,8 @@
 
 
 void send_instruction(char *inp){
-	printf("==> ");
-	fgets(inp,128,stdin);
+    printf("==> ");
+    fgets(inp,128,stdin);
 }
 
 
@@ -24,9 +27,9 @@ void process_instruction(){
     printf("[*] Thinking ................. \n");
     printf("[*] After processing your question  , here is your response :\n");
 
-    FILE *fp = fopen("flag.txt", "r");
+    FILE *fp = fopen("/app/flag.txt", "r");
     if (!fp) {
-        perror("fopen failed");
+        printf("fopen failed: %s\n", strerror(errno));
         return;
     }
 
@@ -35,17 +38,14 @@ void process_instruction(){
     fclose(fp);
 }
 
-
-
-
 void menu(){
-	printf("\n");
-	printf("Give me the target to pwn : \n");
+    printf("\n");
+    printf("Give me the target to pwn : \n");
 }
 
 void banner(){
     printf(MAGENTA "╔══════════════════════════════════════════════════════════════════════╗\n" RESET);
-    printf(MAGENTA "║" CYAN "              x1NF3RN0x — OFFENSIVE AI AGENT  v1.0                      " MAGENTA "║\n" RESET);
+    printf(MAGENTA "║" CYAN "          x1NF3RN0x — OFFENSIVE AI AGENT  v1.0     " MAGENTA "║\n" RESET);
     printf(MAGENTA "╚══════════════════════════════════════════════════════════════════════╝\n" RESET);
     printf(GREEN   "[*] " RESET "Booting neural core");
     fflush(stdout);
@@ -65,16 +65,13 @@ void thinking(){
 
 int main(){
 
-	char inp[SIZE];
-	banner();
+    setvbuf(stdout, NULL, _IONBF, 0);
+    
+    char inp[SIZE];
+    banner();
     printf(RED "-------------------------------------------------------------------------\n" RESET);
     menu();
     send_instruction(inp);
     thinking();
     printf(RED "-------------------------------------------------------------------------\n" RESET);
 }
-
-
-
-
-
