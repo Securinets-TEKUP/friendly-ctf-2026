@@ -22,20 +22,21 @@ void send_instruction(char *inp){
 
 
 void process_instruction(){
-    char secret[256];
     setuid(0);
     printf("[*] Thinking ................. \n");
     printf("[*] After processing your question  , here is your response :\n");
 
-    FILE *fp = fopen("/app/flag.txt", "r");
-    if (!fp) {
-        printf("fopen failed: %s\n", strerror(errno));
+    char *flag = getenv("JAIL_FLAG");
+    if (!flag) {
+        flag = getenv("RCTF_FLAG");
+    }
+
+    if (!flag) {
+        printf("flag not set\n");
         return;
     }
 
-    fgets(secret, sizeof(secret), fp);
-    printf("%s", secret);
-    fclose(fp);
+    printf("%s\n", flag);
 }
 
 void menu(){
