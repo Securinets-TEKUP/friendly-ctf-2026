@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduNova - Portail Etudiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <div id="login-view" class="view">
+      <div class="login-wrapper">
+        <div class="login-left">
+          <div class="login-brand">
+            <div class="brand-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="12" fill="#0057B8"/>
+                <path d="M14 34V18L24 12L34 18V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 34V26H28V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="21" r="3" stroke="white" stroke-width="2"/>
+              </svg>
+            </div>
+            <h1>EduNova</h1>
+            <p class="brand-tagline">Portail Universitaire</p>
+          </div>
+          <div class="login-features">
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2L3 7v11h14V7l-7-5zm0 2.24L15 8v8H5V8l5-3.76z"/><rect x="8" y="11" width="4" height="5"/></svg>
+              <span>Notes et releves</span>
+            </div>
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4h12v2H4V4zm0 4h12v2H4V8zm0 4h8v2H4v-2z"/></svg>
+              <span>Emploi du temps</span>
+            </div>
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"/></svg>
+              <span>Suivi academique</span>
+            </div>
+          </div>
+        </div>
+        <div class="login-right">
+          <div class="login-card">
+            <h2>Connexion</h2>
+            <p class="login-subtitle">Espace etudiant</p>
+            <form id="login-form">
+              <div class="form-group">
+                <label for="username">Identifiant</label>
+                <input type="text" id="username" name="username" placeholder="Identifiant" required autocomplete="username">
+              </div>
+              <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" placeholder="Mot de passe" required autocomplete="current-password">
+              </div>
+              <div id="login-error" class="error-message hidden"></div>
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Se connecter</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 3l5 5-5 5V3z"/></svg>
+              </button>
+            </form>
+            <div class="login-footer">
+              <p>&copy; 2026 EduNova</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboard-view" class="view hidden">
+      <header class="top-header">
+        <div class="header-left">
+          <div class="header-brand">
+            <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#0057B8"/>
+              <path d="M14 34V18L24 12L34 18V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 34V26H28V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="21" r="3" stroke="white" stroke-width="2"/>
+            </svg>
+            <span>EduNova</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="user-menu">
+            <div class="user-avatar" id="user-avatar">R</div>
+            <div class="user-info">
+              <span class="user-name" id="user-name">Etudiant</span>
+              <span class="user-role" id="user-role">student</span>
+            </div>
+            <button class="btn-icon" id="logout-btn" title="Deconnexion">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M13 5l-1.41 1.41L13.17 8H6v2h7.17l-1.58 1.59L13 13l4-4-4-4zM3 3h6V1H3C1.9 1 1 1.9 1 3v12c0 1.1.9 2 2 2h6v-2H3V3z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-layout">
+        <aside class="sidebar">
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M3 3h6v6H3V3zm0 8h6v6H3v-6zm8-8h6v6h-6V3zm0 8h6v6h-6v-6z"/></svg>
+              <span>Tableau de bord</span>
+            </a>
+            <a href="#" class="nav-item" data-page="grades">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4h12v2H4V4zm0 4h12v2H4V8zm0 4h8v2H4v-2z"/></svg>
+              <span>Notes</span>
+            </a>
+            <a href="#" class="nav-item" data-page="transcript">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M14 2H6a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2zm0 14H6V4h8v12zM7 6h6v1H7V6zm0 3h6v1H7V9zm0 3h4v1H7v-1z"/></svg>
+              <span>Releve</span>
+            </a>
+            <a href="#" class="nav-item" data-page="schedule">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm1-6.41V5H9v5.41l3.29 3.3 1.42-1.42L11 9.59z"/></svg>
+              <span>Emploi</span>
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <div class="semester-badge">
+              <span>S1 2026-2027</span>
+              <span class="semester-status">En cours</span>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main-content">
+
+          <div id="page-dashboard" class="page-content">
+            <div class="content-header">
+              <h2>Tableau de bord</h2>
+              <p class="text-muted">Bienvenue, <span id="welcome-name">Etudiant</span></p>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-label">Moyenne</div>
+                <div class="stat-value" id="dash-average">-</div>
+                <div class="stat-sub">/20</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Matieres</div>
+                <div class="stat-value" id="dash-subjects">-</div>
+                <div class="stat-sub">inscrit</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Resultat</div>
+                <div class="stat-value" id="dash-status">-</div>
+                <div class="stat-sub" id="dash-status-sub">&nbsp;</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Semestre</div>
+                <div class="stat-value stat-text">S1</div>
+                <div class="stat-sub">2026-2027</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Annonces</h3></div>
+              <div class="announcements">
+                <div class="announcement-item">
+                  <div class="announcement-date">18 Nov 2026</div>
+                  <div class="announcement-body">
+                    <strong>Examens S1</strong>
+                    <p>Les examens du premier semestre se derouleront du 15 au 26 janvier 2027. Les convocations seront disponibles a partir du 5 janvier.</p>
+                  </div>
+                </div>
+                <div class="announcement-item">
+                  <div class="announcement-date">12 Nov 2026</div>
+                  <div class="announcement-body">
+                    <strong>Inscriptions S2</strong>
+                    <p>Les inscriptions pedagogiques pour le second semestre ouvriront le 1er fevrier 2027. Pensez a valider votre choix de modules.</p>
+                  </div>
+                </div>
+                <div class="announcement-item">
+                  <div class="announcement-date">5 Nov 2026</div>
+                  <div class="announcement-body">
+                    <strong>Maintenance portail</strong>
+                    <p>Le portail sera indisponible le samedi 22 novembre de 02h00 a 06h00 pour une mise a jour.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-grades" class="page-content hidden">
+            <div class="content-header">
+              <h2 id="grades-title">Notes du semestre</h2>
+              <p id="grades-subtitle" class="text-muted">S1 2026-2027</p>
+            </div>
+
+            <div id="admin-badge" class="admin-badge hidden">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0L0 3.5v4.9C0 12.05 2.99 15.17 7 16c4.01-.83 7-3.95 7-7.6V3.5L7 0z"/></svg>
+              Vue Admin
+            </div>
+
+            <div class="card">
+              <div class="table-wrapper">
+                <table id="grades-table">
+                  <thead>
+                    <tr>
+                      <th>Matiere</th>
+                      <th class="admin-col hidden">Etudiant</th>
+                      <th>Coeff</th>
+                      <th>Note</th>
+                      <th>Resultat</th>
+                      <th class="admin-col hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="grades-body"></tbody>
+                  <tfoot>
+                    <tr class="avg-row">
+                      <td><strong>Moyenne generale</strong></td>
+                      <td class="admin-col hidden"></td>
+                      <td></td>
+                      <td><strong id="grades-avg">-</strong> / 20</td>
+                      <td><span id="grades-result" class="status-badge">-</span></td>
+                      <td class="admin-col hidden"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-transcript" class="page-content hidden">
+            <div class="content-header">
+              <h2>Releve de notes</h2>
+              <p class="text-muted">Document officiel</p>
+            </div>
+
+            <div id="transcript-doc" class="transcript-doc">
+              <div class="transcript-header-block">
+                <div class="transcript-uni">
+                  <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="12" fill="#0057B8"/>
+                    <path d="M14 34V18L24 12L34 18V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 34V26H28V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="24" cy="21" r="3" stroke="white" stroke-width="2"/>
+                  </svg>
+                  <div>
+                    <strong>EduNova</strong>
+                    <span>Universite des Sciences et Technologies</span>
+                  </div>
+                </div>
+                <h3>Releve de Notes Officiel</h3>
+              </div>
+
+              <div class="transcript-info">
+                <div class="info-row"><span>Etudiant</span><strong id="tr-name">-</strong></div>
+                <div class="info-row"><span>N° Etudiant</span><strong id="tr-id">-</strong></div>
+                <div class="info-row"><span>Departement</span><strong id="tr-dept">-</strong></div>
+                <div class="info-row"><span>Semestre</span><strong id="tr-sem">-</strong></div>
+              </div>
+
+              <table class="transcript-table">
+                <thead>
+                  <tr>
+                    <th>Matiere</th>
+                    <th>Coefficient</th>
+                    <th>Note / 20</th>
+                  </tr>
+                </thead>
+                <tbody id="tr-grades"></tbody>
+                <tfoot>
+                  <tr>
+                    <td><strong>Moyenne Generale</strong></td>
+                    <td></td>
+                    <td><strong id="tr-avg">-</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <div class="transcript-result">
+                <span>Decision du jury :</span>
+                <strong id="tr-result">-</strong>
+              </div>
+
+              <div id="tr-validation" class="transcript-validation hidden">
+                <span>Code de validation :</span>
+                <code id="tr-code">-</code>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-schedule" class="page-content hidden">
+            <div class="content-header">
+              <h2>Emploi du temps</h2>
+              <p class="text-muted">S1 2026-2027</p>
+            </div>
+
+            <div class="card">
+              <div class="table-wrapper">
+                <table id="schedule-table" class="schedule-table">
+                  <thead>
+                    <tr>
+                      <th>Jour</th>
+                      <th>Horaire</th>
+                      <th>Matiere</th>
+                      <th>Type</th>
+                      <th>Salle</th>
+                    </tr>
+                  </thead>
+                  <tbody id="schedule-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <div id="edit-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Modifier la note</h3>
+          <button class="btn-icon modal-close">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Matiere: <strong id="edit-subject"></strong></p>
+          <p>Etudiant: <strong id="edit-student"></strong></p>
+          <div class="form-group">
+            <label for="edit-grade">Nouvelle note (0-20)</label>
+            <input type="number" id="edit-grade" min="0" max="20" step="0.5" required>
+          </div>
+          <div id="edit-error" class="error-message hidden"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary modal-close">Annuler</button>
+          <button class="btn btn-primary" id="save-grade-btn">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
