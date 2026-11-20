@@ -1,0 +1,132 @@
+challenges:
+  - category: cloud
+    # EDIT: Display name shown to players.
+    name: Promotion
+    # EDIT: Author/team name.
+    author: maverick23bits
+    # EDIT: Player-facing description. Do not reveal the solution or flag.
+    description: |
+      The venue crew is gone. Their cloud account is still online, but the
+      good stuff was locked away before they left.
+
+      The challenge page shows an S3 endpoint. Use the AWS CLI to explore it.
+    # EDIT: change the release time based on the wave.
+    releaseTime: 2026-11-20T23:00:00
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{promotion}
+          mode: tail
+    # KEEP: This section connects rCTF to the Docker instancer.
+    instancerConfig:
+      instancer: docker
+      # KEEP: Must be unique across all dynamic challenges.
+      challengeIntegrationId: promotion
+      # EDIT: Instance lifetime in milliseconds if the event needs another value.
+      timeoutMilliseconds: 1800000
+      # EDIT: Set false if teams must not extend instances.
+      extendable: true
+      config:
+        services:
+          gateway:
+            # KEEP: Must match deployment.images.name below.
+            image: "{{ images['promotion-gateway'] }}"
+            # Player-facing S3/IAM/STS endpoint. Floci is never exposed directly.
+            expose:
+              - "8080"
+            # KEEP: Required for per-team flag delivery.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            networks:
+              - backend
+            depends_on:
+              - floci
+            # KEEP: Recommended challenge hardening.
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=16m,mode=1777"
+              /var/cache/nginx: "rw,size=16m,mode=1777"
+              /var/run: "rw,size=8m,mode=1777"
+            mem_limit: 16m
+            cpus: 0.1
+            pids_limit: 16
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+          floci:
+            image: "{{ images['promotion-floci'] }}"
+            expose:
+              - "4566"
+            # KEEP: Required for per-team flag delivery.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+              FLOCI_STORAGE_MODE: "memory"
+              FLOCI_HOSTNAME: "floci"
+              FLOCI_DEFAULT_ACCOUNT_ID: "000000000000"
+              FLOCI_SERVICES_UI_ENABLED: "false"
+              FLOCI_INIT_HOOKS_TIMEOUT_SECONDS: "120"
+              PYTHONDONTWRITEBYTECODE: "1"
+              FLOCI_SERVICES_S3_ENFORCE_AUTH: "true"
+              FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+              FLOCI_SERVICES_LAMBDA_ENABLED: "false"
+              FLOCI_SERVICES_RDS_ENABLED: "false"
+              FLOCI_SERVICES_ECS_ENABLED: "false"
+              FLOCI_SERVICES_EKS_ENABLED: "false"
+              FLOCI_SERVICES_ELASTICACHE_ENABLED: "false"
+              FLOCI_SERVICES_OPENSEARCH_ENABLED: "false"
+              FLOCI_SERVICES_MSK_ENABLED: "false"
+            networks:
+              - backend
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=64m,mode=1777"
+              /run: "rw,size=16m,mode=1777"
+              /app/data: "rw,size=16m,mode=1777"
+            mem_limit: 128m
+            cpus: 0.5
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        # KEEP: Prevents the challenge network from reaching external networks.
+        networks:
+          backend:
+            internal: true
+      expose:
+        # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
+        - kind: https
+          # KEEP aligned with the hostname players receive.
+          hostPrefix: promotion
+          containerName: gateway
+          # KEEP aligned with the service expose port above.
+          containerPort: 8080
+          # EDIT: Set false to hide this endpoint from the challenge page.
+          shouldDisplay: true
+          # EDIT: Endpoint label shown to players.
+          title: Promotion S3 endpoint
+
+deployment:
+  images:
+    # KEEP: Must point to the folder containing the Dockerfile.
+    - path: challenge/gateway
+      # KEEP: Must match the image reference above.
+      name: promotion-gateway
+      # EDIT: Use a new tag when publishing a deliberately changed image.
+      tag: latest
+      # KEEP: Registry key declared in the repository root kona.yaml.
+      registryName: instancer-challenges
+    - path: challenge/floci
+      name: promotion-floci
+      tag: latest
+      registryName: instancer-challenges
