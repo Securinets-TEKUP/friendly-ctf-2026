@@ -1,0 +1,58 @@
+challenges:
+  - category: misc
+    name: Blue Umbrella
+    author: REPLACE_ME_AUTHOR
+    description: |
+      Left behind on a bench, waiting for someone to notice it.
+
+      Connect with nc/ncat to the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{3mpty_bu1lt1ns_full_0bject_gr4ph}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: blue-umbrella
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['blue-umbrella'] }}"
+            expose:
+              - "8998"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              - /tmp
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: blue-umbrella
+          containerName: app
+          containerPort: 8998
+          shouldDisplay: true
+          title: Blue Umbrella service
+
+deployment:
+  images:
+    - path: challenge
+      name: blue-umbrella
+      tag: latest
+      registryName: instancer-challenges

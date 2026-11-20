@@ -1,0 +1,58 @@
+challenges:
+  - category: misc
+    name: Morning Coffee
+    author: REPLACE_ME_AUTHOR
+    description: |
+      A quiet start to the day. Nothing suspicious here.
+
+      Connect with nc/ncat to the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{str1ngs_c4n_b3_sp1it_4nd_g1ued}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: morning-coffee
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['morning-coffee'] }}"
+            expose:
+              - "8998"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              - /tmp
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: morning-coffee
+          containerName: app
+          containerPort: 8998
+          shouldDisplay: true
+          title: Morning Coffee service
+
+deployment:
+  images:
+    - path: challenge
+      name: morning-coffee
+      tag: latest
+      registryName: instancer-challenges
