@@ -5,7 +5,8 @@ challenges:
     # EDIT: Author/team name.
     author: Cyb3rNrd
     # EDIT: Player-facing description. Do not include the solution or flag.
-    description: A junior security analyst tried to implement a secure chat protocol using a stream cipher backed by a pseudo-random number generator (PRNG), but they made the cardinal sin of cryptography: reusing the keystream.
+    description:
+      A junior security analyst tried to implement a secure chat protocol using a stream cipher backed by a pseudo-random number generator (PRNG), but they made the cardinal sin of cryptography: reusing the keystream.
     # EDIT: Optional player-facing tags.
     tags:
       - Medium
