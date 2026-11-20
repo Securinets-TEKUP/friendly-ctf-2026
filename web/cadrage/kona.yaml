@@ -28,7 +28,7 @@ challenges:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
             tmpfs:
-              - /tmp:size=50M
+              /tmp: "rw,size=64m,mode=1777"
             read_only: true
             mem_limit: 128m
             cpus: 0.25
