@@ -1,5 +1,5 @@
 challenges:
-  - category: foren
+  - category: misc
     name: ghost-ship
     author: xDU0
     description: |
@@ -7,7 +7,7 @@ challenges:
       uncharted coast, then the harbour master swore the picture was just a
       picture. The captain thinks otherwise. Find what the ship is hiding.
     tags:
-      - medium
+      - easy
     scoring:
       initialValue: 500
       minimumValue: 100
