@@ -9,6 +9,9 @@ challenges:
     scoring:
       initialValue: 500
       minimumValue: 100
+    attachments:
+      files:
+        - Handouts
     flags:
       rctf:
         provider: flags/dynamic
