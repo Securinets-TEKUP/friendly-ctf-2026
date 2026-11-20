@@ -1,7 +1,7 @@
 challenges:
   - category: pwn
     # EDIT: Display name shown to players.
-    name: vuln_agent_break
+    name: vuln-agent-break
     # EDIT: Author/team name.
     author: x1NF3RN0x
     # EDIT: Player-facing description. Do not reveal the solution or flag.
@@ -27,7 +27,7 @@ challenges:
     instancerConfig:
       instancer: docker
       # KEEP: Must be unique across all dynamic challenges.
-      challengeIntegrationId: vuln_agent_break
+      challengeIntegrationId: vuln-agent-break
       # EDIT: Instance lifetime in milliseconds if the event needs another value.
       timeoutMilliseconds: 600000
       # EDIT: Set false if teams must not extend instances.
@@ -36,7 +36,7 @@ challenges:
         services:
           app:
             # KEEP: Must match deployment.images.name below.
-            image: "{{ images['vuln_agent_break'] }}"
+            image: "{{ images['vuln-agent-break'] }}"
             # EDIT: Change only if the service listens on another internal port.
             expose:
               - "8080"
@@ -62,21 +62,21 @@ challenges:
         # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
         - kind: tcp-ssl
           # KEEP aligned with the hostname players receive.
-          hostPrefix: vuln_agent_break
+          hostPrefix: vuln-agent-break
           containerName: app
           # KEEP aligned with the service expose port above.
           containerPort: 8080
           # EDIT: Set false to hide this endpoint from the challenge page.
           shouldDisplay: true
           # EDIT: Endpoint label shown to players.
-          title: vuln_agent_break service
+          title: vuln-agent-break service
 
 deployment:
   images:
     # KEEP: Must point to the folder containing the Dockerfile.
     - path: challenge
       # KEEP: Must match the image reference above.
-      name: vuln_agent_break
+      name: vuln-agent-break
       # EDIT: Use a new tag when publishing a deliberately changed image.
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
