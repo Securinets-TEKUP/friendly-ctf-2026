@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Launch week sale{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-bg"><img src="{{ url_for('static', filename='img/sidi-bou-said.jpg') }}" alt="Sidi Bou Saïd"></div>
+  <div class="wrap">
+    <span class="eyebrow">Launch week · one coupon per customer</span>
+    <h1 style="margin-top:18px">The postcard sale<br>is <em>live</em>.</h1>
+    <p>Grab your {{ coupon_value }} free launch credits, pick a card and we'll print and mail it from Tunis. The whole collection is on sale, all week.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent btn-lg" href="/shop">Shop the sale →</a>
+      <a class="btn btn-light btn-lg" href="/how-it-works">How credits work</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>{{ coupon_value }}</b>free credits with <code style="color:#ffd9a8">{{ coupon_code }}</code></div>
+      <div><b>10</b>destinations on sale</div>
+      <div><b>48h</b>print &amp; mail time</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">The one everyone wants</span><h2>Featured: {{ grail.name }}</h2>
+        <p class="lead">Our most-loved card, and the priciest in the shop at {{ grail.price }} credits.</p></div>
+      <a class="btn btn-ghost" href="/postcard/{{ grail.id }}">See the card →</a>
+    </div>
+    <div class="split" style="gap:48px">
+      <div class="reveal" style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)">
+        <img src="{{ url_for('static', filename='img/' ~ grail.img) }}" alt="{{ grail.name }}" style="width:100%;aspect-ratio:3/2;object-fit:cover">
+      </div>
+      <div class="reveal">
+        <span class="badge gold">★ {{ grail.tagline }}</span>
+        <p class="lead" style="margin:16px 0">{{ grail.description }}</p>
+        <div class="facts">
+          <div class="fact"><span>Price</span><b>{{ grail.price }} credits</b></div>
+          <div class="fact"><span>One coupon gives</span><b>{{ coupon_value }} credits</b></div>
+        </div>
+        <div class="alert info" style="margin-bottom:18px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <div>Honest maths: one coupon ({{ coupon_value }}) is less than {{ grail.price }}. Launch week only lasts so long…</div>
+        </div>
+        <a class="btn btn-primary btn-lg" href="/shop">Open the shop →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:44px"><span class="eyebrow">How the sale works</span><h2 style="margin-top:12px">Three steps to a postcard in the post</h2></div>
+    <div class="grid grid-3">
+      <div class="feature reveal"><div class="step-n">01</div><h3>Redeem your coupon</h3><p>Enter <code>{{ coupon_code }}</code> in the shop for {{ coupon_value }} free credits. One per customer.</p></div>
+      <div class="feature reveal"><div class="step-n">02</div><h3>Pick your cards</h3><p>Spend credits on any postcard in the collection. Prices start at 15 credits.</p></div>
+      <div class="feature reveal"><div class="step-n">03</div><h3>We print &amp; mail</h3><p>Printed on 350gsm card and posted from Tunis within 48 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap center">
+    <h2 style="margin-bottom:10px">Ready to send one?</h2>
+    <p class="lead" style="margin:0 auto 24px">Your {{ coupon_value }} launch credits are waiting in the shop.</p>
+    <a class="btn btn-accent btn-lg" href="/shop">Shop the sale →</a>
+  </div>
+</section>
+{% endblock %}

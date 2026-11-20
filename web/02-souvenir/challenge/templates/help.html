@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Help centre{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <span>Help</span></div>
+    <span class="eyebrow">Help centre</span>
+    <h1>Questions about the Studio</h1>
+  </div>
+</section>
+<section class="section tight" style="padding-top:0">
+  <div class="wrap faq" style="max-width:820px">
+    <details open><summary>Which links can I paste?</summary><p>Any public http or https URL that points directly at an image (JPG, PNG, WebP or GIF), up to 3 MB. Links to web pages won't work. Right-click the photo and choose "Copy image address".</p></details>
+    <details><summary>Why does it say my link "isn't an image"?</summary><p>Our fetcher downloaded something, but the server didn't label it as an image. We show you the first few kilobytes of what came back so you can see what went wrong.</p></details>
+    <details><summary>Why was my link rejected?</summary><p>For security, the uploader refuses non-http(s) links and links to our own internal network. If you think a legitimate link was blocked, contact us.</p></details>
+    <details><summary>Does my browser download the photo?</summary><p>No. Our servers fetch it, which keeps things fast on mobile data and lets us check the image before printing.</p></details>
+    <details><summary>How long until my card arrives?</summary><p>We print within 48 hours. Delivery takes 2–4 days in Tunisia, 4–9 days in Europe and up to 3 weeks elsewhere.</p></details>
+  </div>
+</section>
+{% endblock %}

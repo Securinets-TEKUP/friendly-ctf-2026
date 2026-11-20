@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Photo credits{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <span>Photo credits</span></div>
+    <span class="eyebrow">Thank you, photographers</span>
+    <h1>Photo credits</h1>
+    <p class="lead">All postcard photos come from Wikimedia Commons under free licences.</p>
+  </div>
+</section>
+<section class="section tight" style="padding-top:0">
+  <div class="wrap grid grid-2">
+    {% for k, v in credits.items() %}
+    <a class="panel" href="{{ v.source }}" target="_blank" rel="noopener" style="display:flex;gap:16px;align-items:center;padding:16px">
+      <img src="{{ url_for('static', filename='img/' ~ k ~ '.jpg') }}" alt="" style="width:96px;height:72px;object-fit:cover;border-radius:10px;flex:none" loading="lazy">
+      <div style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.title }}</b>
+      <span class="muted" style="font-size:.88rem">{{ v.author }} · {{ v.license }}</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

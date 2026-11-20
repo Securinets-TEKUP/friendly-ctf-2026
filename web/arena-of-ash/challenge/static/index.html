@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ARENA OF ASH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="crt"></div>
+<div id="flash-overlay"></div>
+
+<div id="screen-login" class="screen active">
+  <h1 class="title">ARENA <span class="accent">OF ASH</span></h1>
+  <p class="subtitle">enter the gate</p>
+  <form id="login-form">
+    <label>CHARACTER NAME
+      <input id="in-name" type="text" maxlength="24" autocomplete="off" required>
+    </label>
+    <button type="submit">ENTER</button>
+  </form>
+  <p id="login-error" class="error"></p>
+</div>
+
+<div id="screen-menu" class="screen">
+  <h1 class="title">ARENA <span class="accent">OF ASH</span></h1>
+  <div class="menu-grid">
+    <div class="panel">
+      <h2>YOUR CHARACTER</h2>
+      <canvas id="menu-sprite" width="96" height="96"></canvas>
+      <p id="menu-name" class="char-name">---</p>
+      <p id="menu-power" class="power-tag">POWER: ---</p>
+      <button id="btn-arena">ENTER THE ARENA</button>
+    </div>
+    <div class="panel">
+      <h2>LEADERBOARD</h2>
+      <ul id="leaderboard"></ul>
+    </div>
+  </div>
+</div>
+
+<div id="screen-arena" class="screen">
+  <div class="hud">
+    <div class="hud-side">
+      <p id="hud-player-name" class="char-name">---</p>
+      <div class="hpbar"><div id="hp-player" class="hp-fill"></div></div>
+      <p class="power-tag" id="hud-player-power">POWER: ---</p>
+    </div>
+    <div class="hud-vs">VS</div>
+    <div class="hud-side">
+      <p id="hud-enemy-name" class="char-name">---</p>
+      <div class="hpbar"><div id="hp-enemy" class="hp-fill enemy"></div></div>
+      <p class="power-tag" id="hud-enemy-power">POWER: ---</p>
+    </div>
+  </div>
+  <canvas id="game-canvas" width="640" height="320"></canvas>
+  <p class="controls">MOVE: <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> &nbsp; ATTACK: <kbd>F</kbd></p>
+  <p id="arena-msg" class="arena-msg"></p>
+</div>
+
+<div id="screen-result" class="screen">
+  <h1 id="result-title" class="title"></h1>
+  <p id="result-text" class="subtitle"></p>
+  <pre id="result-flag" class="flag"></pre>
+  <button id="btn-retry">BACK TO MENU</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

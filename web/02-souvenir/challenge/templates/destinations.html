@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dest_card %}
+{% block title %}Photo library{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <span>Photo library</span></div>
+    <span class="eyebrow">Ready-made photos</span>
+    <h1>The photo library</h1>
+    <p class="lead">No photo of your own? Start from one of ours. Every image is a real place, shot by a real photographer and openly licensed.</p>
+  </div>
+</section>
+<section class="section tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip active" data-r="all">All</button>
+        <button class="chip" data-r="tunisia">Tunisia</button>
+        <button class="chip" data-r="europe">Europe</button>
+        <button class="chip" data-r="north-africa">North Africa</button>
+        <button class="chip" data-r="asia">Asia</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="/studio">Use my own photo instead →</a>
+    </div>
+    <div class="grid grid-3" id="grid">
+      {% for d in destinations %}<div data-region="{{ d.region }}" style="display:flex;flex-direction:column">{{ dest_card(d, cta="Details") }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll("#chips .chip").forEach((c) => c.addEventListener("click", () => {
+    document.querySelectorAll("#chips .chip").forEach((x) => x.classList.toggle("active", x === c));
+    document.querySelectorAll("#grid > [data-region]").forEach((el) => {
+      el.style.display = (c.dataset.r === "all" || el.dataset.region === c.dataset.r) ? "flex" : "none";
+    });
+  }));
+</script>
+{% endblock %}

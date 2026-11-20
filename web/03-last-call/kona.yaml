@@ -1,0 +1,63 @@
+challenges:
+  - category: web
+    name: "Postcard 3 — Last Call"
+    author: MBFH4ck3r
+    description: |
+      The traveller has seen the whole Postcard catalogue, and fallen in love with
+      one card: Sidi Bou Saïd, the priciest in the shop. Their wallet is empty, and
+      the launch coupon only stretches to a cheap card.
+
+      It's launch week though, and the checkout looks a little… hasty. Help the
+      traveller get that Sidi Bou Saïd postcard.
+
+      Start the instance and connect using the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{s1d1_b0u_s41d_f0r_fr33}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: postcard-last-call
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['postcard-last-call'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=32m,mode=1777"
+            mem_limit: 256m
+            cpus: 0.5
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: postcard-last-call
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: Postcard 3 — Last Call
+
+deployment:
+  images:
+    - path: challenge
+      name: postcard-last-call
+      tag: latest
+      registryName: instancer-challenges

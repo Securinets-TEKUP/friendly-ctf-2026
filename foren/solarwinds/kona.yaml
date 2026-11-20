@@ -1,0 +1,52 @@
+challenges:
+  - category: foren
+    name: 'SolarWinds'
+    author: Re4perZ3d
+    description: |
+      As a new Threat-Intel analyst you are handed a suspicious email sent to an admin during the SolarWinds campaign. Download the evidence, uncover the TTPs and key IOCs. Start the instance and answer every question to get the flag.
+    tags:
+      - easy
+      - threat-intelligence
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: 'Securinets{1ae6c9dae6a76aee77375f38402ee1e87936d36e7eb8e071154b36f7}'
+    attachments:
+      files:
+        - handout
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: solarwinds-ti
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['solarwinds-ti'] }}"
+            expose:
+              - "28151"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: solarwinds-ti
+          containerName: app
+          containerPort: 28151
+          shouldDisplay: true
+          title: SolarWinds investigation
+deployment:
+  images:
+    - path: challenge
+      name: solarwinds-ti
+      tag: latest
+      registryName: instancer-challenges

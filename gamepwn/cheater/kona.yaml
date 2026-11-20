@@ -1,0 +1,18 @@
+challenges:
+  - category: gamepwn
+    name: cheater
+    author: banga
+    description: |
+      Can you defeat BANGA? The game seems impossible to win... but then again, the name IS a hint.
+
+      Controls: WASD to move, Z to attack, X to block.
+
+      Download: https://drive.google.com/file/d/11zZr7odVNIDXrO7eg-AZBD5X4L94fjVb/view?usp=sharing
+    tags:
+      - gamepwn
+      - cheat-engine
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: "Securinets{U_4r3_A_Ch3473r}"

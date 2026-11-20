@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}About us{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <span>About</span></div>
+    <span class="eyebrow">About Postcard</span>
+    <h1>Real mail, for the people<br>you actually miss.</h1>
+    <p class="lead">Postcard is a three-person studio in Tunis. We print every card ourselves, and we've just launched our most requested feature: your own photos.</p>
+  </div>
+</section>
+<section class="section tight" style="padding-top:0">
+  <div class="wrap"><img class="reveal" src="{{ url_for('static', filename='img/tunis-medina.jpg') }}" alt="The Medina of Tunis seen from the Zitouna Mosque" style="width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)"></div>
+</section>
+<section class="section tight">
+  <div class="wrap stat-row">
+    <div class="stat reveal"><b>12,480</b><span>Cards printed</span></div>
+    <div class="stat reveal"><b>43</b><span>Countries reached</span></div>
+    <div class="stat reveal"><b>1,900</b><span>Photos fetched this week</span></div>
+    <div class="stat reveal"><b>3</b><span>People, 1 printer</span></div>
+  </div>
+</section>
+<section class="section alt" id="security">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Security</span>
+      <h2 style="margin:12px 0 18px">How we keep the uploader safe</h2>
+      <p class="lead">Fetching URLs on behalf of users is powerful, so we took precautions.</p>
+      <ul style="color:var(--ink-2);line-height:1.9;padding-left:20px">
+        <li>Only <b>http</b> and <b>https</b> links are accepted. No <code>file://</code> or <code>gopher://</code> tricks.</li>
+        <li>Requests to internal addresses (<code>localhost</code>, <code>127.0.0.1</code>, <code>0.0.0.0</code>, <code>::1</code>) are rejected.</li>
+        <li>Our internal metadata service only listens on loopback, so it's invisible from the internet.</li>
+        <li>Fetches time out after 4 seconds and are capped at 3 MB.</li>
+      </ul>
+      <p class="muted" style="font-size:.9rem">Found a problem anyway? Write to security@postcard.tn. We read everything.</p>
+    </div>
+    <div class="reveal"><img src="{{ url_for('static', filename='img/carthage.jpg') }}" alt="Antonine Baths, Carthage" style="border-radius:var(--radius);box-shadow:var(--shadow-lg);aspect-ratio:4/5;object-fit:cover;width:100%"></div>
+  </div>
+</section>
+{% endblock %}

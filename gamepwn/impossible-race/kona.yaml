@@ -1,0 +1,18 @@
+challenges:
+  - category: gamepwn
+    name: impossible-race
+    author: banga
+    description: |
+      Think you're the fastest racer? Think again. The AI opponent in this 3D racing game is literally impossible to beat. 3 laps, one shot — but no matter how perfectly you drive, the AI always finishes first.
+
+      Controls: WASD / Arrow keys to drive. Complete 3 laps to win.
+
+      Download: https://drive.google.com/file/d/13aLCNB0v_DyGTKsQsHUWRFlFi8-HhmJY/view?usp=sharing
+    tags:
+      - gamepwn
+      - cheat-engine
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: "Securinets{N33d_F0r_H4ck}"
