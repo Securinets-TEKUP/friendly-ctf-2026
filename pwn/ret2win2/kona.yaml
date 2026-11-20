@@ -17,6 +17,9 @@ challenges:
       minimumValue: 100
     # KEEP provider/config structure. EDIT only the base prefix/content.
     # rCTF generates a different concrete flag for each team.
+    attachments:
+    files:
+    - handout/ret2win2
     flags:
       rctf:
         provider: flags/dynamic
@@ -81,6 +84,4 @@ deployment:
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
       registryName: instancer-challenges
-      attachments:
-        files:
-            - handout/ret2win2
+
