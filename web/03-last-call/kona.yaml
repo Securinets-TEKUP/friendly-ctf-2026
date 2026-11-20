@@ -9,8 +9,6 @@ challenges:
 
       It's launch week though, and the checkout looks a little… hasty. Help the
       traveller get that Sidi Bou Saïd postcard.
-
-      Start the instance and connect using the endpoint shown by rCTF.
     scoring:
       initialValue: 500
       minimumValue: 100
