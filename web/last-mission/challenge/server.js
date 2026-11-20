@@ -54,9 +54,9 @@ db.exec(`
 `);
 
 const insertUser = db.prepare('INSERT INTO users (username, password, full_name, role, department) VALUES (?, ?, ?, ?, ?)');
-insertUser.run('guest', 'guest', 'Alex Martin', 'student', 'Genie Informatique');
-insertUser.run('user2', 'user2', 'Jordan Lee', 'student', 'Genie Electrique');
-insertUser.run('user3', 'user3', 'Sam Rivera', 'student', 'Genie Mecanique');
+insertUser.run('amartin', crypto.randomBytes(32).toString('hex'), 'Alex Martin', 'student', 'Genie Informatique');
+insertUser.run('jlee', crypto.randomBytes(32).toString('hex'), 'Jordan Lee', 'student', 'Genie Electrique');
+insertUser.run('srivera', crypto.randomBytes(32).toString('hex'), 'Sam Rivera', 'student', 'Genie Mecanique');
 insertUser.run('dr.mansour', crypto.randomBytes(32).toString('hex'), 'Dr. Ahmed Mansour', 'teacher', 'Genie Informatique');
 
 const insertGrade = db.prepare('INSERT INTO grades (student_id, subject, grade, coefficient) VALUES (?, ?, ?, ?)');
@@ -76,7 +76,7 @@ const insertDoc = db.prepare('INSERT INTO documents (title, content, access_role
 insertDoc.run('Calendrier des examens S1', 'Les examens du premier semestre se derouleront du 15 au 26 janvier 2027. Consultez votre emploi du temps pour les details.', 'all', '2026-11-01');
 insertDoc.run('Reglement interieur', 'Tout etudiant doit respecter les horaires et le code de conduite de l\'etablissement.', 'all', '2026-09-15');
 insertDoc.run('Proces-verbal de deliberation', 'Resultats de la deliberation du conseil pedagogique. Les notes ont ete validees par le jury.', 'teacher', '2026-11-18');
-insertDoc.run('Rapport confidentiel - Acces restreint', 'Ce document est genere automatiquement par le serveur. Les donnees sensibles sont stockees dans le systeme de fichiers interne.', 'teacher', '2026-11-20');
+insertDoc.run('Rapport confidentiel - Acces restreint', 'Les resultats de la commission disciplinaire du 15 novembre 2026 ont ete transmis au doyen. Trois dossiers sont en attente de decision finale.', 'teacher', '2026-11-20');
 
 const sessions = new Map();
 
