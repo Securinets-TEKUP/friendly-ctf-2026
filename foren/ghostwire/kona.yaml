@@ -1,0 +1,25 @@
+challenges:
+  - category: foren
+    name: GhostWire
+    author: xDU0
+    description: |
+      Stonebridge Wholesale is a mid-sized B2B distributor whose customers use a portal to browse the catalog and request bulk quotes. The portal runs behind an nginx reverse proxy on a single Linux host, where a nightly internal job places an export of customer account data — a file that is never supposed to leave the server. A routine review of the access logs surfaced a handful of requests that did not look like normal customer traffic. The security team captured a packet trace of the portal's network, the host's audit logs, process-tree snapshots, and the server and application logs for the window in question, and handed the evidence to you. 
+      Using only these artifacts, determine whether the portal was compromised, how the attacker got in, what they did on the host, whether the customer export was taken, and where it went. (made this lab for offsec btw)
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    tags:
+      - medium
+    attachments:
+      preCompressed:
+        - handout/artifacts.zip
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{gh0stw1r3_1n_pr0c3ss_3xf1l_n0_sh3ll_n33d3d}
+          mode: tail
+    hidden: true
+
+deployment:
+  images: []
