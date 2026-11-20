@@ -16,8 +16,9 @@ challenges:
       minimumValue: 100
     # KEEP provider/config structure. EDIT only the base prefix/content.
     # rCTF generates a different concrete flag for each team.
-    attachments: files
-      - handout/ret2win1
+    attachments:
+      files:
+        - handout/ret2win1
 
     flags:
       rctf:
