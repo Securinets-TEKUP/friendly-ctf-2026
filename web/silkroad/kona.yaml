@@ -1,0 +1,58 @@
+challenges:
+  - category: web
+    name: silkroad
+    author: w0nd3r
+    tags:
+      - medium
+      - web
+      - hashing
+    description: |
+      silkroad is live again, but something seems suspicious about the new admin.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{4dm1n_15_4_5n17ch_}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: silkroad
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['silkroad'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: silkroad
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: silkroad market
+
+deployment:
+  images:
+    - path: challenge
+      name: silkroad
+      tag: latest
+      registryName: instancer-challenges

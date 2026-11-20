@@ -1,0 +1,63 @@
+challenges:
+  - category: web
+    name: "Template Shuffle"
+    author: MBFH4ck3r
+    description: |
+      Our vintage card printer at C4rdF4ct0ry has been running since 1987, and it
+      prints every name just slightly differently than you typed it, but it never
+      gives up.
+
+      Send a name, get a card back. Can you make the old machine print something
+      it really shouldn't?
+
+      Start the instance and connect using the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{t3mpl4t3_5huffl3_55t1_m4st3r}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: template-shuffle
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['template-shuffle'] }}"
+            expose:
+              - "5000"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=64m,mode=1777"
+            mem_limit: 256m
+            cpus: 0.5
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: template-shuffle
+          containerName: app
+          containerPort: 5000
+          shouldDisplay: true
+          title: Template Shuffle
+
+deployment:
+  images:
+    - path: challenge
+      name: template-shuffle
+      tag: latest
+      registryName: instancer-challenges

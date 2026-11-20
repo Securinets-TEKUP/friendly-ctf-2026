@@ -1,0 +1,53 @@
+challenges:
+  - category: foren
+    name: 'InkBleed'
+    author: Re4perZ3d
+    description: |
+      Taieb's Tech Log, a self-hosted Apache Roller blog (Linux, server clock UTC+1), started leaking strange outbound traffic overnight on 19 Nov 2026. Download handout.zip (a packet capture plus access.log, auth.log and syslog), then start the instance and answer all 10 questions in order to recover the flag.
+    tags:
+      - easy
+      - forensics
+      - dfir
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: 'Securinets{5b339c15802407f5cb0b162a5c97af59ed9abbabb58df0b1e88ff34a}'
+    attachments:
+      preCompressed:
+        - handout/handout.zip
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: inkbleed-dfir
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['inkbleed-dfir'] }}"
+            expose:
+              - "31718"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: inkbleed-dfir
+          containerName: app
+          containerPort: 31718
+          shouldDisplay: true
+          title: InkBleed investigation
+deployment:
+  images:
+    - path: challenge
+      name: inkbleed-dfir
+      tag: latest
+      registryName: instancer-challenges

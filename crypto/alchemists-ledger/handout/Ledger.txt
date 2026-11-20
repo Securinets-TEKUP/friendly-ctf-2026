@@ -1,0 +1,5 @@
+The Grand Alchemist encoded his ultimate transmutation formula using a linear modular shift:
+E(x) = (a * x + b) mod 26  (where a=0, b=1, ..., z=25; non-alphabetic characters remain untouched).
+
+Intercepted Formula:
+Nrzfeburwn{haa1u3_z1ms3e_1n_afu}

@@ -1,0 +1,31 @@
+challenges:
+  - category: misc
+    # EDIT: Display name shown to players.
+    name: 4lP1N3
+    # EDIT: Author/team name.
+    author: cybereagle2001
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+  Once upon the time thanks to AI
+  Ethical hackers started to find
+  new kind of vulnerabilities,
+  where exploit is easy and the
+  impact is critical !!
+
+  The following server is vulnerable
+  to one of these findings can you
+  Find the vulnerability exploit it
+  get your flag?
+
+  identify your user login get your flag misc.friendly.securinets.com
+  port is 2222
+    # EDIT: Optional player-facing tags.
+    tags:
+      - Easy
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{Th1s_1s_CVE-2026-123158}

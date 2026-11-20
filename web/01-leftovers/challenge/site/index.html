@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postcard: real postcards from anywhere</title>
+  <meta name="description" content="Pick a destination, write a few lines, and Postcard prints and mails a real postcard anywhere in the world.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b5fae'/%3E%3Cpath d='M7 10h18v12H7z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M7 10l9 7 9-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/postcard.css?v=2">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#/" aria-label="Postcard home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span>Postcard<small>postcard.tn</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#/" data-route="home">Home</a>
+        <a href="#/explore" data-route="explore">Explore</a>
+        <a href="#/how-it-works" data-route="how-it-works">How it works</a>
+        <a href="#/about" data-route="about">About</a>
+        <a href="#/faq" data-route="faq">FAQ</a>
+      </nav>
+      <div class="nav-end">
+        <span class="badge beta">Beta</span>
+        <a class="btn btn-dark btn-sm" href="#/explore">Send a postcard</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="brand" href="#/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Postcard</a>
+          <p>Real postcards, printed on heavyweight matte card and mailed from Tunis to anywhere in the world.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#/explore?region=tunisia">Tunisia</a>
+          <a href="#/explore?region=europe">Europe</a>
+          <a href="#/explore?region=north-africa">North Africa</a>
+          <a href="#/explore?region=asia">Asia</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#/about">About us</a>
+          <a href="#/how-it-works">How it works</a>
+          <a href="#/faq">FAQ</a>
+          <a href="#/credits">Photo credits</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="#/faq">hello@postcard.tn</a>
+          <a href="#/about">Lac 2, Tunis</a>
+          <a href="#/about">Mon–Fri · 9:00–17:00</a>
+        </div>
+      </div>
+      <div class="bottom">
+        <span>© 2026 Postcard SARL · Made with ♥ by a very small team in Tunis</span>
+        <span>Beta build 0.9.3 · we ship fast, we clean up later</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/assets/js/app.js?v=2"></script>
+</body>
+</html>

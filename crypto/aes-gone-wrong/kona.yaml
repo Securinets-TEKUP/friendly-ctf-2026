@@ -1,0 +1,20 @@
+challenges:
+  - category: crypto
+    name: "AES Gone Wrong"
+    author: "MBFH4ck3r"
+    description: |
+      A service encrypted two messages with AES-CTR. The operator claims the
+      encryption was configured correctly, but both messages were encrypted
+      with the same key and nonce.
+
+      One plaintext is known. Recover the second plaintext to obtain the flag.
+    tags:
+      - Medium
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: "Securinets{n0nc3_r3us3_br34ks_ctr}"
+    attachments:
+      files:
+        - handout

@@ -1,0 +1,24 @@
+challenges:
+  - category: crypto
+    # EDIT: Display name shown to players.
+    name: The Royal Archivist
+    # EDIT: Author/team name.
+    author: Cyb3rNrd
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: A classic polyalphabetic Vigenère cipher decrypted by aligning a known-plaintext prefix against the text.
+    # EDIT: Optional player-facing tags.
+    tags:
+      - Medium
+    # EDIT: Release timestamp in ISO 8601 format (UTC recommended).
+    releaseTime: "2026-11-21T02:00:00Z"
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{v1g3n3r3_k3y_1s_n0t_s0_h1dd3n}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout

@@ -1,0 +1,60 @@
+challenges:
+  - category: web
+    name: "Postcard 2 — Souvenir"
+    author: MBFH4ck3r
+    description: |
+      Postcard's new "souvenir uploader" lets you attach a destination photo to
+      your card by pasting an image URL — the server fetches it for you.
+
+      The team swears their internal services are firewalled off. Prove them wrong —
+      rumour is the internal metadata service still answers on port 8081.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{p0stc4rd_ssrf_127_1_tr1ck}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: postcard-souvenir
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['postcard-souvenir'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=32m,mode=1777"
+            mem_limit: 256m
+            cpus: 0.5
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: postcard-souvenir
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: Postcard 2 — Souvenir
+
+deployment:
+  images:
+    - path: challenge
+      name: postcard-souvenir
+      tag: latest
+      registryName: instancer-challenges

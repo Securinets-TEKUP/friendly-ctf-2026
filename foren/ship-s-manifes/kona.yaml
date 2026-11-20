@@ -1,0 +1,23 @@
+challenges:
+  - category: foren
+    # EDIT: Display name shown to players.
+    name: Ship’s Manifest
+    # EDIT: Author/team name.
+    author: __REPLACE_ME__
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      __REPLACE_ME__
+    # EDIT: Optional player-facing tags.
+    tags:
+      - __REPLACE_ME__
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: __REPLACE_ME__{__REPLACE_ME__}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d60000">
+  <meta name="description" content="Actualité, sport, musique et émissions sur Mosaïque FM, la radio tunisienne.">
+  <title>Mosaïque FM — Actualité, sport et émissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #d60000;
+      --black: #111;
+      --ink: #252525;
+      --muted: #666;
+      --line: #dedede;
+      --soft: #f5f5f5;
+      font-family: "Noto Sans", Arial, sans-serif;
+      background: #fff;
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { min-width: 320px; margin: 0; padding-bottom: 86px; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #183153; outline-offset: 3px; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .utility { min-height: 36px; background: var(--black); color: #fff; }
+    .utility-inner { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
+    .utility p { margin: 0; }
+    .utility-links { display: flex; align-items: center; gap: 18px; }
+    .utility a { color: #fff; }
+    .utility a:hover { color: #ffb3b3; }
+    .arabic { font-family: "Noto Sans Arabic", Tahoma, sans-serif; }
+
+    .site-header { position: sticky; top: 0; z-index: 20; background: #fff; border-top: 4px solid var(--red); box-shadow: 0 2px 8px rgb(0 0 0 / 12%); }
+    .masthead { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; min-width: 188px; }
+    .brand img { display: block; width: 188px; height: 60px; object-fit: contain; }
+    .masthead-note { margin-left: auto; padding-left: 25px; border-left: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .masthead-note strong { display: block; color: var(--black); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 17px; font-weight: 500; letter-spacing: .01em; }
+    .nav { border-top: 1px solid #eee; }
+    .nav-inner { display: flex; align-items: stretch; min-height: 43px; gap: 27px; overflow-x: auto; scrollbar-width: thin; }
+    .nav a { display: inline-flex; align-items: center; min-height: 43px; border-bottom: 3px solid transparent; color: #363636; font-size: 12px; font-weight: 700; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
+    .nav a:hover, .nav a[aria-current="page"] { border-color: var(--red); color: var(--red); }
+
+    .breaking { background: var(--red); color: #fff; }
+    .breaking-inner { display: flex; align-items: center; min-height: 48px; gap: 18px; }
+    .breaking-label { flex: 0 0 auto; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 55%); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+    .breaking p { margin: 0; font-size: 13px; font-weight: 500; }
+
+    main { padding: 34px 0 45px; }
+    .front-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .72fr); gap: 25px; align-items: stretch; }
+    .front-copy { display: flex; flex-direction: column; justify-content: center; min-height: 286px; padding: 34px 38px 36px 0; border-bottom: 1px solid var(--line); }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { max-width: 700px; margin: 0; color: var(--black); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: clamp(38px, 5.8vw, 68px); font-weight: 500; line-height: 1.05; }
+    .front-copy p { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; width: fit-content; margin-top: 23px; padding-bottom: 5px; border-bottom: 2px solid var(--red); color: var(--black); font-size: 13px; font-weight: 700; }
+    .text-link:hover { color: var(--red); }
+    .text-link span { color: var(--red); font-size: 18px; line-height: 1; }
+
+    .on-air { display: flex; flex-direction: column; justify-content: space-between; min-height: 286px; padding: 24px; background: var(--black); color: #fff; border-top: 4px solid var(--red); }
+    .on-air-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .on-air-label { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .on-air-label::before { width: 9px; height: 9px; border-radius: 50%; background: var(--red); content: ""; }
+    .on-air-frequency { color: #ddd; font-size: 12px; }
+    .on-air h2 { margin: 30px 0 6px; font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 36px; font-weight: 500; line-height: 1.05; }
+    .on-air p { margin: 0; color: #ccc; font-size: 13px; line-height: 1.55; }
+
+    .section { padding-top: 43px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .section-heading h2 { position: relative; margin: 0; padding-left: 17px; color: var(--black); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 26px; font-weight: 500; line-height: 1.1; text-transform: uppercase; }
+    .section-heading h2::before { position: absolute; top: 50%; left: 0; width: 5px; height: 22px; background: var(--red); transform: translateY(-50%); content: ""; }
+    .section-heading a { color: var(--red); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .section-heading a:hover { text-decoration: underline; }
+
+    .show-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .show { position: relative; min-height: 154px; padding: 20px 22px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: background .18s ease; }
+    .show:hover { background: var(--soft); }
+    .show-time { color: var(--red); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+    .show h3 { margin: 13px 0 7px; color: var(--black); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 24px; font-weight: 500; line-height: 1.1; }
+    .show p { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .station-strip { display: grid; grid-template-columns: 1fr 1fr; margin-top: 38px; background: var(--soft); border-left: 4px solid var(--red); }
+    .station-item { min-height: 100px; padding: 20px 24px; }
+    .station-item + .station-item { border-left: 1px solid var(--line); }
+    .station-item h2 { margin: 0 0 7px; color: var(--black); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 18px; font-weight: 500; text-transform: uppercase; }
+    .station-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    footer { padding: 25px 0 18px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 12px; }
+    .footer-inner p { margin: 0; }
+    .footer-brand { display: inline-flex; align-items: center; }
+    .footer-brand img { display: block; width: 120px; height: auto; }
+
+    .player { position: fixed; right: 0; bottom: 0; left: 0; z-index: 30; min-height: 70px; background: #000; border-top: 4px solid var(--red); color: #fff; }
+    .player-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; }
+    .player-station { display: flex; align-items: center; gap: 15px; }
+    .player-mark { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #555; color: #fff; }
+    .player-mark svg { width: 16px; height: 16px; fill: currentColor; }
+    .player-text strong { display: block; color: #fff; font-size: 13px; font-weight: 700; }
+    .player-text span { display: block; margin-top: 3px; color: #bbb; font-size: 12px; }
+    .player-link { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--red); color: #fff; font-size: 12px; font-weight: 700; }
+    .player-link:hover { background: var(--red); }
+    .player-link svg { width: 15px; height: 15px; fill: currentColor; }
+
+    @media (max-width: 780px) {
+      body { padding-bottom: 82px; }
+      .container { width: calc(100% - 30px); max-width: 620px; }
+      .masthead { min-height: 72px; gap: 12px; }
+      .brand { min-width: 0; }
+      .brand img { width: 150px; height: auto; }
+      .masthead-note { display: none; }
+      .utility-links { gap: 8px; }
+      .nav-inner { gap: 21px; }
+      .breaking-inner { min-height: 46px; gap: 11px; overflow: hidden; }
+      .breaking-label { padding: 6px 9px; font-size: 12px; }
+      .breaking p { min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+      main { padding-top: 26px; }
+      .front-grid { grid-template-columns: 1fr; gap: 20px; }
+      .front-copy { min-height: 0; padding: 5px 0 25px; }
+      h1 { font-size: clamp(39px, 10vw, 55px); }
+      .on-air { min-height: 230px; }
+      .on-air-frequency { display: none; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .show-grid { grid-template-columns: 1fr; }
+      .show { min-height: 126px; }
+      .station-strip { grid-template-columns: 1fr; }
+      .station-item + .station-item { border-top: 1px solid var(--line); border-left: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .player-inner { gap: 10px; }
+      .player-station { gap: 10px; }
+      .player-link { padding: 9px 10px; }
+      .player-link span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility">
+    <div class="container utility-inner">
+      <p>Radio Mosaïque · Tunis, Tunisie</p>
+      <div class="utility-links"><a class="arabic" href="https://www.mosaiquefm.net/ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true">|</span><span>Français</span></div>
+    </div>
+  </div>
+  <header class="site-header" id="accueil">
+    <div class="container masthead">
+      <a class="brand" href="#accueil" aria-label="Mosaïque FM, accueil">
+        <img src="/assets/mosaique-fm-logo.png" width="188" height="60" alt="Mosaïque FM">
+      </a>
+      <div class="masthead-note"><strong>LA RADIO TUNISIENNE</strong>Actualité · Sport · Musique</div>
+    </div>
+    <nav class="nav" aria-label="Navigation principale">
+      <div class="container nav-inner">
+        <a href="#accueil" aria-current="page">Accueil</a>
+        <a href="#actualite">Actualité</a>
+        <a href="#sport">Sport</a>
+        <a href="#musique">Musique</a>
+        <a href="#emissions">Émissions</a>
+        <a href="#podcasts">Podcasts</a>
+        <a href="https://www.mosaiquefm.net/fr" target="_blank" rel="noopener noreferrer">La radio</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breaking" role="region" aria-label="Mosaïque FM">
+    <div class="container breaking-inner">
+      <span class="breaking-label">MOSAÏQUE FM</span>
+      <p>Actualité · Sport · Culture · Musique — au cœur de la Tunisie</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="front-grid" id="actualite" aria-labelledby="page-title">
+      <div class="front-copy">
+        <h1 id="page-title">L’actualité en Tunisie.</h1>
+        <p>Les informations nationales et régionales, le sport, la culture et les rendez-vous qui font la vie du pays.</p>
+        <a class="text-link" href="https://www.mosaiquefm.net/fr" target="_blank" rel="noopener noreferrer">Les dernières actualités <span aria-hidden="true">↗</span></a>
+      </div>
+      <aside class="on-air" id="direct" aria-label="Mosaïque FM en direct">
+        <div class="on-air-top"><span class="on-air-label">En direct</span><span class="on-air-frequency">Mosaïque FM</span></div>
+        <div><h2>La radio,<br>en continu.</h2><p>Retrouvez le direct et les programmes de la journée.</p></div>
+      </aside>
+    </section>
+
+    <section class="section" id="emissions" aria-labelledby="shows-title">
+      <div class="section-heading"><h2 id="shows-title">Les rendez-vous</h2><a href="https://www.mosaiquefm.net/fr" target="_blank" rel="noopener noreferrer">Toutes les émissions ↗</a></div>
+      <div class="show-grid">
+        <article class="show"><span class="show-time">LE MATIN</span><h3>Sbeh Ennes</h3><p>Les voix, les idées et les sujets qui ouvrent la journée.</p></article>
+        <article class="show"><span class="show-time">MIDI</span><h3>Midi Mag</h3><p>Des chroniques et des rendez-vous pour le milieu de journée.</p></article>
+        <article class="show" id="sport"><span class="show-time">SPORT</span><h3>Récap Sport</h3><p>Les résultats, les réactions et les temps forts du sport.</p></article>
+      </div>
+    </section>
+
+    <section class="station-strip" id="musique" aria-label="À retrouver sur Mosaïque FM">
+      <div class="station-item" id="podcasts"><h2>À réécouter</h2><p>Retrouvez les émissions et les moments forts en podcast.</p></div>
+      <div class="station-item"><h2>Sur les ondes</h2><p>Actualité, musique et culture, toute la journée sur Mosaïque FM.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#accueil" aria-label="Retour à l’accueil"><img src="/assets/mosaique-fm-logo.png" width="188" height="60" alt="Mosaïque FM"></a>
+      <p>Actualité · Sport · Culture · Musique</p>
+      <p>Tunis, Tunisie</p>
+    </div>
+  </footer>
+
+  <div class="player" aria-label="Mosaïque FM, en direct">
+    <div class="container player-inner">
+      <div class="player-station">
+        <span class="player-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="player-text"><strong>Mosaïque FM</strong><span>En direct · La radio tunisienne</span></div>
+      </div>
+      <a class="player-link" href="https://www.mosaiquefm.net/fr" target="_blank" rel="noopener noreferrer" aria-label="Écouter Mosaïque FM sur le site officiel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Écouter le direct</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

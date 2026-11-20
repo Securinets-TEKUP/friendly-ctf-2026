@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StaffHub | Identity verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="auth-body">
+    <main class="auth-card">
+      <div class="brand"><span class="brand-mark">S</span><span>StaffHub</span></div>
+      <div class="auth-heading">
+        <p class="eyebrow">IDENTITY VERIFICATION</p>
+        <h1>Check your email</h1>
+        <p class="muted">Enter the six-digit code sent to the registered email address.</p>
+      </div>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      {% if verified %}
+        <div class="success">Identity verification complete. Refreshing with a verified request can complete the reset.</div>
+      {% else %}
+        <form method="post">
+          <input type="hidden" name="token" value="{{ pending_token }}">
+          <label for="code">Verification code</label>
+          <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required>
+          <button type="submit">Verify identity</button>
+        </form>
+      {% endif %}
+      <div class="auth-links"><a href="{{ url_for('login') }}">Back to sign in</a></div>
+    </main>
+  </body>
+</html>

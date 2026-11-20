@@ -1,0 +1,21 @@
+challenges:
+  - category: foren
+    # EDIT: Display name shown to players.
+    name: Message in the bottle
+    # EDIT: Author/team name.
+    author: sicksociety
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      Captain Blackbeard swore his crew would never share the whole treasure, so he chopped the loot into thirds and hid it aboard three mutinous deckhands running amok in the ship's hold. Check the crew manifest before the ship sinks—if ye can even tell a cabin boy from a phantom.
+      handout : https://drive.google.com/file/d/1bDRpJrSjfucxKcYnFe17vOYWzVkpAqAz/view?usp=sharing
+    # EDIT: Optional player-facing tags.
+    tags:
+      - easy
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{pr0c_n4m3_b64}
+    # KEEP: Only list files intended for players. Never add solution/.

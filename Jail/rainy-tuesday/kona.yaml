@@ -1,0 +1,61 @@
+challenges:
+  - category: Jail
+    name: Rainy Tuesday
+    author: BALD
+    description: |
+      Everything feels a little tied down today.
+
+      Connect with nc/ncat to the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    attachments:
+      files:
+        - Handouts
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{und3rsc0res_h1d1ng_1n_h3x}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: rainy-tuesday
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['rainy-tuesday'] }}"
+            expose:
+              - "8998"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              /tmp: "rw,noexec,nosuid,size=64m,mode=1777"
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: rainy-tuesday
+          containerName: app
+          containerPort: 8998
+          shouldDisplay: true
+          title: Rainy Tuesday service
+
+deployment:
+  images:
+    - path: challenge
+      name: rainy-tuesday
+      tag: latest
+      registryName: instancer-challenges

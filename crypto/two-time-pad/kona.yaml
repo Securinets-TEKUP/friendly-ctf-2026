@@ -1,0 +1,22 @@
+challenges:
+  - category: crypto
+    # EDIT: Display name shown to players.
+    name: Two Time Pad
+    # EDIT: Author/team name.
+    author: Cyb3rNrd
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: A junior security analyst tried to implement a secure chat protocol using a stream cipher backed by a pseudo-random number generator (PRNG), but they made the cardinal sin of cryptography: reusing the keystream.
+    # EDIT: Optional player-facing tags.
+    tags:
+      - Medium
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{n3v3r_r3us3_y0ur_t1m3_p4d_k3y5tr34m!}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout

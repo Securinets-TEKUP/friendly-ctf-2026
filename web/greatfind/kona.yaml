@@ -1,0 +1,126 @@
+challenges:
+  - category: web
+    # EDIT: Display name shown to players.
+    name: greatfind
+    releaseTime: 2026-11-20T23:00:00Z
+    # EDIT: Author/team name.
+    author: Black_Shadow
+    # EDIT: Player-facing description. Do not reveal the solution or flag.
+    description: |
+      Every place has a story. Every discovery is a Great Find.
+
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # KEEP provider/config structure. EDIT only the base prefix/content.
+    # rCTF generates a different concrete flag for each team.
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{th3_sm4ll3st_clu3_h1d3s_th3_b1gg3st_s3cr3t}
+          mode: tail
+    # KEEP: This section connects rCTF to the Docker instancer.
+    instancerConfig:
+      instancer: docker
+      # KEEP: Must be unique across all dynamic challenges.
+      challengeIntegrationId: greatfind
+      # EDIT: Instance lifetime in milliseconds if the event needs another value.
+      timeoutMilliseconds: 600000
+      # EDIT: Set false if teams must not extend instances.
+      extendable: true
+      config:
+        services:
+          app:
+            # KEEP: Must match deployment.images.name below.
+            image: "{{ images['greatfind'] }}"
+            # The Node app listens on PORT (20022, as in the original Dockerfile).
+            expose:
+              - "20022"
+            # KEEP: Required for per-team flag delivery.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+              PORT: "20022"
+              MONGODB_URI: "mongodb://mongo:27017/greatfind"
+              JWT_SECRET: "change_this_super_secret_random_string"
+              ADMIN_USERNAME: "admin"
+              ADMIN_PASSWORD: "9ELnHWk5ofHes080CxKf8nw1EZ4d4nwtvA6TXMIY"
+            depends_on:
+              - mongo
+            # KEEP: Recommended challenge hardening.
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            # Single Express + Mongoose process (~70-90 MB RSS).
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+          # MongoDB backend, reachable only from the app on the internal network.
+          mongo:
+            image: "mongo:7"
+            # Cap the WiredTiger cache (default would be 256 MB minimum) so
+            # mongod fits in a small memory limit; the database is tiny.
+            command: ["--wiredTigerCacheSizeGB", "0.1"]
+            expose:
+              - "27017"
+            # KEEP: The validator requires every service to map the flag vars.
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            # Data lives in tmpfs: every instance starts with a fresh database
+            # that server.js seeds on startup.
+            read_only: true
+            tmpfs:
+              /data/db: "rw,size=128m,mode=1777"
+              /data/configdb: "rw,size=16m,mode=1777"
+              /tmp: "rw,size=64m,mode=1777"
+              /var/www/html: "rw,size=64m,mode=1777"
+            # mongod baseline (~100 MB) + 100 MB WiredTiger cache + tmpfs data.
+            mem_limit: 256m
+            cpus: 0.25
+            pids_limit: 128
+            security_opt:
+              - no-new-privileges:true
+            # The mongo entrypoint chowns /data/db and drops to the mongodb user.
+            cap_drop:
+              - ALL
+            cap_add:
+              - CHOWN
+              - SETUID
+              - SETGID
+              - DAC_OVERRIDE
+              - FOWNER
+        # KEEP: Prevents the challenge network from reaching external networks.
+        networks:
+          internal:
+            internal: true
+      expose:
+        # EDIT: Use https for web challenges or tcp-ssl for TCP/TLS challenges.
+        - kind: https
+          # KEEP aligned with the hostname players receive.
+          hostPrefix: greatfind
+          containerName: app
+          # KEEP aligned with the service expose port above.
+          containerPort: 20022
+          # EDIT: Set false to hide this endpoint from the challenge page.
+          shouldDisplay: true
+          # EDIT: Endpoint label shown to players.
+          title: GreatFind
+
+deployment:
+  images:
+    # KEEP: Must point to the folder containing the Dockerfile.
+    - path: challenge
+      # KEEP: Must match the image reference above.
+      name: greatfind
+      # EDIT: Use a new tag when publishing a deliberately changed image.
+      tag: latest
+      # KEEP: Registry key declared in the repository root kona.yaml.
+      registryName: instancer-challenges

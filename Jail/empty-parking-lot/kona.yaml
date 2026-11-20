@@ -1,0 +1,61 @@
+challenges:
+  - category: Jail
+    name: Empty Parking Lot
+    author: BALD
+    description: |
+      Plenty of space, but nowhere obvious to park.
+
+      Connect with nc/ncat to the endpoint shown by rCTF.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    attachments:
+      files:
+        - Handouts
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{d3c0r4t0rs_c4ll_w1th0ut_p4r3ns}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: empty-parking-lot
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['empty-parking-lot'] }}"
+            expose:
+              - "8998"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            read_only: true
+            tmpfs:
+              /tmp: "rw,noexec,nosuid,size=64m,mode=1777"
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: empty-parking-lot
+          containerName: app
+          containerPort: 8998
+          shouldDisplay: true
+          title: Empty Parking Lot service
+
+deployment:
+  images:
+    - path: challenge
+      name: empty-parking-lot
+      tag: latest
+      registryName: instancer-challenges
