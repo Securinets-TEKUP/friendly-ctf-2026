@@ -11,7 +11,7 @@ challenges:
       minimumValue: 100
     attachments:
       files:
-        - handout
+        - Handouts
     flags:
       rctf:
         provider: flags/dynamic
