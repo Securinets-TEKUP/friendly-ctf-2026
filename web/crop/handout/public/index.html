@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div id="app-view">
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo" id="logo-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="26" height="26">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span>Crop</span>
+        </a>
+        <nav class="header-nav">
+          <a href="#" class="nav-link active" data-page="gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Galerie
+          </a>
+          <a href="#" class="nav-link" data-page="upload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Importer
+          </a>
+        </nav>
+        <div class="header-right">
+          <span class="photo-count-header" id="photo-count-header"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <div id="page-gallery" class="page">
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="56" height="56">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <h3>Aucune photo</h3>
+          <p>Importez votre premiere photo pour commencer</p>
+          <a href="#" class="btn btn-primary" data-page="upload">Importer une photo</a>
+        </div>
+      </div>
+
+      <div id="page-upload" class="page hidden">
+        <div class="upload-container">
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-title">Glissez une image ici</p>
+            <p class="upload-or">ou</p>
+            <label for="file-input" class="btn btn-outline">Parcourir les fichiers</label>
+            <input type="file" id="file-input" accept="image/*" hidden>
+            <span class="upload-hint">JPG, PNG, GIF, WebP — max 5 Mo</span>
+          </div>
+
+          <div class="upload-preview hidden" id="upload-preview">
+            <div class="preview-image-wrap">
+              <img id="preview-img" alt="">
+            </div>
+            <div class="preview-details">
+              <div class="form-group">
+                <label for="photo-title">Titre de la photo</label>
+                <input type="text" id="photo-title" placeholder="Sans titre">
+              </div>
+              <div class="preview-file-info" id="preview-file-info"></div>
+              <div class="preview-actions">
+                <button class="btn btn-ghost" id="cancel-upload">Annuler</button>
+                <button class="btn btn-primary" id="submit-upload">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Importer
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="upload-error" class="error-msg hidden"></div>
+        </div>
+      </div>
+
+      <div id="page-photo" class="page hidden">
+        <div class="photo-topbar">
+          <button class="btn btn-ghost btn-sm" id="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+            Galerie
+          </button>
+          <h3 id="photo-title-display"></h3>
+          <button class="btn btn-ghost btn-sm btn-icon-danger" id="delete-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+          </button>
+        </div>
+        <div class="photo-layout">
+          <div class="photo-display">
+            <img id="photo-img" alt="">
+          </div>
+          <div class="photo-sidebar">
+            <div class="sidebar-tabs">
+              <button class="tab active" data-tab="info">Info</button>
+              <button class="tab" data-tab="crop">Recadrage</button>
+              <button class="tab" data-tab="filters">Filtres</button>
+            </div>
+
+            <div class="tab-panel active" id="tab-info">
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Dimensions</span>
+                  <span class="info-value" id="info-dimensions"></span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Date d'import</span>
+                  <span class="info-value" id="info-date"></span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Fichier</span>
+                  <span class="info-value" id="info-filename"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="tab-crop">
+              <div class="crop-form">
+                <div class="form-group">
+                  <label for="crop-x">X</label>
+                  <input type="number" id="crop-x" value="0" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="crop-y">Y</label>
+                  <input type="number" id="crop-y" value="0" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="crop-w">Largeur</label>
+                  <input type="number" id="crop-w" value="200" min="1">
+                </div>
+                <div class="form-group">
+                  <label for="crop-h">Hauteur</label>
+                  <input type="number" id="crop-h" value="200" min="1">
+                </div>
+                <button class="btn btn-primary" id="crop-btn">Recadrer</button>
+              </div>
+              <div id="crop-error" class="error-msg hidden"></div>
+              <div class="crop-result hidden" id="crop-result">
+                <img id="crop-img" alt="">
+                <a class="btn btn-ghost btn-sm" id="download-crop" download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Telecharger
+                </a>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="tab-filters">
+              <div class="filters-grid" id="filters-grid"></div>
+              <button class="btn btn-ghost btn-sm" id="reset-filter">Reinitialiser</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -13,6 +13,9 @@ challenges:
         config:
           base: Securinets{cmd_1nj3ct10n_v14_cr0p!}
           mode: tail
+    attachments:
+      files:
+        - handout
     instancerConfig:
       instancer: docker
       challengeIntegrationId: crop

@@ -13,6 +13,9 @@ challenges:
         config:
           base: Securinets{W4s_1t_3asy_4_u!!}
           mode: tail
+    attachments:
+      files:
+        - handout
     instancerConfig:
       instancer: docker
       challengeIntegrationId: last-mission
