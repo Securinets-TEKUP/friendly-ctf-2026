@@ -1,0 +1,56 @@
+challenges:
+  - category: web
+    name: Crop
+    author: banga
+    description: |
+      A photo gallery with built-in editing tools. Something about how images are processed feels off...
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf:
+        provider: flags/dynamic
+        config:
+          base: Securinets{cmd_1nj3ct10n_v14_cr0p!}
+          mode: tail
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: cadrage
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['cadrage'] }}"
+            expose:
+              - "8080"
+            environment:
+              RCTF_FLAG: "$RCTF_FLAG"
+              RCTF_FLAGS: "$RCTF_FLAGS"
+            tmpfs:
+              - /tmp:size=50M
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: cadrage
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: Cadrage
+
+deployment:
+  images:
+    - path: challenge
+      name: cadrage
+      tag: latest
+      registryName: instancer-challenges
