@@ -15,6 +15,9 @@ challenges:
     scoring:
       initialValue: 500
       minimumValue: 100
+    attachments:
+      files:
+        - handout
     # KEEP provider/config structure. EDIT only the base prefix/content.
     # rCTF generates a different concrete flag for each team.
     flags:
@@ -70,7 +73,6 @@ challenges:
           shouldDisplay: true
           # EDIT: Endpoint label shown to players.
           title: vuln-agent2 service
-
 deployment:
   images:
     # KEEP: Must point to the folder containing the Dockerfile.
@@ -81,6 +83,3 @@ deployment:
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
       registryName: instancer-challenges
-      attachments:
-        files:
-          - handout
