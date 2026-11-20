@@ -1,0 +1,20 @@
+challenges:
+  - category: misc
+    name: ghost-ship
+    author: xDU0
+    description: |
+      A fishing crew snapped a photo of a ship flying the Jolly Roger off an
+      uncharted coast, then the harbour master swore the picture was just a
+      picture. The captain thinks otherwise. Find what the ship is hiding.
+    tags:
+      - easy
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: Securinets{l5b_h1d3s_0n_th3_h0r1z0n}
+    attachments:
+      files:
+        - handout/ghost-ship.png
+      stripComponents: 1
+      archiveName: ghost-ship
