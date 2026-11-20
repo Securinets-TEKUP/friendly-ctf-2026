@@ -36,7 +36,7 @@ challenges:
         services:
           app:
             # KEEP: Must match deployment.images.name below.
-            image: "{{ images['lost-in-transfer-web'] }}"
+            image: "{{ images['lost-in-transfer'] }}"
             # EDIT: Change only if the service listens on another internal port.
             expose:
               - "8080"
@@ -45,24 +45,9 @@ challenges:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
             # KEEP: Recommended challenge hardening.
-            read_only: true
-            mem_limit: 128m
-            cpus: 0.25
-            pids_limit: 64
-            security_opt:
-              - no-new-privileges:true
-            cap_drop:
-              - ALL
-          paper-vault:
-            image: "{{ images['lost-in-transfer-vault'] }}"
-            expose:
-              - "5000"
-            environment:
-              RCTF_FLAG: "$RCTF_FLAG"
-              RCTF_FLAGS: "$RCTF_FLAGS"
-            read_only: true
-            mem_limit: 128m
-            cpus: 0.25
+            read_only: false
+            mem_limit: 256m
+            cpus: 0.5
             pids_limit: 64
             security_opt:
               - no-new-privileges:true
@@ -79,7 +64,7 @@ challenges:
           hostPrefix: lost-in-transfer
           containerName: app
           # KEEP aligned with the service expose port above.
-          containerPort: 5000
+          containerPort: 8080
           # EDIT: Set false to hide this endpoint from the challenge page.
           shouldDisplay: true
           # EDIT: Endpoint label shown to players.
@@ -88,14 +73,10 @@ challenges:
 deployment:
   images:
     # KEEP: Must point to the folder containing the Dockerfile.
-    - path: challenge/web
+    - path: challenge
       # KEEP: Must match the image reference above.
-      name: lost-in-transfer-web
+      name: lost-in-transfer
       # EDIT: Use a new tag when publishing a deliberately changed image.
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
-      registryName: instancer-challenges
-    - path: challenge/vault
-      name: lost-in-transfer-vault
-      tag: latest
       registryName: instancer-challenges

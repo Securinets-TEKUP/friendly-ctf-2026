@@ -23,7 +23,7 @@ function db(): PDO
         return $pdo;
     }
 
-    $host = getenv('DB_HOST') ?: 'db';
+    $host = getenv('DB_HOST') ?: '127.0.0.1';
     $name = getenv('DB_NAME') ?: 'pathe_tekup';
     $user = getenv('DB_USER') ?: 'pathe';
     $password = getenv('DB_PASSWORD') ?: 'pathepass';
