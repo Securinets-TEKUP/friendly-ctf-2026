@@ -1,0 +1,23 @@
+challenges:
+  - category: crypto
+    # EDIT: Display name shown to players.
+    name: Classified No More
+    # EDIT: Author/team name.
+    author: Mr.Omar
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      A government contractor was rushing to finish redacting and re-sealing a FOIA release before a deadline. He grabbed this old report, locked it with whatever came to mind first, and shipped it.
+      It went out anyway, with a page attached that should never have left his desk.
+      Flag format: Securinets{...}    # EDIT: Optional player-facing tags.
+    tags:
+      - Medium
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{weak_link_found}   
+    attachments:
+      files:
+        - handout
