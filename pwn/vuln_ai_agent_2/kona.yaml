@@ -82,4 +82,5 @@ deployment:
       # KEEP: Registry key declared in the repository root kona.yaml.
       registryName: instancer-challenges
       attachments:
-      - handout
+        files:
+          - handout
