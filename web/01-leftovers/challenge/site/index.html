@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Postcard — Travel the world, one card at a time</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Poppins', system-ui, sans-serif; color: #1d2b3a;
+           background: linear-gradient(160deg,#eaf3fb,#dfeefc); min-height: 100vh; }
+    header { background: linear-gradient(120deg,#0f4c75,#1b6ca8); color: #fff; padding: 26px 32px 70px;
+             position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(15,76,117,.25); }
+    header .scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .28; }
+    header .brand { font-size: 1.6rem; font-weight: 700; position: relative; }
+    header .brand small { display: block; font-weight: 400; opacity: .9; font-size: .85rem; margin-top: 2px; }
+    main { max-width: 860px; margin: -40px auto 0; padding: 0 20px 48px; position: relative; }
+    .hero { background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 12px 34px rgba(20,50,80,.14); }
+    .hero h2 { margin: 0 0 8px; color: #0f4c75; font-weight: 600; }
+    .hero p { margin: 6px 0; color: #42586b; line-height: 1.6; }
+    .pill { display: inline-block; margin-top: 10px; background: #eaf3fb; color: #1b6ca8;
+            padding: 6px 14px; border-radius: 20px; font-size: .82rem; font-weight: 500; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 18px; margin-top: 26px; }
+    .card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 22px rgba(20,50,80,.1);
+            transition: transform .15s, box-shadow .15s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20,50,80,.16); }
+    .card .art { height: 110px; position: relative; overflow: hidden; }
+    .card .art svg { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
+    .card .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card .label { padding: 12px 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card .label .em { font-size: 1.2rem; }
+    footer { text-align: center; padding: 24px; font-size: .82rem; color: #6b8196; }
+  </style>
+</head>
+<body>
+  <header>
+    <svg class="scene" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="770" cy="54" r="38" fill="#fff"/>
+      <rect x="70" y="110" width="90" height="70" fill="#fff"/>
+      <rect x="180" y="86" width="110" height="94" fill="#fff"/>
+      <path d="M180 86 Q235 44 290 86 Z" fill="#fff"/>
+      <rect x="340" y="120" width="80" height="60" fill="#fff"/>
+      <rect x="470" y="72" width="16" height="108" fill="#fff"/>
+      <polygon points="560,120 576,180 544,180" fill="#fff"/>
+    </svg>
+    <div class="brand">✉ Postcard <small>Travel the world, one card at a time — postcard.tn</small></div>
+  </header>
+  <main>
+    <div class="hero">
+      <h2>Send a real postcard from anywhere</h2>
+      <p>Pick a destination, write your message, and we print and mail a genuine
+         postcard to your loved ones. Over 40 countries and counting.</p>
+      <p>Our platform is still in beta — thanks for your patience while our small
+         team ships new features every week!</p>
+      <span class="pill">🚧 Beta build · moving fast, cleaning up later</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="120" fill="#f3c9a8"/><rect y="78" width="220" height="42" fill="#7a5c48"/>
+          <polygon points="110,18 126,96 94,96" fill="#5b3a2e"/><circle cx="180" cy="32" r="14" fill="#fff3d6"/></svg>
+          <img alt="Paris" loading="lazy" src="https://loremflickr.com/440/240/paris,eiffeltower/all?lock=1" onerror="this.style.display='none'"></div>
+        <div class="label"><span class="em">🇫🇷</span>France</div>
+      </div>
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="120" fill="#ffd0dc"/><rect y="84" width="220" height="36" fill="#4a6a4a"/>
+          <rect x="78" y="30" width="64" height="10" fill="#c0392b"/><rect x="88" y="40" width="10" height="54" fill="#c0392b"/>
+          <rect x="122" y="40" width="10" height="54" fill="#c0392b"/><circle cx="40" cy="34" r="13" fill="#fff0f3"/></svg>
+          <img alt="Kyoto" loading="lazy" src="https://loremflickr.com/440/240/kyoto,torii/all?lock=2" onerror="this.style.display='none'"></div>
+        <div class="label"><span class="em">🇯🇵</span>Japan</div>
+      </div>
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="120" fill="#bfe3ff"/><rect y="84" width="220" height="36" fill="#2f7fc4"/>
+          <rect x="60" y="56" width="44" height="34" fill="#fff"/><rect x="116" y="50" width="52" height="40" fill="#fff"/>
+          <path d="M116 50 Q142 24 168 50 Z" fill="#1f6fb2"/><rect x="134" y="62" width="14" height="28" rx="7" fill="#2a86c9"/>
+          <circle cx="40" cy="30" r="12" fill="#fffbe6"/></svg>
+          <img alt="Sidi Bou Said" loading="lazy" src="https://loremflickr.com/440/240/sidibousaid,tunisia/all?lock=3" onerror="this.style.display='none'"></div>
+        <div class="label"><span class="em">🇹🇳</span>Tunisia</div>
+      </div>
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="120" fill="#fbe0bd"/><rect y="86" width="220" height="34" fill="#8a7a5c"/>
+          <rect x="74" y="44" width="72" height="50" rx="5" fill="#d9c3a0"/>
+          <rect x="84" y="56" width="10" height="20" rx="5" fill="#b89a73"/><rect x="104" y="56" width="10" height="20" rx="5" fill="#b89a73"/>
+          <rect x="124" y="56" width="10" height="20" rx="5" fill="#b89a73"/><circle cx="182" cy="30" r="12" fill="#fff6e6"/></svg>
+          <img alt="Rome" loading="lazy" src="https://loremflickr.com/440/240/rome,colosseum/all?lock=4" onerror="this.style.display='none'"></div>
+        <div class="label"><span class="em">🇮🇹</span>Italy</div>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 Postcard · Made with ♥ by a very small team</footer>
+</body>
+</html>

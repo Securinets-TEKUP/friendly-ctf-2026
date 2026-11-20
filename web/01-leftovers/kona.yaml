@@ -1,0 +1,58 @@
+challenges:
+  - category: web
+    name: "Postcard 1 — Leftovers"
+    author: MBFH4ck3r
+    description: |
+      Welcome to Postcard (postcard.tn), a tiny startup that mails real postcards
+      anywhere in the world. Their site is still in beta, and their "very small
+      team" ships fast and cleans up later.
+
+      Maybe they left something behind. Start the instance and take a look around.
+    scoring:
+      initialValue: 300
+      minimumValue: 50
+    flags:
+      rctf:
+        provider: flags/static
+        config:
+          flag: Securinets{p0stc4rd_l3ft_1n_th3_c0mm1t}
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: postcard-leftovers
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['postcard-leftovers'] }}"
+            expose:
+              - "8080"
+            read_only: true
+            tmpfs:
+              /tmp: "rw,size=32m,mode=1777"
+            mem_limit: 128m
+            cpus: 0.5
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: https
+          hostPrefix: postcard-leftovers
+          containerName: app
+          containerPort: 8080
+          shouldDisplay: true
+          title: Postcard 1 — Leftovers
+
+deployment:
+  images:
+    - path: challenge
+      name: postcard-leftovers
+      tag: latest
+      registryName: instancer-challenges
+      # Build the real flag into the git history:
+      #   docker build --build-arg FLAG='Securinets{p0stc4rd_l3ft_1n_th3_c0mm1t}' .
