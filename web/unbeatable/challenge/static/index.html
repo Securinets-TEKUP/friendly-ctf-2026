@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbeatable</title>
+<style>
+  :root {
+    --bg: #262522;
+    --surface: #2b2a27;
+    --surface-2: #333130;
+    --surface-3: #3b3937;
+    --border: #3d3b38;
+    --border-strong: #4d4a47;
+    --text: #e8e6e3;
+    --muted: #9b9895;
+    --accent: #81b64c;
+    --accent-hover: #95c95c;
+    --accent-ink: #1a1d0e;
+    --danger: #c9605a;
+    --success: #81b64c;
+    --board-light: #ebecd0;
+    --board-dark: #739552;
+    --board-last: rgba(255, 255, 51, 0.5);
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app { max-width: 1120px; margin: 0 auto; padding: 22px 20px 48px; }
+
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+    padding-bottom: 16px; margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand p  { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .stats { display: flex; gap: 4px; }
+  .stat {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 64px; padding: 6px 10px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .stat-value {
+    font-size: 18px; font-weight: 800; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    margin-top: 3px; color: var(--muted); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .stat.loss .stat-value { color: var(--danger); }
+
+  .main {
+    display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px; align-items: start;
+  }
+  @media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+
+  .board-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+  .player-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; min-height: 40px; padding: 4px 4px;
+  }
+  .player-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .player-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border-strong); flex: 0 0 auto;
+  }
+  .player-bar.thinking .player-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(129, 182, 76, 0.6);
+    animation: pulse 1.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(129, 182, 76, 0.6); }
+    100% { box-shadow: 0 0 0 10px rgba(129, 182, 76, 0); }
+  }
+  .player-name { font-size: 14px; font-weight: 700; }
+  .player-meta { color: var(--muted); font-size: 12px; font-weight: 400; }
+  .captures {
+    display: flex; align-items: center;
+    font-size: 20px; line-height: 1; letter-spacing: -0.15em;
+    font-variant-emoji: text; opacity: 0.9;
+  }
+  .captures span { display: inline-block; }
+  .captures .w { color: #f8f8f4; -webkit-text-stroke: 0.6px #3a3a38; paint-order: stroke fill; }
+  .captures .b { color: #3a3a38; -webkit-text-stroke: 0.6px #0f0f0f; paint-order: stroke fill; }
+
+  .board-container {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.55), 0 10px 32px rgba(0,0,0,0.45);
+    container-type: inline-size;
+    user-select: none; -webkit-user-select: none;
+    touch-action: none;
+  }
+  .board-squares {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+  }
+  .sq { position: relative; background: var(--board-light); }
+  .sq.dark { background: var(--board-dark); }
+  .sq .coord {
+    position: absolute;
+    font-size: 1.6cqw; font-weight: 700; pointer-events: none;
+    opacity: 0.75;
+  }
+  .sq .coord.rank { top: 0.4cqw; left: 0.7cqw; }
+  .sq .coord.file { bottom: 0.1cqw; right: 0.7cqw; }
+  .sq.light .coord { color: var(--board-dark); }
+  .sq.dark  .coord { color: var(--board-light); }
+
+  .sq.last::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--board-last); pointer-events: none;
+  }
+  .sq.sel::before {
+    content: ""; position: absolute; inset: 0;
+    background: rgba(129, 182, 76, 0.4); pointer-events: none;
+  }
+  .sq.check::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 70, 70, 0.95) 0%,
+      rgba(255, 70, 70, 0.5) 45%,
+      transparent 75%
+    );
+    pointer-events: none;
+  }
+  .sq.dest::after {
+    content: "";
+    position: absolute; left: 50%; top: 50%;
+    width: 30%; height: 30%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+  }
+  .sq.dest.capture::after {
+    width: 100%; height: 100%;
+    background: transparent;
+    border: 0.8cqw solid rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+  }
+  .sq.over { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.7); }
+
+  .piece-layer { position: absolute; inset: 0; pointer-events: none; }
+  .piece {
+    position: absolute; top: 0; left: 0;
+    width: 12.5%; height: 12.5%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9.5cqw; line-height: 1;
+    font-variant-emoji: text;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .piece.w {
+    color: #ffffff;
+    -webkit-text-stroke: 0.35cqw #4a4a4a;
+    paint-order: stroke fill;
+    text-shadow: 0.1cqw 0.35cqw 0.4cqw rgba(0, 0, 0, 0.35);
+  }
+  .piece.b {
+    color: #2e2e2c;
+    -webkit-text-stroke: 0.25cqw #0f0f0f;
+    paint-order: stroke fill;
+    text-shadow: 0.1cqw 0.35cqw 0.4cqw rgba(0, 0, 0, 0.45);
+  }
+  .piece.dragging { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); z-index: 10; }
+  .piece.fading { opacity: 0; transition: opacity 0.2s ease-out; }
+
+  .overlay {
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: rgba(15, 15, 13, 0.72);
+    backdrop-filter: blur(3px);
+  }
+  .overlay[hidden] { display: none; }
+  .dialog {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    width: min(380px, 100%);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  .dialog h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+  .dialog p  { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .dialog.win  h2 { color: var(--success); }
+  .dialog.lose h2 { color: var(--danger); }
+
+  .flag-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .flag-row code {
+    flex: 1; min-width: 0;
+    padding: 12px 14px;
+    background: #1a1917; border: 1px solid var(--border); border-radius: 6px;
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .promo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .promo-grid button {
+    aspect-ratio: 1; padding: 0;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+    color: #ffffff; font-size: 42px; font-variant-emoji: text; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-text-stroke: 1px #4a4a4a; paint-order: stroke fill;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .promo-grid button:hover, .promo-grid button:focus-visible {
+    background: var(--surface); border-color: var(--accent); outline: none;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid transparent; border-radius: 6px;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 10px 18px; font: inherit; font-weight: 700; font-size: 14px;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.15s, transform 0.05s;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+  .btn.ghost:hover { background: var(--surface-2); }
+  .btn.sm { padding: 7px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .sidebar { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .status {
+    margin: 0; padding: 12px 14px; min-height: 1.5em;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    font-size: 15px; font-weight: 700;
+  }
+  .status.alert { color: var(--danger); }
+  .status.win   { color: var(--success); }
+  .controls { display: flex; gap: 8px; }
+  .controls .btn { flex: 1; }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    font-size: 13px;
+  }
+  .info-row b { font-weight: 700; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden;
+  }
+  .panel h3 {
+    margin: 0; padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .panel h3 span { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .moves {
+    height: 260px; overflow-y: auto;
+    font-family: var(--mono); font-size: 13px;
+    padding: 4px 0;
+  }
+  .move-row {
+    display: grid; grid-template-columns: 34px 1fr 1fr;
+    gap: 8px; padding: 4px 14px;
+  }
+  .move-row:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+  .move-row .num { color: var(--muted); }
+  .move-row .eng { color: var(--accent); }
+  .placeholder { color: var(--muted); padding: 20px 14px; font-size: 13px; line-height: 1.5; }
+  .hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <h1>Unbeatable</h1>
+      <p>Beat Stockfish to reveal the flag.</p>
+    </div>
+    <div class="stats" aria-label="Your record">
+      <div class="stat"><span class="stat-value" id="t-won">0</span><span class="stat-label">Won</span></div>
+      <div class="stat"><span class="stat-value" id="t-drawn">0</span><span class="stat-label">Drawn</span></div>
+      <div class="stat loss"><span class="stat-value" id="t-lost">0</span><span class="stat-label">Lost</span></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="board-col">
+      <div class="player-bar" id="strip-engine">
+        <div class="player-info">
+          <i class="player-dot"></i>
+          <div>
+            <div class="player-name">Stockfish</div>
+            <div class="player-meta">Full strength</div>
+          </div>
+        </div>
+        <div class="captures" id="cap-engine" aria-label="Pieces you captured"></div>
+      </div>
+
+      <div class="board-container" id="board-container">
+        <div class="board-squares" id="squares" role="grid" aria-label="Chess board"></div>
+        <div class="piece-layer" id="piece-layer"></div>
+
+        <div class="overlay" id="ov-start">
+          <div class="dialog">
+            <h2>Ready to play</h2>
+            <p>You play White. Checkmate Stockfish to receive the flag.</p>
+            <button class="btn" id="btn-start-ov">Start game</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="ov-end" hidden>
+          <div class="dialog" id="end-card">
+            <h2 id="end-title"></h2>
+            <p id="end-text"></p>
+            <div class="flag-row" id="flagbox" hidden>
+              <code id="flag"></code>
+              <button class="btn ghost sm" id="btn-copy">Copy</button>
+            </div>
+            <button class="btn" id="btn-again">Play again</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="ov-promo" hidden>
+          <div class="dialog">
+            <h2>Promote pawn</h2>
+            <div class="promo-grid" id="promo"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-bar" id="strip-you">
+        <div class="player-info">
+          <i class="player-dot"></i>
+          <div>
+            <div class="player-name">You <span class="player-meta">(White)</span></div>
+          </div>
+        </div>
+        <div class="captures" id="cap-you" aria-label="Pieces Stockfish captured"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <p class="status" id="status" role="status" aria-live="polite">Press Start to begin.</p>
+      <div class="controls">
+        <button class="btn" id="btn-start">Start game</button>
+        <button class="btn ghost" id="btn-restart" disabled>Restart</button>
+      </div>
+      <div class="info-row">
+        <span>Opponent <b>Stockfish</b></span>
+        <span>Strength <b>full</b></span>
+      </div>
+      <div class="panel">
+        <h3>Moves <span id="count"></span></h3>
+        <div class="moves" id="moves"><div class="placeholder">No moves yet.</div></div>
+      </div>
+      <p class="hint">Click a piece to select it, then click a highlighted square. Or drag the piece.</p>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  const GLYPH = { k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F\uFE0E" };
+  const FILES = "abcdefgh";
+  const START_COUNT = { p: 8, n: 2, b: 2, r: 2, q: 1 };
+  const MOVE_MS = 160;
+  const $ = (id) => document.getElementById(id);
+
+  let state = null;
+  let pieces = new Map();
+  let selected = null;
+  let busy = false;
+  let playerLast = null;
+  let pendingPromo = null;
+  let hoverSquare = null;
+  let drag = null;
+  let reportState = "idle";   // idle | sending | sent
+
+  const boardContainer = $("board-container");
+  const squaresEl = $("squares");
+  const pieceLayer = $("piece-layer");
+  const squares = {};
+
+  /* ---- build board ---- */
+  for (let r = 8; r >= 1; r--) {
+    for (let f = 0; f < 8; f++) {
+      const name = FILES[f] + r;
+      const el = document.createElement("div");
+      el.className = "sq " + ((f + r) % 2 === 0 ? "light" : "dark");
+      el.dataset.sq = name;
+      if (f === 0) el.insertAdjacentHTML("beforeend", `<span class="coord rank">${r}</span>`);
+      if (r === 1) el.insertAdjacentHTML("beforeend", `<span class="coord file">${FILES[f]}</span>`);
+      squaresEl.appendChild(el);
+      squares[name] = el;
+    }
+  }
+
+  /* ---- geometry ---- */
+  function sqToPx(sq) {
+    const file = sq.charCodeAt(0) - 97;
+    const rank = 8 - parseInt(sq[1], 10);
+    const s = boardContainer.getBoundingClientRect().width / 8;
+    return { x: file * s, y: rank * s };
+  }
+  function squareAtPoint(clientX, clientY) {
+    const rect = boardContainer.getBoundingClientRect();
+    const rx = (clientX - rect.left) / rect.width;
+    const ry = (clientY - rect.top) / rect.height;
+    if (rx < 0 || rx >= 1 || ry < 0 || ry >= 1) return null;
+    return FILES[Math.floor(rx * 8)] + (8 - Math.floor(ry * 8));
+  }
+
+  async function api(path, body) {
+    const res = await fetch(path, {
+      method: body === undefined ? "GET" : "POST",
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      credentials: "same-origin",
+    });
+    let data = {};
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok) throw new Error(data.error || "Request failed");
+    return data;
+  }
+
+  /* ---- piece lifecycle ---- */
+  function createPieceEl(sym, sq) {
+    const el = document.createElement("div");
+    const isWhite = sym === sym.toUpperCase();
+    el.className = "piece " + (isWhite ? "w" : "b");
+    el.dataset.symbol = sym;
+    el.textContent = GLYPH[sym.toLowerCase()];
+    el.style.transition = "none";
+    const { x, y } = sqToPx(sq);
+    el.style.transform = `translate(${x}px, ${y}px)`;
+    pieceLayer.appendChild(el);
+    return el;
+  }
+  function fadeOutPiece(el) {
+    el.classList.add("fading");
+    setTimeout(() => el.remove(), 220);
+  }
+
+  function syncPieces(newBoard, animMove) {
+    const oldPieces = new Map(pieces);
+    const newPieces = new Map();
+    const animations = [];
+
+    for (const [sq, sym] of Object.entries(newBoard)) {
+      if (animMove && animMove.to === sq) {
+        const src = oldPieces.get(animMove.from);
+        if (src) {
+          newPieces.set(sq, { el: src.el, symbol: sym });
+          oldPieces.delete(animMove.from);
+          animations.push({
+            el: src.el, from: animMove.from, to: sq,
+            newSymbol: src.symbol !== sym ? sym : null,
+          });
+          continue;
+        }
+      }
+      const existing = oldPieces.get(sq);
+      if (existing && existing.symbol === sym) {
+        newPieces.set(sq, existing);
+        oldPieces.delete(sq);
+        continue;
+      }
+      const el = createPieceEl(sym, sq);
+      newPieces.set(sq, { el, symbol: sym });
+      if (existing) {
+        oldPieces.delete(sq);
+        fadeOutPiece(existing.el);
+      }
+    }
+
+    for (const { el } of oldPieces.values()) fadeOutPiece(el);
+    pieces = newPieces;
+
+    for (const a of animations) {
+      const fromPx = sqToPx(a.from);
+      const toPx = sqToPx(a.to);
+      a.el.style.transition = "none";
+      a.el.style.transform = `translate(${fromPx.x}px, ${fromPx.y}px)`;
+      void a.el.offsetWidth;
+      a.el.style.transition = `transform ${MOVE_MS}ms ease-out`;
+      a.el.style.transform = `translate(${toPx.x}px, ${toPx.y}px)`;
+      if (a.newSymbol) {
+        setTimeout(() => {
+          const isWhite = a.newSymbol === a.newSymbol.toUpperCase();
+          a.el.className = "piece " + (isWhite ? "w" : "b");
+          a.el.dataset.symbol = a.newSymbol;
+          a.el.textContent = GLYPH[a.newSymbol.toLowerCase()];
+        }, MOVE_MS);
+      }
+    }
+  }
+
+  function updateSquareClasses() {
+    const s = state;
+    const legal = (s && s.legal) || {};
+    const dests = selected && legal[selected] ? legal[selected] : [];
+    const lastMove = s && s.last ? s.last : [];
+    const lastMine = playerLast || [];
+    const inCheck = s && s.check;
+    let kingSquare = null;
+    if (inCheck) {
+      for (const [sq, sym] of Object.entries(s.pieces || {})) {
+        if (sym === "K") { kingSquare = sq; break; }
+      }
+    }
+
+    for (const [name, el] of Object.entries(squares)) {
+      el.classList.remove("sel", "dest", "capture", "last", "check", "over");
+      if (name === selected) el.classList.add("sel");
+      if (dests.includes(name)) {
+        el.classList.add("dest");
+        if (s && s.pieces[name]) el.classList.add("capture");
+      }
+      if (lastMove.includes(name) || lastMine.includes(name)) el.classList.add("last");
+      if (name === kingSquare) el.classList.add("check");
+      if (name === hoverSquare) el.classList.add("over");
+    }
+  }
+
+  function countCaptures() {
+    const have = { w: { p:0,n:0,b:0,r:0,q:0 }, b: { p:0,n:0,b:0,r:0,q:0 } };
+    for (const sym of Object.values(state.pieces || {})) {
+      const t = sym.toLowerCase();
+      if (t === "k") continue;
+      have[sym === sym.toUpperCase() ? "w" : "b"][t]++;
+    }
+    const lost = (color) => ["q","r","b","n","p"].map((t) => {
+      const n = Math.max(0, START_COUNT[t] - have[color][t]);
+      return GLYPH[t].repeat(n);
+    }).join("");
+    return { white_lost: lost("w"), black_lost: lost("b") };
+  }
+
+  function updateSidebar() {
+    const s = state;
+    $("t-won").textContent   = s.record.won;
+    $("t-drawn").textContent = s.record.drawn;
+    $("t-lost").textContent  = s.record.lost;
+
+    const cap = countCaptures();
+    $("cap-engine").innerHTML = cap.black_lost ? `<span class="b">${cap.black_lost}</span>` : "";
+    $("cap-you").innerHTML    = cap.white_lost ? `<span class="w">${cap.white_lost}</span>` : "";
+
+    $("strip-engine").classList.toggle("thinking", busy);
+
+    const mv = $("moves");
+    if (!s.history.length) {
+      mv.innerHTML = `<div class="placeholder">No moves yet.</div>`;
+    } else {
+      let html = "";
+      for (let i = 0; i < s.history.length; i += 2) {
+        const a = s.history[i], b = s.history[i + 1] || "";
+        html += `<div class="move-row"><span class="num">${i/2 + 1}.</span><span>${a}</span><span class="eng">${b}</span></div>`;
+      }
+      mv.innerHTML = html;
+      mv.scrollTop = mv.scrollHeight;
+    }
+    $("count").textContent = s.history.length ? `${Math.ceil(s.history.length / 2)} moves` : "";
+
+    const st = $("status");
+    st.classList.remove("alert", "win");
+    if (!s.started)                       st.textContent = "Press Start to begin.";
+    else if (s.game_over) {
+      if (s.winner === "player")          { st.textContent = "Checkmate — you won."; st.classList.add("win"); }
+      else if (s.winner === "engine")     { st.textContent = "Checkmate — Stockfish wins."; st.classList.add("alert"); }
+      else                                st.textContent = "Draw.";
+    }
+    else if (busy)                        st.textContent = "Stockfish is thinking…";
+    else if (s.check)                     { st.textContent = "Check — your move."; st.classList.add("alert"); }
+    else                                  st.textContent = "Your move.";
+    if (s.notice) st.textContent += " (session was reset)";
+
+    $("btn-start").hidden = s.started;
+    $("btn-restart").disabled = !s.started || busy;
+    $("ov-start").hidden = s.started;
+    showEnd();
+  }
+
+  function showEnd() {
+    const s = state;
+    const ov = $("ov-end");
+    if (!s.game_over) { ov.hidden = true; return; }
+    const card = $("end-card");
+
+    if (s.flag) {
+      card.className = "dialog win";
+      $("end-title").textContent = "You beat Stockfish";
+      $("end-text").textContent  = "Here is your flag.";
+      $("flag").textContent      = s.flag;
+      $("flagbox").hidden        = false;
+    } else if (s.winner === "engine") {
+      card.className = "dialog lose";
+      $("end-title").textContent = "Checkmate";
+      $("end-text").textContent  = "Stockfish wins again.";
+      $("flagbox").hidden        = true;
+    } else if (s.winner === "player") {
+      card.className = "dialog win";
+      $("end-title").textContent = "You won";
+      $("end-text").textContent  = "The server did not return a flag.";
+      $("flagbox").hidden        = true;
+    } else {
+      card.className = "dialog";
+      $("end-title").textContent = "Draw";
+      $("end-text").textContent  = "A draw does not count as a win.";
+      $("flagbox").hidden        = true;
+    }
+    ov.hidden = false;
+  }
+
+  /* ---- auto-report on game over ---- */
+  function maybeReport() {
+    if (!state || !state.game_over) return;
+    if (reportState !== "idle") return;
+    reportState = "sending";
+    const claimed =
+      state.winner === "player" ? "win" :
+      state.winner === "engine" ? "loss" : "draw";
+    api("/api/report", { result: claimed })
+      .then(resp => {
+        reportState = "sent";
+        state = resp;
+        render();
+      })
+      .catch(() => { reportState = "idle"; });
+  }
+
+  function render(animMove) {
+    if (!state) return;
+    syncPieces(state.pieces || {}, animMove || null);
+    updateSquareClasses();
+    updateSidebar();
+    maybeReport();
+  }
+
+  /* ---- interaction ---- */
+  function canInteract() {
+    return !busy && state && state.started && !state.game_over;
+  }
+
+  function handlePointerDown(e, sq) {
+    if (!canInteract()) return;
+    const legal = state.legal || {};
+
+    if (selected && legal[selected] && legal[selected].includes(sq)) {
+      e.preventDefault();
+      tryMove(selected, sq);
+      return;
+    }
+    if (legal[sq] && state.pieces[sq]) {
+      e.preventDefault();
+      if (selected === sq) { selected = null; render(); return; }
+      selected = sq;
+      render();
+      startDrag(e, sq);
+      return;
+    }
+    selected = null;
+    render();
+  }
+
+  function startDrag(e, sq) {
+    const piece = pieces.get(sq);
+    if (!piece) return;
+    const from = sqToPx(sq);
+    drag = {
+      from: sq, el: piece.el,
+      startX: e.clientX, startY: e.clientY,
+      homeX: from.x, homeY: from.y, active: false,
+    };
+    document.addEventListener("pointermove", onPointerMove);
+    document.addEventListener("pointerup", onPointerUp, { once: true });
+  }
+
+  function onPointerMove(e) {
+    if (!drag) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (!drag.active && Math.hypot(dx, dy) > 4) {
+      drag.active = true;
+      drag.el.classList.add("dragging");
+    }
+    if (!drag.active) return;
+    drag.el.style.transition = "none";
+    drag.el.style.transform = `translate(${drag.homeX + dx}px, ${drag.homeY + dy}px)`;
+    const over = squareAtPoint(e.clientX, e.clientY);
+    setHoverSquare(over && over !== drag.from ? over : null);
+  }
+
+  function onPointerUp(e) {
+    document.removeEventListener("pointermove", onPointerMove);
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    setHoverSquare(null);
+    d.el.classList.remove("dragging");
+    if (d.active) {
+      const sq = squareAtPoint(e.clientX, e.clientY);
+      d.el.style.transition = "none";
+      d.el.style.transform = `translate(${d.homeX}px, ${d.homeY}px)`;
+      if (sq && sq !== d.from) tryMove(d.from, sq);
+    }
+  }
+
+  function setHoverSquare(sq) {
+    if (hoverSquare === sq) return;
+    hoverSquare = sq;
+    updateSquareClasses();
+  }
+
+  boardContainer.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const sq = squareAtPoint(e.clientX, e.clientY);
+    if (!sq) return;
+    handlePointerDown(e, sq);
+  });
+
+  /* ---- game actions ---- */
+  function isPromotion(from, to) {
+    return state.pieces[from] === "P" && to[1] === "8";
+  }
+
+  function tryMove(from, to) {
+    if (!state.legal[from] || !state.legal[from].includes(to)) {
+      selected = null;
+      render();
+      return;
+    }
+    if (isPromotion(from, to)) { askPromotion(from, to); return; }
+    sendMove(from, to, "");
+  }
+
+  function askPromotion(from, to) {
+    pendingPromo = { from, to };
+    const box = $("promo");
+    box.innerHTML = "";
+    for (const t of ["q","r","b","n"]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = GLYPH[t];
+      b.setAttribute("aria-label", { q: "Queen", r: "Rook", b: "Bishop", n: "Knight" }[t]);
+      b.addEventListener("click", () => {
+        $("ov-promo").hidden = true;
+        const p = pendingPromo; pendingPromo = null;
+        sendMove(p.from, p.to, t);
+      });
+      box.appendChild(b);
+    }
+    $("ov-promo").hidden = false;
+    box.firstChild.focus();
+  }
+
+  async function sendMove(from, to, promotion) {
+    busy = true;
+    selected = null;
+    playerLast = [from, to];
+
+    const shownPieces = Object.assign({}, state.pieces);
+    shownPieces[to] = promotion ? promotion.toUpperCase() : shownPieces[from];
+    delete shownPieces[from];
+    const before = state;
+    state = Object.assign({}, state, {
+      pieces: shownPieces, legal: {}, check: false, last: null,
+    });
+    render({ from, to });
+
+    try {
+      const next = await api("/api/move", { from, to, promotion });
+      busy = false;
+      const anim = next.last && next.last.length === 2
+        ? { from: next.last[0], to: next.last[1] } : null;
+      const engineMoved = anim && !(anim.from === from && anim.to === to);
+      state = next;
+      render(engineMoved ? anim : null);
+    } catch (err) {
+      busy = false;
+      playerLast = null;
+      state = before;
+      await refresh();
+      $("status").textContent = err.message;
+    }
+  }
+
+  async function startGame() {
+    if (busy) return;
+    playerLast = null;
+    selected = null;
+    reportState = "idle";
+    try {
+      state = await api("/api/start", {});
+      pieceLayer.innerHTML = "";
+      pieces = new Map();
+      render();
+    } catch (err) {
+      $("status").textContent = err.message;
+    }
+  }
+
+  async function refresh() {
+    try {
+      state = await api("/api/state");
+      render();
+    } catch (err) {
+      $("status").textContent = "Could not reach the server. Reload the page.";
+    }
+  }
+
+  $("btn-start").addEventListener("click", startGame);
+  $("btn-start-ov").addEventListener("click", startGame);
+  $("btn-again").addEventListener("click", startGame);
+  $("btn-restart").addEventListener("click", () => {
+    if (!state || !state.started) return;
+    if (state.history.length && !state.game_over && !confirm("Abandon this game and start over?")) return;
+    startGame();
+  });
+  $("btn-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("flag").textContent);
+      $("btn-copy").textContent = "Copied";
+    } catch (_) {
+      $("btn-copy").textContent = "Select and copy";
+    }
+    setTimeout(() => ($("btn-copy").textContent = "Copy"), 1600);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      selected = null;
+      if (!$("ov-promo").hidden) { $("ov-promo").hidden = true; pendingPromo = null; }
+      if (state) render();
+    }
+  });
+
+  let resizeT;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => {
+      for (const [sq, { el }] of pieces) {
+        el.style.transition = "none";
+        const { x, y } = sqToPx(sq);
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    }, 80);
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
