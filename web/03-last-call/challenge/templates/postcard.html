@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ d.name }}{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding-bottom:16px">
+  <div class="wrap"><div class="crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / <span>{{ d.name }}</span></div></div>
+</section>
+<section class="section tight" style="padding-top:8px">
+  <div class="wrap detail">
+    <div class="postcard-stage">
+      <div class="postcard" id="postcard" onclick="this.classList.toggle('flipped')" title="Click to flip">
+        <div class="face front">
+          <img src="{{ url_for('static', filename='img/' ~ d.img) }}" alt="{{ d.name }}">
+          <div class="greeting"><small>Greetings from</small>{{ d.name }}</div>
+        </div>
+        <div class="face back">
+          <div class="message">Wish you were here!
+
+Found the most beautiful spot in {{ d.country }} and thought of you right away ♥</div>
+          <div class="divider"></div>
+          <div class="addr">
+            <div class="stamp"><img src="{{ url_for('static', filename='img/' ~ d.img) }}" alt=""></div>
+            <div class="postmark">Postcard<br>{{ d.country }}<br>2026</div>
+            <div class="lines"><div>Sarra Ben Ali</div><div>12 Rue de la Liberté</div><div>1002 Tunis</div><div>{{ d.country }}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-hint">↻ Click the card to flip it over</div>
+    </div>
+    <div>
+      <span class="eyebrow">{{ d.country }}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 8px">{{ d.name }}</h1>
+      <span class="badge {{ 'gold' if d.featured else 'sea' }}">{{ d.tagline }}</span>
+      <p class="lead" style="margin-top:20px">{{ d.description }}</p>
+      <div class="facts">
+        <div class="fact"><span>Launch price</span><b>{{ d.price }} credits</b></div>
+        <div class="fact"><span>Best season</span><b>{{ d.season }}</b></div>
+        <div class="fact"><span>Coordinates</span><b>{{ d.coords }}</b></div>
+        <div class="fact"><span>Format</span><b>A6 · 350gsm</b></div>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/shop">Buy this in the shop →</a>
+    </div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Keep browsing</span><h2>More in the sale</h2></div><a class="btn btn-ghost" href="/shop">All postcards →</a></div>
+    <div class="grid grid-3">
+      {% for x in (shop | rejectattr('id', 'equalto', d.id) | list)[:3] %}
+      <a class="dest-card" href="/postcard/{{ x.id }}">
+        <div class="media"><img src="{{ url_for('static', filename='img/' ~ x.img) }}" alt="{{ x.name }}" loading="lazy"><span class="stamp-mini">{{ x.flag }}</span></div>
+        <div class="body"><span class="place">{{ x.country }}</span><h3>{{ x.name }}</h3>
+          <div class="foot"><span class="price">{{ x.price }}<small>cr</small></span><span class="btn btn-ghost btn-sm">View →</span></div></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
