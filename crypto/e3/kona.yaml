@@ -1,0 +1,28 @@
+challenges:
+  - category: crypto
+    name: "e3"
+    author: MBFH4ck3r
+    description: |
+      Postcard's crypto intern locked the admin note with RSA and bragged:
+      "e=3 is faster, and smaller is better, right?"
+
+      Download the output and recover the message.
+
+      Flag format: Securinets{...}
+    scoring:
+      initialValue: 300
+      minimumValue: 50
+    flags:
+      rctf:
+        provider: flags/static
+        config:
+          flag: Securinets{th3_cub3_r00t_g1v3s_1t_4w4y}
+    # Downloadable-only challenge (no running instance). Attach the handout file.
+    # NOTE: confirm the exact attachment field against one of your existing
+    # static/downloadable challenges — rCTF/kona name it `files:` in most setups.
+    files:
+      - handout/output.txt
+
+deployment:
+  # No image to build — this challenge is just a static file download.
+  images: []
