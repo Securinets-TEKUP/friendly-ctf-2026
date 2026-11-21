@@ -1,0 +1,22 @@
+challenges:
+  - category: crypto
+    # EDIT: Display name shown to players.
+    name: Dancing Men
+    # EDIT: Author/team name.
+    author: Mr.Omar
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      An old associate left us this note before disappearing. It looks like nonsense — just a row of little stick figures — but he always did have a theatrical streak. A friend who’s read his Holmes knows where to start.
+    tags:
+      - EASY
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{letsdance}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - handout
