@@ -1,0 +1,31 @@
+challenges:
+  - category: osint
+    # EDIT: Display name shown to players.
+    name: Operation SILENT CHAIN 4
+    # EDIT: Author/team name.
+    author: SH3G0
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      **INTELLIGENCE REPORT 5/6**
+
+      New intelligence confirms his direct involvement in Silent Chain's logistics network.
+      As AstraLink's CEO, he authorized a high-priority air transfer under the guise of humanitarian aid.
+      Leaked schedules suggest he may have even boarded the flight himself to discreetly inspect operations on the ground.
+
+      The aircraft is believed to have departed from an AstraLink-partnered hub in Europe.
+      Using the recovered details, identify the aircraft's last action date and its manufacturer serial number to expose the logistical backbone of Silent Chain's next operation.
+
+      Flag format: Securinets{Last-Action-Date_SerialNumber}
+    # EDIT: Optional player-facing tags.
+    tags: []
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 10
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{2020-05-18_6424}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - Handout/Email.txt
