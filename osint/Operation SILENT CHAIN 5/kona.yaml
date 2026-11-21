@@ -1,0 +1,31 @@
+challenges:
+  - category: osint
+    # EDIT: Display name shown to players.
+    name: Operation SILENT CHAIN 5
+    # EDIT: Author/team name.
+    author: SH3G0
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      **INTELLIGENCE REPORT 6/6**
+
+      The Gulfstream flight you tracked in the previous operation wasn't just moving supplies, it delivered key Silent Chain operatives into Syria.
+      Hours later, a high-resolution satellite image from a CIRU reconnaissance pass captured activity at a remote staging zone suspected to be their primary base of operations.
+
+      All intelligence points here. This is the final link in Silent Chain's network.
+      Locate their stronghold, confirm its coordinates, and pave the way for CIRU's decisive strike.
+      The success of this mission and countless lives depends on you.
+
+      Flag format: Securinets{latitude_longitude}
+    # EDIT: Optional player-facing tags.
+    tags: []
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 10
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{35.611226_36.123452}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - Handout/opsat_blackbird_v3_INTEL-TS.jpg
