@@ -8,9 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends socat && rm -rf
     && useradd -m ctf
 WORKDIR /home/ctf
 COPY --from=build /src/chall ./chall
-COPY flag.txt ./flag.txt
-RUN chown root:ctf chall flag.txt && chmod 750 chall && chmod 440 flag.txt
+RUN chown root:ctf chall && chmod 750 chall
 USER ctf
 EXPOSE 20025
-# Flag comes from RCTF_FLAG (per team); falls back to flag.txt if the env var is missing.
+# Flag comes from the RCTF_FLAG env var (per team).
 CMD ["socat", "-T60", "TCP-LISTEN:20025,reuseaddr,fork", "EXEC:./chall,stderr"]

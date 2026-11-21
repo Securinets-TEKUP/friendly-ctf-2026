@@ -9,18 +9,11 @@ int main(void)
     setvbuf(stdout, NULL, _IONBF, 0);
 
     char *env = getenv("RCTF_FLAG");
-    if (env && *env) {
-        snprintf(flag, sizeof flag, "%s", env);
-    } else {
-        FILE *f = fopen("flag.txt", "r");
-        if (!f) {
-            puts("error: flag.txt not found");
-            return 1;
-        }
-        if (!fgets(flag, sizeof flag, f))
-            flag[0] = '\0';
-        fclose(f);
+    if (!env || !*env) {
+        puts("error: flag not configured, contact an admin");
+        return 1;
     }
+    snprintf(flag, sizeof flag, "%s", env);
     flag[strcspn(flag, "\n")] = '\0';
 
     srand(time(NULL));

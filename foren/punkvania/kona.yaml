@@ -1,0 +1,52 @@
+challenges:
+  - category: foren
+    name: 'PunkVania'
+    author: Re4perZ3d
+    description: |
+      Your SOC intercepted a phishing email luring a victim into beta-testing an indie game, PunkVania. Download the evidence, investigate the campaign, extract indicators and attribute the attack. Start the instance and answer every question to get the flag.
+    tags:
+      - easy
+      - threat-intelligence
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    flags:
+      rctf: 'Securinets{6893ecff865ac042ff2ad2d41e63d06524b2961ce8b853a426e00bb9}'
+    attachments:
+      files:
+        - handout
+    instancerConfig:
+      instancer: docker
+      challengeIntegrationId: punkvania-ti
+      timeoutMilliseconds: 600000
+      extendable: true
+      config:
+        services:
+          app:
+            image: "{{ images['punkvania-ti'] }}"
+            expose:
+              - "60840"
+            read_only: true
+            mem_limit: 128m
+            cpus: 0.25
+            pids_limit: 64
+            security_opt:
+              - no-new-privileges:true
+            cap_drop:
+              - ALL
+        networks:
+          internal:
+            internal: true
+      expose:
+        - kind: tcp-ssl
+          hostPrefix: punkvania-ti
+          containerName: app
+          containerPort: 60840
+          shouldDisplay: true
+          title: PunkVania investigation
+deployment:
+  images:
+    - path: challenge
+      name: punkvania-ti
+      tag: latest
+      registryName: instancer-challenges

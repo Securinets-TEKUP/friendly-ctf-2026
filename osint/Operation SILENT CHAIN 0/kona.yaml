@@ -1,0 +1,32 @@
+challenges:
+  - category: osint
+    # EDIT: Display name shown to players.
+    name: Operation SILENT CHAIN 0
+    # EDIT: Author/team name.
+    author: SH3G0
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      **INTELLIGENCE REPORT 1/6**
+
+      Silent Chain, a rogue paramilitary network, is escalating its operations across the Middle East and Europe.
+      CIRU (Cyber Intelligence Response Unit) has been tasked with dismantling their chain of command before they execute a series of coordinated strikes.
+
+      Last week, during a raid on a Silent Chain safehouse in northern Syria, CIRU recovered a seized data drive containing weeks of raw intelligence: patrol reports, intercepted radio chatter, and logistics updates. Buried in the chaos is a critical codeword, a failsafe left behind by a careless operative.
+      Intelligence suggests this codeword is the key to accessing Silent Chain's fallback systems and may expose high-value targets and their next strike plans.
+
+      Your mission is clear: comb through the logs and identify the codeword.
+
+      Flag format: Securinets{codeword}
+    # EDIT: Optional player-facing tags.
+    tags: []
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 10
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{SC_Alpha15}
+    # KEEP: Only list files intended for players. Never add solution/.
+    attachments:
+      files:
+        - Handout/

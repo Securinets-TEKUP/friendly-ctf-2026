@@ -6,22 +6,26 @@ challenges:
     author: DEXO
     # EDIT: Player-facing description. Do not reveal the solution or flag.
     description: |
-      
+
       Start the instance and connect using the endpoint.
     # EDIT: Adjust points if needed.
     tags:
-    - easy
+      - easy
     scoring:
       initialValue: 500
       minimumValue: 100
     # KEEP provider/config structure. EDIT only the base prefix/content.
     # rCTF generates a different concrete flag for each team.
+    attachments:
+      files:
+        - handout/ret2win1
+
     flags:
       rctf:
         provider: flags/dynamic
         config:
-         base: Securinets{w1n_v4r14bl3_0v3rwr1t3_f0r_fr33}
-         mode: tail
+          base: Securinets{w1n_v4r14bl3_0v3rwr1t3_f0r_fr33}
+          mode: tail
     # KEEP: This section connects rCTF to the Docker instancer.
     instancerConfig:
       instancer: docker
@@ -43,7 +47,7 @@ challenges:
             environment:
               RCTF_FLAG: "$RCTF_FLAG"
               RCTF_FLAGS: "$RCTF_FLAGS"
-              JAIL_FLAG: "$RCTF_FLAG"
+              JAIL_ENV_RCTF_FLAG: "$RCTF_FLAG"
             # KEEP: Recommended challenge hardening.
             read_only: true
             mem_limit: 128m
@@ -80,5 +84,3 @@ deployment:
       tag: latest
       # KEEP: Registry key declared in the repository root kona.yaml.
       registryName: instancer-challenges
-      attachments:
-      - handout/ret2win1

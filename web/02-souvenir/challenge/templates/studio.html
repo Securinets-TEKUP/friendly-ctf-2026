@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_macros.html" import postcard %}
+{% block title %}Postcard Studio{% endblock %}
+{% block content %}
+{% if result and result.image %}
+  {% set front_src = result.image %}{% set front_title = "my trip" %}
+{% elif preset %}
+  {% set front_src = url_for('static', filename='img/' ~ preset.img) %}{% set front_title = preset.name %}
+{% else %}
+  {% set front_src = url_for('static', filename='img/sidi-door.jpg') %}{% set front_title = "anywhere" %}
+{% endif %}
+
+<section class="page-hero" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <span>Studio</span></div>
+    <span class="eyebrow">Postcard Studio · Souvenir uploader</span>
+    <h1>Design your postcard</h1>
+    <p class="lead">Paste the link to any photo on the web. We fetch it server-side and attach it to your card.</p>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:8px">
+  <div class="wrap detail" style="grid-template-columns: 1fr 1.15fr">
+    <form class="panel" method="POST" action="/studio" id="studioForm">
+      {% if preset %}<input type="hidden" name="photo" value="{{ preset.id }}">{% endif %}
+      <div class="field">
+        <label for="url">Image URL</label>
+        <div class="input-group">
+          <input class="input" id="url" name="url" type="url" placeholder="https://example.com/beach.jpg" value="{{ url_value }}" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="hint">Any public <b>http(s)</b> link to a JPG, PNG or WebP, up to 3 MB. We fetch it from our servers, not your browser.</div>
+      </div>
+
+      <div class="field" style="margin-top:6px">
+        <label>…or pick from our library</label>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+          {% for d in destinations %}
+          <a href="/studio?photo={{ d.id }}" title="{{ d.name }}" style="border-radius:10px;overflow:hidden;aspect-ratio:1;outline:{{ '3px solid var(--sea)' if preset and preset.id == d.id else '1px solid var(--line)' }};outline-offset:2px">
+            <img src="{{ url_for('static', filename='img/' ~ d.img) }}" alt="{{ d.name }}" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea class="textarea" id="message" name="message" maxlength="280" placeholder="Wish you were here…" style="min-height:100px">{{ message }}</textarea>
+      </div>
+      <div class="field">
+        <label for="recipient">Recipient</label>
+        <input class="input" id="recipient" name="recipient" maxlength="80" placeholder="Full name" value="{{ recipient }}">
+      </div>
+
+      {% if error %}
+      <div class="alert err" style="margin-bottom:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div><b>Could not fetch.</b> {{ error }}</div>
+      </div>
+      {% elif result and result.image %}
+      <div class="alert ok" style="margin-bottom:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div><b>Photo attached!</b> Fetched {{ result.bytes }} bytes ({{ result.content_type }}). Flip the card to check your message.</div>
+      </div>
+      {% endif %}
+
+      <button class="btn btn-primary btn-block btn-lg" type="submit" id="fetchBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Fetch photo & preview
+      </button>
+    </form>
+
+    <div>
+      {{ postcard(front_src, front_title, message, recipient) }}
+      <div class="flip-hint">↻ Click the card to flip it over</div>
+
+      {% if result and not result.image %}
+      <div class="panel" style="margin-top:28px">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+          <h3 style="font-size:1.15rem">That link isn't an image</h3>
+          <span class="badge terra">{{ result.content_type }}</span>
+        </div>
+        <p class="muted" style="margin:0 0 14px;font-size:.93rem">We fetched <b>{{ result.bytes }} bytes</b> from your URL (HTTP {{ result.status }}) but couldn't use them as a photo. Here's what the server sent back:</p>
+        <div class="terminal-head"><i></i><i></i><i></i><span style="margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">GET {{ source }}</span></div>
+        <pre class="terminal">{{ result.text }}</pre>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const f = document.getElementById("studioForm"), b = document.getElementById("fetchBtn");
+  f.addEventListener("submit", () => { b.classList.add("disabled"); b.lastChild.textContent = " Fetching…"; });
+  const pc = document.getElementById("postcard");
+  const msg = document.getElementById("message"), rec = document.getElementById("recipient");
+  msg.addEventListener("input", () => { pc.classList.add("flipped"); document.getElementById("pcMessage").textContent = msg.value || "Wish you were here!"; });
+  rec.addEventListener("input", () => { pc.classList.add("flipped"); document.getElementById("pcName").textContent = rec.value || "Recipient"; });
+</script>
+{% endblock %}

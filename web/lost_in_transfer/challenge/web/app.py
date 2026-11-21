@@ -191,7 +191,7 @@ def legacy_note():
         "TODO:\n"
         "Clean this up after migration.\n"
         "\n"
-        "ARCHIVE_HOST=paper-vault:5000\n"
+        "ARCHIVE_HOST=127.0.0.1:5000\n"
         "\n"
         "Still pointing to the internal archive service for now.\n"
         "Don't expose this in public docs.\n"

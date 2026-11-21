@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import postcard, dest_card %}
+{% block title %}{{ d.name }}, {{ d.country }}{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding-bottom:16px">
+  <div class="wrap"><div class="crumbs"><a href="/">Home</a> / <a href="/destinations">Photo library</a> / <span>{{ d.name }}</span></div></div>
+</section>
+<section class="section tight" style="padding-top:8px">
+  <div class="wrap detail">
+    <div>
+      {{ postcard(url_for('static', filename='img/' ~ d.img), d.name, country=d.country) }}
+      <div class="flip-hint">↻ Click the card to flip it over</div>
+      {% set cr = credits.get(d.id) %}
+      {% if cr %}<p class="muted" style="font-size:.8rem;margin-top:6px">Photo: {{ cr.author }} · {{ cr.license }} · <a href="{{ cr.source }}" target="_blank" rel="noopener" style="text-decoration:underline">Wikimedia Commons</a></p>{% endif %}
+    </div>
+    <div>
+      <span class="eyebrow">{{ d.country }}</span>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 8px">{{ d.name }}</h1>
+      <span class="badge {{ 'gold' if d.featured else 'sea' }}">{{ d.tagline }}</span>
+      <p class="lead" style="margin-top:20px">{{ d.description }}</p>
+      <div class="facts">
+        <div class="fact"><span>Best season</span><b>{{ d.season }}</b></div>
+        <div class="fact"><span>Coordinates</span><b>{{ d.coords }}</b></div>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/studio?photo={{ d.id }}">Use this photo in the Studio →</a>
+    </div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Keep browsing</span><h2>More from the library</h2></div></div>
+    <div class="grid grid-3">{% for x in (destinations | rejectattr('id', 'equalto', d.id) | list)[:3] %}{{ dest_card(x, cta="Details") }}{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+challenges:
+  - category: crypto
+    # EDIT: Display name shown to players.
+    name: Common Factor
+    # EDIT: Author/team name.
+    author: Mr.Omar
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      Two servers in the same cluster were provisioned from the same image, including the same broken entropy source. Here are both of their public keys and a ciphertext from each. Something tells us they aren’t as independent as they think.
+    tags:
+      - EASY
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{gcd_breaks_everything}  
+    files:
+        - handout

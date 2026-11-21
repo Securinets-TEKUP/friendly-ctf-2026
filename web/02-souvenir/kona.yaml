@@ -6,9 +6,8 @@ challenges:
       Postcard's new "souvenir uploader" lets you attach a destination photo to
       your card by pasting an image URL — the server fetches it for you.
 
-      The team swears their internal services are firewalled off. Prove them wrong.
-
-      Start the instance and connect using the endpoint shown by rCTF.
+      The team swears their internal services are firewalled off. Prove them wrong —
+      rumour is the internal metadata service still answers on port 8081.
     scoring:
       initialValue: 500
       minimumValue: 100

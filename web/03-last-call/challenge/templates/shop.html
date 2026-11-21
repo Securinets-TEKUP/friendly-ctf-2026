@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Shop the sale{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <span>Shop</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div>
+        <span class="eyebrow">Launch week sale</span>
+        <h1>The postcard shop</h1>
+      </div>
+      <div class="wallet" style="background:var(--ink);color:#fff;font-size:1rem">Wallet&nbsp;<b id="credits">{{ state_credits }}</b>&nbsp;credits</div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="banner">
+      <div class="txt">🎉 <b>Launch week!</b> Code <code>{{ coupon_code }}</code> gives you {{ coupon_value }} free credits — <b>one per customer</b>.</div>
+      <button class="btn btn-primary" id="redeemBtn" onclick="redeem()" {{ 'disabled' if coupon_used }}>
+        {{ 'Coupon used' if coupon_used else 'Redeem coupon' }}
+      </button>
+    </div>
+
+    <div class="grid grid-3" id="grid" style="margin-top:28px">
+      {% for p in shop %}
+      {% set is_grail = p.id == grail.id %}
+      <div class="dest-card {{ 'featured' if is_grail }}" data-id="{{ p.id }}">
+        <div class="media">
+          <a href="/postcard/{{ p.id }}"><img src="{{ url_for('static', filename='img/' ~ p.img) }}" alt="{{ p.name }}" loading="lazy"></a>
+          {% if is_grail %}<span class="badge gold">★ Most loved</span>{% endif %}
+          <span class="stamp-mini">{{ p.flag }}</span>
+        </div>
+        <div class="body">
+          <span class="place">{{ p.country }}</span>
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.blurb }}</p>
+          <div class="foot">
+            <span class="price">{{ p.price }}<small>cr</small></span>
+            {% if p.id in owned %}
+              <span class="badge ok" data-own>✓ Purchased</span>
+            {% else %}
+              <button class="btn btn-primary btn-sm" data-buy="{{ p.id }}" onclick="buy('{{ p.id }}')">Buy</button>
+            {% endif %}
+          </div>
+          {% if is_grail %}
+          <div class="flag {{ '' if got_flag else 'hidden' }}" data-flag style="{{ '' if got_flag else 'display:none' }}">{{ flag if got_flag else '' }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const $ = (s) => document.querySelector(s);
+  function setCredits(c) {
+    if (c === undefined) return;
+    $("#credits").textContent = c;
+    const w = document.getElementById("walletCredits"); if (w) w.textContent = c;
+  }
+  async function redeem() {
+    const btn = $("#redeemBtn");
+    const r = await fetch("/redeem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: "{{ coupon_code }}" }) });
+    const j = await r.json();
+    setCredits(j.credits);
+    toast(j.message, j.ok ? "ok" : "err");
+    if (j.ok || /already used/i.test(j.message || "")) { btn.disabled = true; btn.textContent = "Coupon used"; }
+  }
+  async function buy(id) {
+    const r = await fetch("/buy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+    const j = await r.json();
+    setCredits(j.credits);
+    toast(j.message, j.ok ? "ok" : "err");
+    if (j.ok) {
+      const card = document.querySelector(`[data-id="${id}"]`);
+      const btn = card.querySelector("[data-buy]");
+      if (btn) { const b = document.createElement("span"); b.className = "badge ok"; b.textContent = "✓ Purchased"; btn.replaceWith(b); }
+      if (j.flag) {
+        const f = card.querySelector("[data-flag]");
+        if (f) { f.textContent = j.flag; f.style.display = ""; f.classList.remove("hidden"); }
+        toast("You got the flag! 🎉", "ok");
+      }
+    }
+  }
+</script>
+{% endblock %}

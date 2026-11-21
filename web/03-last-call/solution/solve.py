@@ -25,8 +25,8 @@ def post(path, data=None):
     return opener.open(req, timeout=10).read().decode()
 
 
-# 1) establish a session
-get("/")
+# 1) establish a session (the server issues the sid cookie when you open the shop)
+get("/shop")
 
 # 2) fire many redeem requests at once — win the TOCTOU to apply the coupon twice
 N = 20

@@ -1,0 +1,21 @@
+challenges:
+  - category: foren
+    # EDIT: Display name shown to players.
+    name: Sound Check
+    # EDIT: Author/team name.
+    author: Mr.Omar
+    # EDIT: Player-facing description. Do not include the solution or flag.
+    description: |
+      We intercepted this suspicious audio file during the raid. Our analysts say it’s just white noise, but something about the waveform looks... off. Can you recover the message?
+    tags:
+      - Medium
+    # EDIT: Adjust points if needed.
+    scoring:
+      initialValue: 500
+      minimumValue: 100
+    # EDIT: Replace with the real shared flag. Keep the rctf key unchanged.
+    flags:
+      rctf: Securinets{1n_Pl4in_S1ght}
+    attachments:
+      files:
+        - handout
