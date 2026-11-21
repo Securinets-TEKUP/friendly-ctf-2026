@@ -7,8 +7,11 @@ challenges:
     # EDIT: Player-facing description. Do not include the solution or flag.
     description: |
       This photo surfaced during an investigation. We need the protest name, the country, the month, the year, the place name, and the coordinates of where it was taken (to 2 decimal places). Submit everything in this exact format:
-Securinets{protest_name,country,month,year,place_name,lat,lon}
-All lowercase, no spaces, exactly as shown. Latitude and longitude with 2 decimal places.    # EDIT: Optional player-facing tags.
+
+      Securinets{protest_name,country,month,year,place_name,lat,lon}
+
+      All lowercase, no spaces, exactly as shown.
+    # EDIT: Optional player-facing tags.
     tags:
       - MEDIUM
     # EDIT: Adjust points if needed.
